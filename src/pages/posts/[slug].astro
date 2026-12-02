@@ -26,7 +26,7 @@ const slug = decodeSlug(Astro.params.slug);
 //   飛行機の記事 → 飛行機 / 戦車・ミリタリーの記事 → 戦車 / それ以外 → 10枚すべて
 const TANKS = [1, 2, 3, 4, 5].map((n) => `/img/tanks/tank-${n}.webp`);
 const PLANES = [1, 2, 3, 4, 5].map((n) => `/img/tanks/plane-${n}.webp`);
-const illustPool = /aircraft|warbird/.test(slug ?? "") ? PLANES : /military|tank|nato|olive|jgsdf/.test(slug ?? "") ? TANKS : [...TANKS, ...PLANES];
+const illustPool = /^aircraft-(?!carriers)|japanese-aircraft|warbird/.test(slug ?? "") ? PLANES : /military|tank|nato|olive|jgsdf/.test(slug ?? "") ? TANKS : [...TANKS, ...PLANES];
 const tankIllust = illustPool[[...(slug ?? "")].reduce((h, c) => (h * 31 + c.codePointAt(0)!) >>> 0, 7) % illustPool.length];
 
 if (!slug) {

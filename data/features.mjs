@@ -297,7 +297,7 @@ const subjectFeature = (slug, title, what, re, not, tags = []) => {
 	const cur = kits.filter((r) => r.status === "定番製品");
 	const scales = [...new Set(kits.map((r) => r.scale || "スケールの記載なし"))].sort((a, b) => (Number(a.slice(2)) || 1e6) - (Number(b.slice(2)) || 1e6));
 	const st = (r) => STATUS_LABEL[r.status] ?? (r.status || "状態の記載なし").replace(/製品$/, "");
-	const line = (r) => `${kitLink(r)}(${[st(r), r.ym ? ymJa(r) : "", r.price ? yen(r.price) : "", r.colors.length ? `使う色の欄あり` : ""].filter(Boolean).join("、")})`;
+	const line = (r) => `${kitLink(r)}(${[r.g === "italeri" ? "イタレリ製" : "", st(r), r.ym ? ymJa(r) : "", r.price ? yen(r.price) : "", r.colors.length ? `使う色の欄あり` : ""].filter(Boolean).join("、")})`;
 	const cheap = [...cur].filter((r) => r.price).sort((a, b) => a.price - b.price);
 	return feature(slug, `${title}:スケール別の${kits.length}点`, `タミヤの${what}のキット${kits.length}点を、スケール別に状態・発売日・価格で比べます。いま定番は${cur.length}点です。`, "guide", tags, `
 タミヤ公式サイトに製品ページがある${what}のキットは${kits.length}点で、いま公式で「定番製品」になっているのは${cur.length}点です。${done.length ? `ほかに完成品が${done.length}点あります。` : ""}
@@ -318,7 +318,7 @@ ${bullets(done.map(line))}
 
 ` : ""}## 読むときの注意
 
-製品名で拾っています。名前に書かれていないものは入っていません。発売日は、再販されたものでは再販の日付のことがあります。価格と状態は、取得した日の公式の一覧のものです。
+製品名で拾っています。名前に書かれていないものは入っていません。${list.some((r) => r.g === "italeri") ? "「イタレリ製」は、タミヤが扱うイタレリのキットです。" : ""}発売日は、再販されたものでは再販の日付のことがあります。価格と状態は、取得した日の公式の一覧のものです。
 `);
 };
 
@@ -978,6 +978,24 @@ ${bullets(usingAny(JP_AIR).map((r) => `${kitLink(r)}:${r.colors.filter((c) => JP
 	subjectFeature("skyline-gtr", "GT-Rのタミヤキット", "スカイラインGT-R・NISSAN GT-R", /GT-R/, /CLK/),
 	subjectFeature("fairlady-z", "フェアレディZのタミヤキット", "フェアレディZ", /フェアレディ/, null),
 	subjectFeature("porsche", "ポルシェのタミヤキット", "ポルシェ", /ポルシェ/, /砲塔|戦車/),
+	subjectFeature("tank-leopard", "レオパルト戦車のタミヤキット", "レオパルト戦車", /レオパル/, null, ["military"]),
+	subjectFeature("tank-abrams", "エイブラムス戦車のタミヤキット", "M1 エイブラムス戦車", /エイブラムス|M1A1 マインプラウ/, null, ["military"]),
+	subjectFeature("tank-stug3", "III号突撃砲のタミヤキット", "III号突撃砲", /III号突撃砲/, null, ["military"]),
+	subjectFeature("tank-panzer4", "IV号戦車のタミヤキット", "IV号戦車", /IV号戦車/, /装備品/, ["military"]),
+	subjectFeature("aircraft-f16", "F-16のタミヤキット", "F-16", /F-16/, null),
+	subjectFeature("aircraft-f15", "F-15のタミヤキット", "F-15", /F-15/, null),
+	subjectFeature("aircraft-phantom", "F-4 ファントムIIのタミヤキット", "F-4 ファントムII", /ファントム/, null),
+	subjectFeature("aircraft-f35", "F-35のタミヤキット", "F-35", /F-35/, null),
+	subjectFeature("aircraft-corsair", "F4U コルセアのタミヤキット", "F4U コルセア", /F4U/, null),
+	subjectFeature("aircraft-mosquito", "モスキートのタミヤキット", "モスキート", /モスキート/, null),
+	subjectFeature("aircraft-fw190", "Fw190のタミヤキット", "フォッケウルフ Fw190", /Fw190/, null),
+	subjectFeature("impreza", "インプレッサのタミヤキット", "スバル インプレッサ", /インプレッサ/, null),
+	subjectFeature("nsx", "NSXのタミヤキット", "Honda NSX", /NSX/, null),
+	subjectFeature("lotus", "ロータスのタミヤキット", "ロータス", /ロータス/, null),
+	subjectFeature("ducati", "ドゥカティのタミヤキット", "ドゥカティ", /ドゥカティ/, null),
+	subjectFeature("kawasaki", "カワサキのオートバイのタミヤキット", "カワサキのオートバイ", /カワサキ/, null),
+	subjectFeature("destroyers", "駆逐艦のタミヤキット", "駆逐艦", /駆逐艦/, /フッド|ディテールアップセット/),
+	subjectFeature("aircraft-carriers", "航空母艦のタミヤキット", "航空母艦", /航空母艦|護衛空母|空母いぶき/, null),
 ];
 
 // 特集リンクの題名を入れる
