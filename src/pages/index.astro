@@ -2,6 +2,7 @@
 import { getEmDashCollection, getSiteSettings } from "emdash";
 import Base from "../layouts/Base.astro";
 import ItemTable from "../components/ItemTable.astro";
+import TankBackdrop from "../components/TankBackdrop.astro";
 import AdUnit from "../components/AdUnit.astro";
 import AmazonBox from "../components/AmazonBox.astro";
 import { TOOLS } from "../lib/amazon";
@@ -27,6 +28,7 @@ const mainSeries = [...index.series].sort((a, b) => b.count - a.count).slice(0, 
 
 <Base title={siteTitle} description={siteTagline}>
 	<header class="band intro">
+		<div class="tank-wrap" aria-hidden="true"><TankBackdrop class="tank" /></div>
 		<div class="frame hero">
 			<div>
 				<p class="eyebrow">Tamiya Scale Model Catalog</p>
@@ -128,7 +130,27 @@ const mainSeries = [...index.series].sort((a, b) => b.count - a.count).slice(0, 
 </Base>
 
 <style>
+	/* 見出しの背景の戦車(薄い線画)。文字や数字の後ろに敷く */
+	.tank-wrap {
+		position: absolute;
+		inset: 0;
+		overflow: hidden;
+		pointer-events: none;
+	}
+
+	.tank-wrap :global(.tank) {
+		position: absolute;
+		/* 右の数字のカードに隠れないよう、カードの左に置く */
+		right: max(17rem, calc((100% - 1200px) / 2 + 17rem));
+		bottom: -0.25rem;
+		width: min(52%, 640px);
+		height: auto;
+		color: var(--color-brand);
+		opacity: 0.22;
+	}
+
 	.hero {
+		position: relative;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) auto;
 		align-items: end;
@@ -294,6 +316,15 @@ const mainSeries = [...index.series].sort((a, b) => b.count - a.count).slice(0, 
 	@media (max-width: 760px) {
 		.hero {
 			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.tank-wrap :global(.tank) {
+			left: -4%;
+			right: auto;
+			bottom: auto;
+			top: 5.5rem;
+			width: 108%;
+			opacity: 0.13;
 		}
 	}
 </style>

@@ -1,0 +1,94 @@
+---
+// 見出しの背景に薄く敷く戦車の線画(オリジナル。特定の実在車両・キットの写しではない一般的な形)
+// 色は currentColor。置く側で color と位置を決める。
+interface Props {
+	class?: string;
+}
+const { class: className } = Astro.props;
+const wheels = [150, 232, 314, 396, 478, 560, 642];
+const rollers = [205, 355, 505];
+---
+
+<svg
+	class:list={["tank-bg", className]}
+	viewBox="0 0 820 300"
+	fill="none"
+	stroke="currentColor"
+	stroke-linecap="round"
+	stroke-linejoin="round"
+	aria-hidden="true"
+	focusable="false"
+>
+	<!-- 地面 -->
+	<path d="M10 284 H810" stroke-width="2" stroke-dasharray="2 10" opacity="0.6" />
+
+	<!-- 履帯 -->
+	<path
+		d="M118 196 H690 Q736 196 736 238 Q736 278 694 278 H112 Q76 278 76 238 Q76 196 118 196 Z"
+		stroke-width="3"
+		fill="currentColor"
+		fill-opacity="0.05"
+	/>
+	<path d="M118 205 H690 M112 270 H694" stroke-width="1.2" stroke-dasharray="3 6" opacity="0.7" />
+
+	<!-- 起動輪・誘導輪 -->
+	<circle cx="104" cy="232" r="22" stroke-width="2.5" />
+	<circle cx="104" cy="232" r="8" stroke-width="2" />
+	<circle cx="708" cy="226" r="24" stroke-width="2.5" />
+	<circle cx="708" cy="226" r="9" stroke-width="2" />
+	<path d="M708 202 V250 M684 226 H732 M691 209 L725 243 M725 209 L691 243" stroke-width="1.2" opacity="0.6" />
+
+	<!-- 転輪 -->
+	{
+		wheels.map((x) => (
+			<g>
+				<circle cx={x} cy="244" r="30" stroke-width="2.5" fill="currentColor" fill-opacity="0.04" />
+				<circle cx={x} cy="244" r="19" stroke-width="1.5" opacity="0.7" />
+				<circle cx={x} cy="244" r="6" stroke-width="2" />
+			</g>
+		))
+	}
+
+	<!-- 上部転輪 -->
+	{rollers.map((x) => <circle cx={x} cy="205" r="7" stroke-width="2" />)}
+
+	<!-- 車体 -->
+	<path
+		d="M64 192 L104 148 H676 L748 178 L740 192 Z"
+		stroke-width="3"
+		fill="currentColor"
+		fill-opacity="0.07"
+	/>
+	<path d="M72 192 H744" stroke-width="4" />
+	<path d="M120 160 H300 M560 160 H660" stroke-width="1.2" opacity="0.6" />
+	<!-- 工具・予備履帯 -->
+	<rect x="126" y="166" width="120" height="10" rx="3" stroke-width="1.5" opacity="0.7" />
+	<rect x="600" y="164" width="22" height="18" rx="2" stroke-width="1.5" opacity="0.7" />
+	<rect x="626" y="164" width="22" height="18" rx="2" stroke-width="1.5" opacity="0.7" />
+	<!-- 排気管 -->
+	<path d="M84 170 H62 V156" stroke-width="3" />
+
+	<!-- 砲塔 -->
+	<path
+		d="M250 148 L272 98 Q276 88 288 88 H486 Q500 88 510 98 L548 128 V148 Z"
+		stroke-width="3"
+		fill="currentColor"
+		fill-opacity="0.08"
+	/>
+	<path d="M286 104 H500" stroke-width="1.2" opacity="0.6" />
+	<!-- キューポラとハッチ -->
+	<path d="M312 88 V72 Q312 64 320 64 H372 Q380 64 380 72 V88" stroke-width="2.5" />
+	<path d="M318 64 L332 48 H366" stroke-width="2" />
+	<rect x="410" y="80" width="46" height="8" rx="3" stroke-width="1.8" />
+	<!-- 照準器 -->
+	<rect x="470" y="76" width="16" height="12" rx="2" stroke-width="1.8" />
+	<!-- アンテナ -->
+	<path d="M294 88 L262 12" stroke-width="1.5" opacity="0.8" />
+
+	<!-- 防盾と主砲 -->
+	<path d="M546 104 Q566 104 566 124 Q566 144 546 144 Z" stroke-width="2.5" fill="currentColor" fill-opacity="0.08" />
+	<rect x="566" y="116" width="190" height="14" rx="3" stroke-width="2.5" />
+	<path d="M640 116 V130" stroke-width="1.5" opacity="0.7" />
+	<rect x="756" y="110" width="30" height="26" rx="4" stroke-width="2.5" />
+	<path d="M766 110 V136 M776 110 V136" stroke-width="1.2" opacity="0.7" />
+</svg>
