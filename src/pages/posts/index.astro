@@ -1,6 +1,7 @@
 ---
 import { getEmDashCollection, getTermsForEntries } from "emdash";
 import Base from "../../layouts/Base.astro";
+import TankBackdrop from "../../components/TankBackdrop.astro";
 import PostCard from "../../components/PostCard.astro";
 import Pagination from "../../components/Pagination.astro";
 
@@ -39,6 +40,7 @@ const postsWithTags = posts.map((post) => ({
 
 <Base title="特集" description="彩り継ぐの特集記事一覧">
 	<header class="band intro">
+		<div class="tank-wrap tank-wrap--sub" aria-hidden="true"><TankBackdrop /></div>
 		<div class="frame">
 			<p class="eyebrow">Archive</p>
 			<h1 class="intro__title">特集</h1>

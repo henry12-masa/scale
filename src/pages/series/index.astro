@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import TankBackdrop from "../../components/TankBackdrop.astro";
 import AdUnit from "../../components/AdUnit.astro";
 import { loadCatalogIndex } from "../../lib/catalog";
 
@@ -15,6 +16,7 @@ const span = (s: { from: string; to: string }) => (s.from ? (s.from === s.to ? `
 	description={`タミヤのスケールモデル${fmt.format(index.total)}点を、1/35 ミリタリーミニチュア・1/48 傑作機・1/700 ウォーターライン・1/24 スポーツカーなど公式のシリーズごとに。`}
 >
 	<header class="band intro">
+		<div class="tank-wrap tank-wrap--sub" aria-hidden="true"><TankBackdrop /></div>
 		<div class="frame">
 			<p class="eyebrow">{index.series.length}シリーズ · {fmt.format(index.total)}点</p>
 			<h1 class="intro__title">シリーズ一覧</h1>

@@ -3,6 +3,7 @@ export const prerender = false;
 
 import { search } from "emdash";
 import Base from "../layouts/Base.astro";
+import TankBackdrop from "../components/TankBackdrop.astro";
 import { GENRE_SHORT, colorUrl, loadColors, loadSearch, normalizeForSearch, releaseLabel } from "../lib/catalog";
 
 const query = Astro.url.searchParams.get("q")?.trim() || "";
@@ -73,6 +74,7 @@ const countLabel = nextCursor
 	description="タミヤのスケールモデルの名簿(キット名・品番・色の番号)と特集を検索"
 >
 	<header class="band intro">
+		<div class="tank-wrap tank-wrap--sub" aria-hidden="true"><TankBackdrop /></div>
 		<div class="frame">
 			<p class="eyebrow">Search</p>
 			<h1 class="intro__title">何を探していますか?</h1>

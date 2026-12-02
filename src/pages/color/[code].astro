@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import TankBackdrop from "../../components/TankBackdrop.astro";
 import AmazonBox from "../../components/AmazonBox.astro";
 import AdUnit from "../../components/AdUnit.astro";
 import {
@@ -29,6 +30,7 @@ const ymOf = (ym: string) => releaseLabel({ ym, day: "" });
 	description={`タミヤカラー ${c.code}「${c.name}」を「使用する主なタミヤカラー」に挙げているタミヤのキット${kits.length}点。${others.length ? `他社では ${others.map((o) => `${BRAND_LABEL[o.b]} ${o.n}`).join("・")}。` : ""}`}
 >
 	<header class="band intro">
+		<div class="tank-wrap tank-wrap--sub" aria-hidden="true"><TankBackdrop /></div>
 		<div class="frame">
 			<a href="/color" class="arrow-link">← 色の番号から探す</a>
 			<p class="eyebrow">タミヤカラー{c.paint?.finish && c.paint.finish !== "不明" && ` · ${c.paint.finish}`}</p>

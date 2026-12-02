@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import TankBackdrop from "../../components/TankBackdrop.astro";
 import AdUnit from "../../components/AdUnit.astro";
 import { FAMILY_DOT, PAINT_SITE, colorUrl, loadCatalogIndex, loadColors } from "../../lib/catalog";
 
@@ -25,6 +26,7 @@ const lines = LINES.map((l) => ({ ...l, list: all.filter((c) => c.code.split("-"
 	description={`タミヤカラー${all.length}色について、その色を「使用する主なタミヤカラー」に挙げているタミヤのキットを番号から逆引きできます。他社塗料の対応は塗り継ぐへ。`}
 >
 	<header class="band intro">
+		<div class="tank-wrap tank-wrap--sub" aria-hidden="true"><TankBackdrop /></div>
 		<div class="frame">
 			<p class="eyebrow">{all.length}色</p>
 			<h1 class="intro__title">色の番号から探す</h1>

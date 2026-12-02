@@ -45,3 +45,38 @@ h1, h2, h3, .feature__title {
 	word-break: auto-phrase;
 	text-wrap: balance;
 }
+
+/* ---- 見出しの背景の戦車(TankBackdrop)。トップ以外のページは小さく薄く右下に置く ---- */
+.tank-host {
+	position: relative;
+}
+
+.tank-wrap {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+.intro > .frame,
+.tank-host > :not(.tank-wrap) {
+	position: relative;
+}
+
+.tank-wrap--sub .tank-bg {
+	position: absolute;
+	right: max(-3rem, calc((100% - 1200px) / 2 - 3rem));
+	bottom: -0.25rem;
+	width: min(44%, 540px);
+	height: auto;
+	color: var(--color-brand);
+	opacity: 0.14;
+}
+
+@media (max-width: 760px) {
+	.tank-wrap--sub .tank-bg {
+		right: -30%;
+		width: 95%;
+		opacity: 0.08;
+	}
+}

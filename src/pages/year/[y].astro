@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import TankBackdrop from "../../components/TankBackdrop.astro";
 import ItemTable from "../../components/ItemTable.astro";
 import AdUnit from "../../components/AdUnit.astro";
 import AmazonBox from "../../components/AmazonBox.astro";
@@ -23,6 +24,7 @@ const byGenre = index.genres.map((g) => ({ ...g, list: kits.filter((k) => k.g ==
 	description={`タミヤ公式の製品ページで発売日が${y}年のスケールモデル${kits.length}点。${byGenre.map((g) => `${GENRE_SHORT[g.slug]}${g.list.length}点`).join("・")}。`}
 >
 	<header class="band intro">
+		<div class="tank-wrap tank-wrap--sub" aria-hidden="true"><TankBackdrop /></div>
 		<div class="frame">
 			<a href="/year" class="arrow-link">← 発売年から探す</a>
 			<p class="eyebrow">{kits.length}点</p>

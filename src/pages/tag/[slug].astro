@@ -6,6 +6,7 @@ import {
 	decodeSlug,
 } from "emdash";
 import Base from "../../layouts/Base.astro";
+import TankBackdrop from "../../components/TankBackdrop.astro";
 import PostCard from "../../components/PostCard.astro";
 import Pagination from "../../components/Pagination.astro";
 
@@ -56,6 +57,7 @@ const filteredPosts = posts.map((post) => ({
 	description={`彩り継ぐの「${term.label}」の特集一覧`}
 >
 	<header class="band intro">
+		<div class="tank-wrap tank-wrap--sub" aria-hidden="true"><TankBackdrop /></div>
 		<div class="frame archive-intro">
 			<div class="archive-intro__text">
 				<p class="eyebrow">Tag</p>

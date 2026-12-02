@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import TankBackdrop from "../../components/TankBackdrop.astro";
 import AmazonBox from "../../components/AmazonBox.astro";
 import AdUnit from "../../components/AdUnit.astro";
 import {
@@ -38,6 +39,7 @@ const amazon = [
 
 <Base title={`${k.n}(タミヤ ${k.it})の使用色と発売日`} description={desc}>
 	<header class="band intro">
+		<div class="tank-wrap tank-wrap--sub" aria-hidden="true"><TankBackdrop /></div>
 		<div class="frame">
 			<a href={k.sid ? `/series/${k.sid}` : "/series"} class="arrow-link">← {k.cat || "シリーズ一覧"}</a>
 			<p class="eyebrow">

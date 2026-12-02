@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import TankBackdrop from "../../components/TankBackdrop.astro";
 import AdUnit from "../../components/AdUnit.astro";
 import { loadCatalogIndex } from "../../lib/catalog";
 
@@ -13,6 +14,7 @@ const max = Math.max(...index.years.map(([, n]) => n));
 
 <Base title="発売年から探す(タミヤ スケールモデル)" description="タミヤのスケールモデルを、公式の製品ページに載っている発売年ごとに。新製品の多かった年や、その年に出たキットをたどれます。">
 	<header class="band intro">
+		<div class="tank-wrap tank-wrap--sub" aria-hidden="true"><TankBackdrop /></div>
 		<div class="frame">
 			<p class="eyebrow">{index.years[0]?.[0]}〜{index.years.at(-1)?.[0]}年</p>
 			<h1 class="intro__title">発売年から探す</h1>

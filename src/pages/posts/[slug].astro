@@ -10,6 +10,7 @@ import {
 import { Image, PortableText, WidgetArea } from "emdash/ui";
 import { Comments, CommentForm } from "emdash/ui/comments";
 import Base from "../../layouts/Base.astro";
+import TankBackdrop from "../../components/TankBackdrop.astro";
 import Byline from "../../components/Byline.astro";
 import PostCard from "../../components/PostCard.astro";
 import AdUnit from "../../components/AdUnit.astro";
@@ -133,7 +134,8 @@ const postAmazon = fromPost.length ? fromPost : TOOLS;
 	content={{ collection: "posts", id: post.data.id, slug }}
 >
 	<article class="post">
-		<header class="intro post-header">
+		<header class="intro post-header tank-host">
+			<div class="tank-wrap tank-wrap--sub" aria-hidden="true"><TankBackdrop /></div>
 			<div class="frame">
 				<div class="post-header__inner">
 					<a href="/posts" class="arrow-link back-link">

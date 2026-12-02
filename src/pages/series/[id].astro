@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import TankBackdrop from "../../components/TankBackdrop.astro";
 import ItemTable from "../../components/ItemTable.astro";
 import AmazonBox from "../../components/AmazonBox.astro";
 import AdUnit from "../../components/AdUnit.astro";
@@ -24,6 +25,7 @@ const span = info.from ? (info.from === info.to ? `${info.from}年` : `${info.fr
 	description={`タミヤ ${info.label}の${info.count}点(うち定番${info.current}点)を番号順に。発売日・価格・公式の状態・使用する主なタミヤカラーの数を、タミヤ公式の製品ページで確かめた名簿です。`}
 >
 	<header class="band intro">
+		<div class="tank-wrap tank-wrap--sub" aria-hidden="true"><TankBackdrop /></div>
 		<div class="frame">
 			<a href="/series" class="arrow-link">← シリーズ一覧</a>
 			<p class="eyebrow">{GENRE_SHORT[info.g] ?? info.g} · {info.count}点{span && ` · ${span}`}</p>
