@@ -178,7 +178,7 @@ const colorBlock = (codes) => codes.map((code) => {
 		...other.map((m) => `${BRAND[m.b]} ${m.n} ${m.name}(${WHY[m.why]})`),
 	];
 	const note = other.length ? "" : `\n\n他社の塗料では、公式の対応も同じ規格色も見つかっていません。名前やつやの近い色は[[/color/${code}|${code}のページ]]から塗り継ぐで確かめられます。`;
-	return `### ${code} ${e.name}(${e.n}点)\n\n${lines.length ? bullets(lines) : "塗り継ぐの対応表では、公式の対応や同じ規格色は見つかっていません。"}${note}`;
+	return `### ${code} ${e.name}(${e.n}点)\n\n${lines.length ? `${bullets(lines)}${note}` : note.trim()}`;
 }).filter(Boolean).join("\n\n");
 const usingAny = (codes) => rows.filter((r) => r.colors.some((c) => codes.includes(c.code)));
 const genreSplit = (list) => bullets(Object.entries(GLABEL).map(([g, l]) => [l, list.filter((r) => r.g === g).length]).filter(([, n]) => n).map(([l, n]) => `${l}:${n}点`));
@@ -244,6 +244,11 @@ const countBy = (list, key) => {
 	for (const r of list) m.set(key(r), (m.get(key(r)) ?? 0) + 1);
 	return [...m].sort((a, b) => b[1] - a[1]);
 };
+
+// ---- 2026-12-02 追加分(4回目)の材料
+const JGSDF_COLORS = ["XF-73", "LP-26", "TS-91"];
+const jgsdfKits = rows.filter((r) => /陸上自衛隊/.test(r.n)).sort((a, b) => a.it.localeCompare(b.it));
+const JP_AIR = ["XF-12", "LP-32", "AS-2", "XF-13", "AS-17", "XF-14", "AS-18", "XF-70", "AS-21", "LP-33", "AS-29", "XF-71"];
 
 export const features = [
 	feature(
@@ -687,6 +692,90 @@ ${bullets(limited.map((r) => `${kitLink(r)}(${r.ym ? ymJa(r) : "発売日の記�
 
 限定の製品は、いま手に入るかどうかがキットごとに違います。公式の状態とあわせて、お店でも確かめてください。
 `,
+	),
+	...[2021, 2020, 2019, 2018, 2017].map((y) => feature(
+		`new-kits-${y}`,
+		`${y}年に発売のタミヤ スケールモデル(${yearKits(y).length}点)`,
+		`タミヤ公式の製品ページで発売日が${y}年のスケールモデル${yearKits(y).length}点を、ジャンル別・発売日順に並べました。再販も含みます。`,
+		"history",
+		[],
+		yearBody(y),
+	)),
+	feature(
+		"jgsdf",
+		`陸上自衛隊のキットと濃緑色:製品名に「陸上自衛隊」が入る${jgsdfKits.length}点`,
+		`タミヤのスケールモデルで製品名に「陸上自衛隊」が入るものは${jgsdfKits.length}点。タミヤカラーの「濃緑色(陸上自衛隊)」を挙げているキットとあわせてまとめました。`,
+		"history",
+		["military"],
+		`
+タミヤのスケールモデルのうち、製品名に「陸上自衛隊」が入るものは${jgsdfKits.length}点ありました。そのうち${jgsdfKits.filter((r) => r.status === "定番製品").length}点が、公式の一覧で「定番製品」です。
+
+## 製品名に「陸上自衛隊」が入るキット
+
+${bullets(jgsdfKits.map((r) => `${kitLink(r)}(${STATUS_LABEL[r.status] ?? (r.status || "状態の記載なし").replace(/製品$/, "")}${r.ym ? `、${ymJa(r)}` : ""})`))}
+
+## 濃緑色(陸上自衛隊)
+
+タミヤカラーには、名前に「陸上自衛隊」がつく濃緑色が、アクリル・ラッカー・スプレーにあります。点数は、その色を「使用する主なタミヤカラー」に挙げているキットの数です。
+
+${colorBlock(JGSDF_COLORS)}
+
+## これらの色を挙げているキット
+
+${bullets(usingAny(JGSDF_COLORS).map((r) => `${kitLink(r)}:${r.colors.filter((c) => JGSDF_COLORS.includes(c.code)).map((c) => c.code).join("・")}`))}
+
+製品名で数えているので、名前に「陸上自衛隊」が入っていないキットはここに入っていません。
+`,
+	),
+	feature(
+		"japanese-aircraft-colors",
+		"明灰白色・濃緑色・暗緑色2など:日本の陸海軍の色名のタミヤカラーを使うキット",
+		`タミヤカラーの明灰白色・濃緑色・明灰緑色・暗緑色2・灰緑色・コックピット色(日本海軍)のどれかを挙げているキットは${usingAny(JP_AIR).length}点です。`,
+		"guide",
+		["paint"],
+		`
+タミヤカラーには、明灰白色、濃緑色、明灰緑色、暗緑色2、灰緑色、コックピット色(日本海軍)のような色があります。名前に「日本海軍」「日本陸軍」がつくものもあります。アクリル(XF)のほか、ラッカー(LP)やエアーモデルスプレー(AS)にもあります。
+
+名簿のなかで、これらの色のどれかを「使用する主なタミヤカラー」に挙げているキットは${usingAny(JP_AIR).length}点でした。日本の飛行機のキットだけでなく、アメリカやドイツの飛行機、戦車、カーのキットにも挙がっています。
+
+## 色ごとの点数と、置き換えられる塗料
+
+点数は、その色を挙げているキットの数です。置き換えは、姉妹サイト塗り継ぐの対応表のうち、タミヤ公式の互換表にある組み合わせと、他社の「公式の対応」「同じ規格色」だけを載せています。
+
+${colorBlock(JP_AIR)}
+
+## これらの色を挙げているキット
+
+${bullets(usingAny(JP_AIR).map((r) => `${kitLink(r)}:${r.colors.filter((c) => JP_AIR.includes(c.code)).map((c) => c.code).join("・")}`))}
+
+## 読むときの注意
+
+ここに挙げた色は、名前に「日本陸軍」「日本海軍」が入らないもの(XF-12 明灰白色、XF-13 濃緑色など)も含みます。日本の飛行機のキットでも、公式ページに「使用する主なタミヤカラー」がないものはここに入っていません。
+`,
+	),
+	feature(
+		"aircraft-32",
+		`1/32 エアークラフトシリーズの名簿:全${seriesOf(104010).length}点`,
+		`タミヤ 1/32 エアークラフトシリーズのうち、公式サイトに製品ページがある${seriesOf(104010).length}点の内訳。`,
+		"history",
+		[],
+		seriesBody(104010, seriesOf(104010), "タミヤの1/32 エアークラフトシリーズは、飛行機を1/32の大きなサイズで作るシリーズです。"),
+	),
+	feature(
+		"grand-prix-20",
+		`1/20 グランプリコレクションの名簿:全${seriesOf(101030).length}点`,
+		`タミヤ 1/20 グランプリコレクションのうち、公式サイトに製品ページがある${seriesOf(101030).length}点の内訳。`,
+		"history",
+		[],
+		seriesBody(101030, seriesOf(101030), "タミヤの1/20 グランプリコレクションは、レーシングカーを1/20で作るシリーズです。"),
+	),
+	feature(
+		"motorcycle-6",
+		`1/6 オートバイシリーズの名簿:全${seriesOf(102010).length}点`,
+		`タミヤ 1/6 オートバイシリーズのうち、公式サイトに製品ページがある${seriesOf(102010).length}点の内訳。`,
+		"history",
+		[],
+		seriesBody(102010, seriesOf(102010), "タミヤの1/6 オートバイシリーズは、オートバイを1/6の大きなサイズで作るシリーズです。"),
 	),
 ];
 
