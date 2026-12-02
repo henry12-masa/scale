@@ -536,6 +536,34 @@ const toolFeature = (slug, what, re, excerptTail) => {
 	].join("\n\n"));
 };
 
+// ---- 一緒に使う色。ある色を挙げているキットで、ほかにどのアクリル(X・XF)が挙がっているかを数える
+const withFeature = (slug, code) => {
+	const kits = rows.filter((r) => acrylSet(r).has(code) && acrylSet(r).size >= 3 && !/ディテールアップ|カタログ/.test(r.cat) && !ACC.test(r.n));
+	if (kits.length < 12) throw new Error(`少なすぎる: ${slug} ${kits.length}`);
+	const name = colorCount.get(code).name;
+	const rank = (l) => {
+		const m = new Map();
+		for (const r of l) for (const [c, n] of acrylSet(r)) if (c !== code) m.set(c, { c, n, k: (m.get(c)?.k ?? 0) + 1 });
+		return [...m.values()].sort((a, b) => b.k - a.k || colorSort([a.c], [b.c]));
+	};
+	const top = rank(kits).slice(0, 12);
+	const gs = Object.entries(GLABEL).map(([g, x]) => [x, kits.filter((r) => r.g === g)]).filter(([, l]) => l.length >= 5);
+	const cur = kits.filter((r) => r.status === "定番製品").sort((a, b) => acrylSet(a).size - acrylSet(b).size || a.it.localeCompare(b.it)).slice(0, 10);
+	const pct = (k, n) => Math.round((k / n) * 100);
+	return feature(slug, `${code} ${name}と一緒に使う色:キット${kits.length}点を数えた順番`, `${code} ${name}を使うキット${kits.length}点で、ほかに挙がっているアクリルの色を数えました。いちばん多いのは${top[0].c} ${top[0].n}(${pct(top[0].k, kits.length)}%)です。`, "guide", ["paint"], [
+		`公式ページの「使用する主なタミヤカラー」に${colorLink(code, name)}が挙がっているキットのうち、アクリル塗料(X・XF)が3色以上のものは${kits.length}点です。その${kits.length}点で、ほかにどの色が挙がっているかを数えました。`,
+		"## 一緒に挙がることが多い12色",
+		bullets(top.map((x) => `${colorLink(x.c, x.n)}:${x.k}点(${pct(x.k, kits.length)}%)`)),
+		...gs.flatMap(([x, l]) => [`## ${x}で多い色`, `${x}のキットは${l.length}点です。`, bullets(rank(l).slice(0, 6).map((y) => `${colorLink(y.c, y.n)}:${y.k}点(${pct(y.k, l.length)}%)`))]),
+		cur.length ? `## ${code}を使う定番のキット(色の少ない順)` : "",
+		cur.length ? bullets(cur.map((r) => `${kitLink(r)}:${acrylSet(r).size}色${r.price ? `(${yen(r.price)})` : ""}`)) : "",
+		altText([code, ...top.map((x) => x.c)]) ? "## 代わりに使える色" : "",
+		altText([code, ...top.map((x) => x.c)]),
+		"## 読むときの注意",
+		`一緒に挙がっている色は、混ぜて使う色とは限りません。同じキットの別の部分に使う色も数えています。生産休止のキットも入っています。${colorNote}`,
+	].filter(Boolean).join("\n\n"));
+};
+
 export const features = [
 	feature(
 		"most-used-colors",
@@ -1420,6 +1448,53 @@ ${bullets(usingAny(JP_AIR).map((r) => `${kitLink(r)}:${r.colors.filter((c) => JP
 	starterFeature("starter-jgsdf", "陸上自衛隊の車両", (r) => r.g === "military" && /陸上自衛隊/.test(r.n) && !FIG.test(r.n)),
 	starterFeature("starter-toyota-nissan", "トヨタ・ニッサンの車", (r) => r.g === "car" && /トヨタ|ニッサン|NISSAN/i.test(r.n)),
 	starterFeature("starter-race-cars", "車のレースモデル(1/12・1/20)", (r) => r.g === "car" && (r.scale === "1/12" || r.scale === "1/20")),
+	// ---- 題材別(まだどの記事にもなかったキットを中心に)
+	subjectFeature("military-french", "フランスの戦車・車両・人形", "フランスの戦車・車両・人形", /フランス|B1 bis|ソミュア|AMX|ルクレール|シトロエン/, /フランス戦線|エッチング/, [], ["military"]),
+	subjectFeature("military-italian", "イタリアの戦車と自走砲", "イタリアの戦車と自走砲", /イタリア(中?戦車|突撃砲|自走砲|軍)|セモベンテ|カーロ・?アルマート/, null, [], ["military"]),
+	subjectFeature("military-churchill-matilda", "チャーチル・マチルダ・バレンタイン", "チャーチル・マチルダ・バレンタイン", /チャーチル|マチルダ|バレンタイン/, /エッチング/, [], ["military"]),
+	subjectFeature("military-su", "SU-76・SU-85・SU-122などソビエトの自走砲", "ソビエトの自走砲", /SU-?\d/, null, [], ["military"]),
+	subjectFeature("military-bt", "BT-7とBT-42", "BT-7とBT-42", /BT-\d/, null, [], ["military"]),
+	subjectFeature("military-hummel-nashorn", "ナースホルン・フンメル・ヴェスペ", "ナースホルン・フンメル・ヴェスペ", /ナースホルン|フンメル|ヴェスペ/, null, [], ["military"]),
+	subjectFeature("military-brummbar-sturmtiger", "ブルムベア・ストームタイガー", "ブルムベア・ストームタイガー", /ブルムベア|ストームタイガー/, null, [], ["military"]),
+	subjectFeature("military-jagdpanzer4", "IV号駆逐戦車とIV号突撃砲", "IV号駆逐戦車とIV号突撃砲", /IV号駆逐戦車|IV号突撃砲/, null, [], ["military"]),
+	subjectFeature("military-anti-tank-guns", "対戦車砲", "対戦車砲", /対戦車砲/, /自走/, [], ["military"]),
+	subjectFeature("military-flak", "ドイツの対空機関砲と高射機関砲", "ドイツの対空機関砲と高射機関砲", /ドイツ.*(対空機関砲|高射機関砲|4連高射砲|高射砲兵)/, null, [], ["military"]),
+	subjectFeature("military-howitzers", "25ポンド砲・155mm砲などの大砲と自走榴弾砲", "大砲と自走榴弾砲", /25ポンド砲|155mm|自走榴弾砲/, null, [], ["military"]),
+	subjectFeature("military-german-halftracks", "ドイツの8トン・18トンハーフトラック", "ドイツの8トン・18トンハーフトラック", /ドイツ.*(8トン|18トン)/, null, [], ["military"]),
+	subjectFeature("military-staff-cars", "大型軍用乗用車とスタッフカー", "大型軍用乗用車とスタッフカー", /シュタイヤー ?1500|ホルヒ|スタッフカー|コマンドワーゲン/, null, [], ["military"]),
+	subjectFeature("military-british-vehicles", "ブレンガンキャリヤー・ティリー・SASなどイギリスの車両", "ブレンガンキャリヤー・ティリー・SASなど", /ブレンガン|ティリー|S\.A\.S|L\.?R\.?D\.?G|ダイムラー|クォード|イギリス.*野戦救急車/, null, [], ["military"]),
+	subjectFeature("military-jeeps", "M151・ハマー・ガマゴートなどアメリカの車両", "M151・ハマー・ガマゴートなど", /ジープ|M151|ハマー|ガマゴート|現用多用途装輪車|フォード GPA/, /S\.A\.S/, [], ["military"]),
+	subjectFeature("military-africa", "製品名に「アフリカ」とあるキット", "製品名に「アフリカ」とあるもの", /アフリカ/, null, [], ["military"]),
+	subjectFeature("military-soviet-infantry", "ソビエト歩兵・戦車兵の人形", "ソビエト歩兵・戦車兵の人形", /(ソビエト|ロシア).*(歩兵|戦車兵|戦車チーム|野戦指揮官)/, /歩兵戦/, [], ["military"]),
+	subjectFeature("military-british-infantry", "イギリス歩兵の人形", "イギリス歩兵の人形", /イギリス.*(歩兵|空挺兵|戦車兵)/, /歩兵戦車|歩兵戦闘車/, [], ["military"]),
+	subjectFeature("military-officers", "将軍・指揮官の人形", "将軍・指揮官の人形", /指揮官|ゼネラル|ジェネラル|将校|元帥/, /指揮官車/, [], ["military"]),
+	subjectFeature("military-animals-bikes", "動物・馬・自転車が入ったキット", "動物・馬・自転車が入ったキット", /動物|乗馬|自転車/, null, [], ["military"]),
+	subjectFeature("military-tractors", "トラクター・ブルドーザー・牽引車", "トラクター・ブルドーザー・牽引車", /トラクター|ブルドーザー|牽引車/, null, [], ["military"]),
+	subjectFeature("military-wwi", "製品名に「WWI」とあるキット", "製品名に「WWI」とあるもの", /WWI(?!I)/, null, [], ["military"]),
+	subjectFeature("aircraft-hellcat-wildcat", "ヘルキャット・ワイルドキャット・バッファロー", "ヘルキャット・ワイルドキャット・バッファロー", /ヘルキャット|ワイルドキャット|マートレット|バッファロー/, null, [], ["aircraft", "italeri"]),
+	subjectFeature("aircraft-skyraider", "スカイレイダー", "スカイレイダー", /スカイレイダー/, null, [], ["aircraft", "italeri"]),
+	subjectFeature("aircraft-lancaster", "ランカスター", "ランカスター", /ランカスター/, null, [], ["aircraft", "italeri"]),
+	subjectFeature("aircraft-beaufighter", "ボーファイター", "ボーファイター", /ボーファイター/, null, [], ["aircraft", "italeri"]),
+	subjectFeature("aircraft-swordfish", "ソードフィッシュ", "ソードフィッシュ", /ソードフィッシュ/, /張線/, [], ["aircraft", "italeri"]),
+	subjectFeature("aircraft-dornier-335", "ドルニエDo335", "ドルニエDo335", /Do335/, null, [], ["aircraft", "italeri"]),
+	subjectFeature("aircraft-gekko", "月光", "月光", /月光/, null, [], ["aircraft"]),
+	subjectFeature("aircraft-hayate-raiden-shiden", "疾風・雷電・紫電", "疾風・雷電・紫電", /疾風|雷電|紫電/, null, [], ["aircraft"]),
+	subjectFeature("aircraft-betty", "一式陸上攻撃機と百式司令部偵察機", "一式陸上攻撃機と百式司令部偵察機", /一式陸上攻撃機|百式司/, null, [], ["aircraft"]),
+	subjectFeature("aircraft-meteor", "ミーティア", "ミーティア", /ミーティア/, null, [], ["aircraft", "italeri"]),
+	subjectFeature("aircraft-hornet", "F/A-18 ホーネット", "F/A-18 ホーネット", /F\/A-18/, null, [], ["aircraft", "italeri"]),
+	subjectFeature("aircraft-f22-f117", "F-22・YF-22・YF-23・F-117", "F-22・YF-22・YF-23・F-117", /F-117|F-22|YF-2[23]/, null, [], ["aircraft", "italeri"]),
+	subjectFeature("aircraft-mirage-rafale", "ミラージュ・ラファールなどフランスの飛行機", "フランスの飛行機", /ミラージュ|ラファール|デヴォアティーヌ/, null, [], ["aircraft", "italeri"]),
+	subjectFeature("aircraft-harrier", "ハリアー", "ハリアー", /ハリアー/, /サハリアーナ/, [], ["aircraft", "italeri"]),
+	subjectFeature("aircraft-skyhawk-intruder", "スカイホーク・イントルーダー・スカイレイ・コルセアII", "スカイホーク・イントルーダー・スカイレイ・コルセアII", /スカイホーク|イントルーダー|スカイレイ(?!ダー)|コルセアII/, null, [], ["aircraft", "italeri"]),
+	subjectFeature("aircraft-airliners-shuttle", "旅客機とスペースシャトル", "旅客機とスペースシャトル", /エンブラエル|スペースシャトル/, null, [], ["aircraft"]),
+	subjectFeature("aircraft-german-others", "He219・Ju88・He162・Bf110・Hs129", "He219・Ju88・He162・Bf110・Hs129", /He219|Ju88|He162|Bf110|Hs129/, null, [], ["aircraft", "italeri"]),
+	subjectFeature("german-navy-ships", "ドイツ海軍の艦船", "ドイツ海軍の艦船", /ドイツ|Uボート|ビスマルク|ティルピッツ|テルピッツ/, null, [], ["ship"]),
+	subjectFeature("jmsdf-ships", "海上自衛隊の艦船", "海上自衛隊の艦船", /海上自衛隊/, null, [], ["ship"]),
+	subjectFeature("ship-diorama", "艦船の情景セットと搭載機・兵装セット", "艦船の情景セットと搭載機・兵装セット", /情景|搭載機|艦載機|兵装セット|小艦艇|艦載艇/, null, [], ["ship"]),
+	subjectFeature("landcruiser-4wd", "ランドクルーザー・パジェロなどの4WD", "ランドクルーザー・パジェロなど", /ランドクルーザー|パジェロ|ハイラックス|RAV4/, null, [], ["car"]),
+	subjectFeature("car-figures", "車とオートバイにそえる人形", "車とオートバイにそえる人形", /フレンズ|モータースポーツチーム|メカニック|ライダー|フィギュアセット/, null, [], ["car", "bike"]),
+	// ---- 一緒に使う色
+	...["XF-60", "XF-61", "XF-64", "XF-62", "XF-63", "XF-59", "XF-52", "XF-49", "XF-57", "XF-65", "XF-58", "XF-51", "XF-84", "XF-85", "XF-56", "XF-16", "XF-15", "XF-19", "XF-24", "XF-53", "XF-55", "XF-67", "XF-88", "X-10", "X-11", "X-12", "X-18", "X-27", "X-31", "X-32"].map((c) => withFeature(`with-${c.toLowerCase()}`, c)),
 ];
 
 // 特集リンクの題名を入れる
