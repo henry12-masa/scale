@@ -288,6 +288,40 @@ ${genreSplit(kits)}
 	);
 };
 
+// ---- 題材別の特集(スケールをまたいで比べる)。製品名で拾い、別物は not で除く
+const PARTS = /エッチング(グリル|パーツ)セット|砲弾セット|キャタピラ|コーティングシート|エッチンググリル/;
+const subjectFeature = (slug, title, what, re, not, tags = []) => {
+	const list = rows.filter((r) => re.test(r.n) && !(not && not.test(r.n)) && !/ディテールアップ|カタログ/.test(r.cat) && !PARTS.test(r.n));
+	const done = list.filter((r) => /完成品/.test(`${r.n}${r.cat}`));
+	const kits = list.filter((r) => !done.includes(r));
+	const cur = kits.filter((r) => r.status === "定番製品");
+	const scales = [...new Set(kits.map((r) => r.scale || "スケールの記載なし"))].sort((a, b) => (Number(a.slice(2)) || 1e6) - (Number(b.slice(2)) || 1e6));
+	const st = (r) => STATUS_LABEL[r.status] ?? (r.status || "状態の記載なし").replace(/製品$/, "");
+	const line = (r) => `${kitLink(r)}(${[st(r), r.ym ? ymJa(r) : "", r.price ? yen(r.price) : "", r.colors.length ? `使う色の欄あり` : ""].filter(Boolean).join("、")})`;
+	const cheap = [...cur].filter((r) => r.price).sort((a, b) => a.price - b.price);
+	return feature(slug, `${title}:スケール別の${kits.length}点`, `タミヤの${what}のキット${kits.length}点を、スケール別に状態・発売日・価格で比べます。いま定番は${cur.length}点です。`, "guide", tags, `
+タミヤ公式サイトに製品ページがある${what}のキットは${kits.length}点で、いま公式で「定番製品」になっているのは${cur.length}点です。${done.length ? `ほかに完成品が${done.length}点あります。` : ""}
+
+${cur.length ? `## いま定番のもの
+
+${bullets(cur.map(line))}${cheap.length > 1 ? `
+
+定番のなかの価格は${yen(cheap[0].price)}から${yen(cheap.at(-1).price)}までです。` : ""}` : "いま定番のキットはありません。"}
+
+${scales.map((sc) => `## ${sc}
+
+${bullets(kits.filter((r) => (r.scale || "スケールの記載なし") === sc).map(line))}`).join(String.fromCharCode(10, 10))}
+
+${done.length ? `## 完成品
+
+${bullets(done.map(line))}
+
+` : ""}## 読むときの注意
+
+製品名で拾っています。名前に書かれていないものは入っていません。発売日は、再販されたものでは再販の日付のことがあります。価格と状態は、取得した日の公式の一覧のものです。
+`);
+};
+
 export const features = [
 	feature(
 		"most-used-colors",
@@ -930,6 +964,20 @@ ${bullets(usingAny(JP_AIR).map((r) => `${kitLink(r)}:${r.colors.filter((c) => JP
 		["XF-15"],
 		"XF-15 フラットフレッシュは、名簿のなかで「使用する主なタミヤカラー」に多く挙がっている色のひとつです。",
 	),
+	subjectFeature("tank-tiger", "タイガーIのタミヤキット", "タイガーI", /タイガー\s?I(?!I)/, /キングタイガー|F-5E/, ["military"]),
+	subjectFeature("tank-king-tiger", "キングタイガーのタミヤキット", "キングタイガー", /キングタイガー/, null, ["military"]),
+	subjectFeature("tank-panther", "パンサー戦車のタミヤキット", "パンサー戦車とヤークトパンサー", /パンサー/, /ピンクパンサー/, ["military"]),
+	subjectFeature("tank-sherman", "シャーマン戦車のタミヤキット", "シャーマン戦車", /シャーマン/, null, ["military"]),
+	subjectFeature("tank-t34", "T-34のタミヤキット", "T-34", /T-?34/, null, ["military"]),
+	subjectFeature("aircraft-zero", "零戦のタミヤキット", "零式艦上戦闘機", /零式艦上戦闘機|零戦/, null),
+	subjectFeature("aircraft-f14", "F-14 トムキャットのタミヤキット", "F-14 トムキャット", /F-14/, null),
+	subjectFeature("aircraft-bf109", "Bf109のタミヤキット", "メッサーシュミット Bf109", /Bf\s?109/, null),
+	subjectFeature("aircraft-spitfire", "スピットファイアのタミヤキット", "スピットファイア", /スピットファイア/, null),
+	subjectFeature("aircraft-mustang", "P-51 マスタングのタミヤキット", "P-51・F-51 マスタング", /マスタング/, /フォード/),
+	subjectFeature("yamato-musashi", "戦艦 大和・武蔵のタミヤキット", "戦艦 大和・武蔵", /大和|武蔵/, null),
+	subjectFeature("skyline-gtr", "GT-Rのタミヤキット", "スカイラインGT-R・NISSAN GT-R", /GT-R/, /CLK/),
+	subjectFeature("fairlady-z", "フェアレディZのタミヤキット", "フェアレディZ", /フェアレディ/, null),
+	subjectFeature("porsche", "ポルシェのタミヤキット", "ポルシェ", /ポルシェ/, /砲塔|戦車/),
 ];
 
 // 特集リンクの題名を入れる
