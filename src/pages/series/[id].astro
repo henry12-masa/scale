@@ -1,0 +1,75 @@
+---
+import Base from "../../layouts/Base.astro";
+import ItemTable from "../../components/ItemTable.astro";
+import AmazonBox from "../../components/AmazonBox.astro";
+import { GENRE_SHORT, loadCatalogIndex, loadSeries } from "../../lib/catalog";
+import { TOOLS } from "../../lib/amazon";
+
+const id = Astro.params.id ?? "";
+const index = await loadCatalogIndex(Astro.url.origin);
+if (!index) return new Response("名簿データを読み込めませんでした", { status: 500 });
+const info = index.series.find((s) => s.id === id);
+if (!info) return Astro.rewrite("/404");
+const kits = (await loadSeries(id, Astro.url.origin)) ?? [];
+Astro.response.headers.set("Cache-Control", "public, max-age=3600");
+
+const filter = Astro.url.searchParams.get("st") === "current" ? "current" : "all";
+const shown = filter === "current" ? kits.filter((k) => k.st === "定番製品") : kits;
+const span = info.from ? (info.from === info.to ? `${info.from}年` : `${info.from}〜${info.to}年`) : "";
+---
+
+<Base
+	title={`タミヤ ${info.label} 全${info.count}点の一覧`}
+	description={`タミヤ ${info.label}の${info.count}点(うち定番${info.current}点)を番号順に。発売日・価格・公式の状態・使用する主なタミヤカラーの数を、タミヤ公式の製品ページで確かめた名簿です。`}
+>
+	<header class="band intro">
+		<div class="frame">
+			<a href="/series" class="arrow-link">← シリーズ一覧</a>
+			<p class="eyebrow">{GENRE_SHORT[info.g] ?? info.g} · {info.count}点{span && ` · ${span}`}</p>
+			<h1 class="intro__title">{info.label}</h1>
+			<p class="intro__lead">番号順の全{info.count}点。そのうち{info.current}点が、いまタミヤ公式で「定番製品」になっています。製品名から、使う色と他社の塗料の対応番号のページへ進めます。</p>
+			<ul class="chips tabs">
+				<li><a href={`/series/${id}`} class="chip" aria-current={filter === "all" ? "page" : undefined}>すべて <span class="count">{info.count}</span></a></li>
+				<li><a href={`/series/${id}?st=current`} class="chip" aria-current={filter === "current" ? "page" : undefined}>定番だけ <span class="count">{info.current}</span></a></li>
+			</ul>
+		</div>
+	</header>
+
+	<section class="band section" aria-label="一覧">
+		<div class="frame">
+			<ItemTable items={shown} showSeries={false} caption={info.label} />
+			<AmazonBox title="あると便利な道具" links={TOOLS} />
+			<p class="source">
+				出典:タミヤ公式の製品一覧・製品ページ・定番製品の一覧(std.csv)、{index.updated}取得。発売は公式ページに載っている日付で、再販されたものは再販の日付のことがあります。
+			</p>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.tabs {
+		list-style: none;
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--spacing-2);
+		margin-top: var(--spacing-5);
+	}
+
+	.tabs .chip[aria-current="page"] {
+		background: var(--color-brand);
+		color: var(--color-on-brand);
+	}
+
+	.count {
+		margin-left: 2px;
+		font-family: var(--font-mono);
+		opacity: 0.75;
+	}
+
+	.source {
+		margin-top: var(--spacing-8);
+		font-size: var(--font-size-xs);
+		line-height: 1.8;
+		color: var(--color-muted);
+	}
+</style>

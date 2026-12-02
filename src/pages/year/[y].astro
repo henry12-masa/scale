@@ -1,0 +1,82 @@
+---
+import Base from "../../layouts/Base.astro";
+import ItemTable from "../../components/ItemTable.astro";
+import { GENRE_SHORT, loadCatalogIndex, loadYear } from "../../lib/catalog";
+
+const y = Number(Astro.params.y);
+const index = await loadCatalogIndex(Astro.url.origin);
+if (!index) return new Response("名簿データを読み込めませんでした", { status: 500 });
+const pos = index.years.findIndex(([yy]) => yy === y);
+if (pos < 0) return Astro.rewrite("/404");
+const kits = (await loadYear(y, Astro.url.origin)) ?? [];
+Astro.response.headers.set("Cache-Control", "public, max-age=3600");
+const prev = index.years[pos - 1]?.[0];
+const next = index.years[pos + 1]?.[0];
+const byGenre = index.genres.map((g) => ({ ...g, list: kits.filter((k) => k.g === g.slug) })).filter((g) => g.list.length);
+---
+
+<Base
+	title={`${y}年に発売のタミヤ スケールモデル(${kits.length}点)`}
+	description={`タミヤ公式の製品ページで発売日が${y}年のスケールモデル${kits.length}点。${byGenre.map((g) => `${GENRE_SHORT[g.slug]}${g.list.length}点`).join("・")}。`}
+>
+	<header class="band intro">
+		<div class="frame">
+			<a href="/year" class="arrow-link">← 発売年から探す</a>
+			<p class="eyebrow">{kits.length}点</p>
+			<h1 class="intro__title">{y}年に発売のキット</h1>
+			<p class="intro__lead">公式の製品ページの発売日が{y}年のものです。再販のキットは再販の年に入っていることがあります。</p>
+			<ul class="chips tabs">
+				{byGenre.map((g) => <li><a href={`#g-${g.slug}`} class="chip">{GENRE_SHORT[g.slug]} <span class="count">{g.list.length}</span></a></li>)}
+			</ul>
+		</div>
+	</header>
+
+	<section class="band section" aria-label="一覧">
+		<div class="frame">
+			{
+				byGenre.map((g) => (
+					<>
+						<h2 id={`g-${g.slug}`} class="section-head__title g-h">{g.label}</h2>
+						<ItemTable items={g.list} caption={`${y}年 ${g.label}`} />
+					</>
+				))
+			}
+			<nav class="pn" aria-label="前後の年">
+				{prev ? <a href={`/year/${prev}`}>← {prev}年</a> : <span />}
+				{next && <a href={`/year/${next}`}>{next}年 →</a>}
+			</nav>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.tabs {
+		list-style: none;
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--spacing-2);
+		margin-top: var(--spacing-5);
+	}
+
+	.count {
+		margin-left: 2px;
+		font-family: var(--font-mono);
+		color: var(--color-muted);
+	}
+
+	.g-h {
+		margin: var(--spacing-10) 0 var(--spacing-4);
+		scroll-margin-top: var(--spacing-16);
+	}
+
+	.g-h:first-child {
+		margin-top: 0;
+	}
+
+	.pn {
+		display: flex;
+		justify-content: space-between;
+		margin-top: var(--spacing-8);
+		font-family: var(--font-mono);
+	}
+</style>

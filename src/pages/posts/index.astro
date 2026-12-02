@@ -1,0 +1,152 @@
+---
+import { getEmDashCollection, getTermsForEntries } from "emdash";
+import Base from "../../layouts/Base.astro";
+import PostCard from "../../components/PostCard.astro";
+import Pagination from "../../components/Pagination.astro";
+
+// Sort in the database rather than in JS — lets the DB use its index on
+// published_at and avoids a full-table scan on the client.
+const cursor = Astro.url.searchParams.get("cursor") || undefined;
+const {
+	entries: posts,
+	cacheHint,
+	nextCursor,
+} = await getEmDashCollection("posts", {
+	orderBy: { published_at: "desc" },
+	limit: 20,
+	cursor,
+});
+
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+// Single batched query for tags across all posts, instead of one
+// getEntryTerms() call per post (which would be N round-trips).
+// Bylines are already hydrated on entry.data.bylines.
+const tagsByEntry = await getTermsForEntries(
+	"posts",
+	posts.map((p) => p.data.id),
+	"tag",
+);
+
+// テーマで探す(最初のページだけに出す)。slug は data/features.mjs の特集と合わせる
+const THEMES: { label: string; items: [string, string][] }[] = [];
+
+const postsWithTags = posts.map((post) => ({
+	post,
+	tags: tagsByEntry.get(post.data.id) ?? [],
+}));
+---
+
+<Base title="特集" description="彩り継ぐの特集記事一覧">
+	<header class="band intro">
+		<div class="frame">
+			<p class="eyebrow">Archive</p>
+			<h1 class="intro__title">特集</h1>
+			<p class="intro__lead">シリーズの歩みや色の選び方など、名簿をまたいで読む記事。数字はどれもタミヤ公式の製品ページから数えています。</p>
+		</div>
+	</header>
+
+	{
+		!cursor && THEMES.length > 0 && (
+			<nav class="band section themes" aria-labelledby="themes-title">
+				<div class="frame">
+					<h2 id="themes-title" class="eyebrow">テーマで探す</h2>
+					<dl class="themes__list">
+						{THEMES.map((t) => (
+							<div class="themes__row">
+								<dt class="themes__label">{t.label}</dt>
+								<dd>
+									<ul class="chips">
+										{t.items.map(([slug, label]) => (
+											<li><a href={`/posts/${slug}`} class="chip">{label}</a></li>
+										))}
+									</ul>
+								</dd>
+							</div>
+						))}
+					</dl>
+				</div>
+			</nav>
+		)
+	}
+
+	<section class="band section archive-band">
+		<div class="frame">
+			{
+				posts.length === 0 ? (
+					<div class="empty-state">
+						<h2 class="empty-state__title">
+							{cursor ? "これ以上の記事はありません" : "まだ記事がありません"}
+						</h2>
+						<p class="empty-state__text">
+							{cursor
+								? "特集はここまでです。"
+								: "公開した特集が、ここに並びます。"}
+						</p>
+						{cursor && (
+							<div class="empty-state__actions">
+								<a href="/posts" class="btn btn--ghost">
+									最初のページ
+								</a>
+							</div>
+						)}
+					</div>
+				) : (
+					<>
+						<ol class="archive__list">
+							{postsWithTags.map(({ post, tags }) => (
+								<li>
+									<PostCard post={post} tags={tags} variant="row" />
+								</li>
+							))}
+						</ol>
+						<Pagination
+							basePath="/posts"
+							cursor={cursor}
+							nextCursor={nextCursor}
+						/>
+					</>
+				)
+			}
+		</div>
+	</section>
+</Base>
+
+<style>
+	/* The band's rule doubles as the first row divider */
+	.archive-band {
+		padding-block-start: 0;
+	}
+
+	.themes__list {
+		display: grid;
+		gap: 0.75rem;
+		margin-block-start: 0.75rem;
+	}
+
+	.themes__row {
+		display: grid;
+		grid-template-columns: 9rem 1fr;
+		gap: 0.5rem 1rem;
+		align-items: baseline;
+	}
+
+	.themes__label {
+		font-weight: 600;
+		font-size: 0.875rem;
+	}
+
+	@media (max-width: 640px) {
+		.themes__row {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.archive__list {
+		list-style: none;
+	}
+
+	.archive__list > li + li {
+		border-block-start: 1px solid var(--color-border);
+	}
+</style>

@@ -1,0 +1,31 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "scale-curation",
+	"main": "./src/worker.ts",
+	"compatibility_date": "2026-02-24",
+	"compatibility_flags": ["nodejs_compat"],
+	// 2026-12-02 作成。D1「scale-curation」・KV「scale-curation-session」・R2「scale-curation-media」
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "scale-curation",
+			"database_id": "2d3b76e1-642b-43ff-9cfc-fca5769695a3",
+		},
+	],
+	"kv_namespaces": [
+		{
+			"binding": "SESSION",
+			"id": "8722629be84c4d719380d95ee3f03341",
+		},
+	],
+	"r2_buckets": [
+		{
+			"binding": "MEDIA",
+			"bucket_name": "scale-curation-media",
+		},
+	],
+	"routes": [{ "pattern": "scale.napoblog.com", "custom_domain": true }],
+	"triggers": {
+		"crons": ["* * * * *"],
+	},
+}

@@ -1,0 +1,290 @@
+---
+import { getEmDashCollection, getSiteSettings } from "emdash";
+import Base from "../layouts/Base.astro";
+import ItemTable from "../components/ItemTable.astro";
+import { PAINT_SITE, colorUrl, loadCatalogIndex, loadYear, thisYear } from "../lib/catalog";
+import { resolveBlogSiteIdentity } from "../utils/site-identity";
+
+const [index, { entries: posts, cacheHint: postsHint }, settings] = await Promise.all([
+	loadCatalogIndex(Astro.url.origin),
+	getEmDashCollection("posts", { orderBy: { published_at: "desc" }, limit: 3 }),
+	getSiteSettings(),
+]);
+if (!index) return new Response("名簿データを読み込めませんでした", { status: 500 });
+const { siteTitle, siteTagline } = resolveBlogSiteIdentity(settings);
+if (Astro.cache?.enabled) Astro.cache.set(postsHint);
+
+// 今年(なければ名簿のいちばん新しい年)の新しい順に12点
+const years = index.years.map(([y]) => y);
+const y0 = years.includes(thisYear()) ? thisYear() : years.filter((y) => y <= thisYear()).at(-1) ?? years.at(-1)!;
+const recent = [...((await loadYear(y0, Astro.url.origin)) ?? [])].reverse().slice(0, 12);
+const fmt = new Intl.NumberFormat("ja-JP");
+const mainSeries = [...index.series].sort((a, b) => b.count - a.count).slice(0, 12);
+---
+
+<Base title={siteTitle} description={siteTagline}>
+	<header class="band intro">
+		<div class="frame hero">
+			<div>
+				<p class="eyebrow">Tamiya Scale Model Catalog</p>
+				<h1 class="intro__title hero__title">このキット、<br />何色で塗る?</h1>
+				<p class="intro__lead">{siteTagline}</p>
+				<form class="q" action="/search" method="get" role="search">
+					<label for="q-input" class="sr-only">キット名・品番・色の番号</label>
+					<input id="q-input" name="q" type="search" placeholder="タイガー、35146、XF-60 など" />
+					<button type="submit" class="btn">探す</button>
+				</form>
+				<div class="hero__actions">
+					<a href="/series" class="btn btn--ghost">シリーズから</a>
+					<a href="/year" class="btn btn--ghost">発売年から</a>
+					<a href="/color" class="btn btn--ghost">色の番号から</a>
+				</div>
+			</div>
+			<dl class="stats">
+				<div><dt>収録キット</dt><dd>{fmt.format(index.total)}<small>点</small></dd></div>
+				<div><dt>うち定番</dt><dd>{fmt.format(index.current)}<small>点</small></dd></div>
+				<div><dt>使う色つき</dt><dd>{fmt.format(index.withColors)}<small>点</small></dd></div>
+				<div><dt>タミヤカラー</dt><dd>{index.colorCount}<small>色</small></dd></div>
+			</dl>
+		</div>
+	</header>
+
+	<section class="band section" aria-labelledby="how-h">
+		<div class="frame">
+			<h2 id="how-h" class="section-head__title">キットから、他社の塗料の番号まで</h2>
+			<ol class="how">
+				<li><b>キットを探す</b><span>品番・名前・シリーズ・発売年から。公式の「定番」か「生産休止」かもわかります。</span></li>
+				<li><b>使う色を見る</b><span>タミヤ公式の製品ページに載っている「使用する主なタミヤカラー」をまとめています。</span></li>
+				<li><b>手持ちの塗料に置き換える</b><span>Mr.カラー・水性ホビーカラー・ガイアカラーの対応番号を、姉妹サイト<a href={PAINT_SITE} rel="noopener">塗り継ぐ</a>の対応表から並べています。</span></li>
+			</ol>
+		</div>
+	</section>
+
+	{
+		recent.length > 0 && (
+			<section class="band section" aria-labelledby="new-h">
+				<div class="frame">
+					<div class="section-head">
+						<h2 id="new-h" class="section-head__title">{y0}年に発売のキット(新しい順)</h2>
+						<a href={`/year/${y0}`} class="arrow-link">{y0}年をすべて見る →</a>
+					</div>
+					<ItemTable items={recent} showGenre />
+				</div>
+			</section>
+		)
+	}
+
+	<section class="band section" aria-labelledby="series-h">
+		<div class="frame">
+			<div class="section-head">
+				<h2 id="series-h" class="section-head__title">シリーズから探す</h2>
+				<a href="/series" class="arrow-link">{index.series.length}シリーズすべて →</a>
+			</div>
+			<ul class="chips cloud">
+				{mainSeries.map((s) => <li><a href={`/series/${s.id}`} class="chip">{s.label} <span class="count">{s.count}</span></a></li>)}
+			</ul>
+		</div>
+	</section>
+
+	<section class="band section" aria-labelledby="colors-h">
+		<div class="frame">
+			<div class="section-head">
+				<h2 id="colors-h" class="section-head__title">よく使われるタミヤカラー</h2>
+				<a href="/color" class="arrow-link">{index.colorCount}色すべて →</a>
+			</div>
+			<ul class="chips cloud">
+				{index.topColors.slice(0, 24).map(([code, name, n]) => <li><a href={colorUrl(code)} class="chip"><b class="mono">{code}</b> {name} <span class="count">{n}</span></a></li>)}
+			</ul>
+		</div>
+	</section>
+
+	{
+		posts.length > 0 && (
+			<section class="band section" aria-labelledby="features-heading">
+				<div class="frame">
+					<div class="section-head">
+						<h2 id="features-heading" class="section-head__title">特集</h2>
+						<a href="/posts" class="arrow-link">すべての特集 →</a>
+					</div>
+					<ul class="features">
+						{posts.map((post) => (
+							<li>
+								<a href={`/posts/${post.id}`} class="feature">
+									<span class="feature__title">{post.data.title}</span>
+									{post.data.excerpt && <span class="feature__excerpt">{post.data.excerpt}</span>}
+								</a>
+							</li>
+						))}
+					</ul>
+				</div>
+			</section>
+		)
+	}
+</Base>
+
+<style>
+	.hero {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: end;
+		gap: var(--spacing-8);
+	}
+
+	.hero__title {
+		max-width: none;
+	}
+
+	.q {
+		display: flex;
+		gap: var(--spacing-2);
+		max-width: 34rem;
+		margin-top: var(--spacing-6);
+	}
+
+	.q input {
+		flex: 1;
+		min-width: 0;
+		min-height: 2.75rem;
+		padding: 0 var(--spacing-4);
+		border: 1px solid var(--color-border-strong);
+		border-radius: var(--radius);
+		background: var(--color-surface);
+		color: var(--color-text);
+		font: inherit;
+	}
+
+	.hero__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--spacing-3);
+		margin-top: var(--spacing-4);
+	}
+
+	.stats {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(7rem, 1fr));
+		gap: var(--spacing-3);
+	}
+
+	.stats > div {
+		padding: var(--spacing-4);
+		background: var(--color-surface);
+		border-radius: var(--radius-lg);
+		box-shadow: var(--shadow-card);
+	}
+
+	.stats dt {
+		font-size: var(--font-size-xs);
+		color: var(--color-muted);
+	}
+
+	.stats dd {
+		margin: 0;
+		font-family: var(--font-mono);
+		font-size: var(--font-size-3xl);
+		font-weight: 500;
+		line-height: 1.1;
+	}
+
+	.stats small {
+		margin-left: 2px;
+		font-family: var(--font-body);
+		font-size: var(--font-size-sm);
+		color: var(--color-muted);
+	}
+
+	.how {
+		list-style: none;
+		counter-reset: how;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+		gap: var(--spacing-4);
+		margin-top: var(--spacing-5);
+	}
+
+	.how li {
+		counter-increment: how;
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-2);
+		padding: var(--spacing-5);
+		background: var(--color-surface);
+		border-radius: var(--radius-lg);
+		box-shadow: var(--shadow-card);
+	}
+
+	.how b::before {
+		content: counter(how) ". ";
+		font-family: var(--font-mono);
+		color: var(--color-brand);
+	}
+
+	.how span {
+		font-size: var(--font-size-sm);
+		line-height: 1.8;
+		color: var(--color-text-secondary);
+	}
+
+	.cloud {
+		list-style: none;
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--spacing-2);
+	}
+
+	.count {
+		margin-left: 2px;
+		font-family: var(--font-mono);
+		color: var(--color-muted);
+	}
+
+	.mono {
+		font-family: var(--font-mono);
+	}
+
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+	}
+
+	.features {
+		list-style: none;
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+		gap: var(--spacing-4);
+	}
+
+	.feature {
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-2);
+		height: 100%;
+		padding: var(--spacing-6);
+		background: var(--color-surface);
+		border-radius: var(--radius-xl);
+		box-shadow: var(--shadow-card);
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.feature__title {
+		font-size: var(--font-size-lg);
+		font-weight: 600;
+		line-height: 1.45;
+	}
+
+	.feature__excerpt {
+		font-size: var(--font-size-sm);
+		line-height: 1.7;
+		color: var(--color-text-secondary);
+	}
+
+	@media (max-width: 760px) {
+		.hero {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

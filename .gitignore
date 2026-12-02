@@ -1,0 +1,24 @@
+node_modules
+dist
+.astro
+.emdash/migrations.json
+uploads
+data.db
+data.db-*
+
+# Environment
+.env
+.env.*
+!.env.example
+.wrangler
+.dev.vars
+.dev.vars.*
+
+# 公式ページのHTMLの控え(手元だけ。取り直しは scripts/catalog/fetch-official.mjs)
+data/catalog/official/
+data/catalog/lineup/
+
+# 取得のログ
+fetch.log
+
+dev.log

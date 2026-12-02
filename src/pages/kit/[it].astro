@@ -1,0 +1,361 @@
+---
+import Base from "../../layouts/Base.astro";
+import AmazonBox from "../../components/AmazonBox.astro";
+import AdUnit from "../../components/AdUnit.astro";
+import {
+	BRAND_LABEL, FAMILY_DOT, GENRE_SHORT, WHY_LABEL, PAINT_SITE, colorUrl, loadKit, officialUrl, paintSiteUrl,
+	priceLabel, releaseLabel, statusLabel,
+} from "../../lib/catalog";
+import { amazonForColor, amazonForKit } from "../../lib/amazon";
+
+const it = (Astro.params.it ?? "").trim();
+if (!/^[\w-]{3,12}$/.test(it)) return Astro.rewrite("/404");
+const k = await loadKit(it, Astro.url.origin);
+if (!k) return Astro.rewrite("/404");
+Astro.response.headers.set("Cache-Control", "public, max-age=3600");
+
+const st = statusLabel(k.st);
+// 塗料の種類(公式の見出し)ごとにまとめる
+const groups: Array<{ group: string; list: typeof k.colors }> = [];
+for (const c of k.colors) {
+	let g = groups.find((x) => x.group === c.group);
+	if (!g) groups.push((g = { group: c.group, list: [] }));
+	g.list.push(c);
+}
+const shortGroup = (g: string) =>
+	/エアーモデル/.test(g) ? "エアーモデルスプレー(AS)" : /ポリカ/.test(g) ? "ポリカーボネートスプレー(PS)" : /スプレー/.test(g) ? "スプレー(TS)" : /ラッカー/.test(g) ? "ラッカー(LP)" : /アクリル|エナメル/.test(g) ? "アクリル・エナメル(X/XF)" : g;
+const headColors = k.colors.filter((c) => /^(XF|X)-/.test(c.code)).slice(0, 6).map((c) => `${c.code} ${c.name}`);
+const desc = [
+	`タミヤ ${k.cat}${k.sno != null ? ` No.${k.sno}` : ""}「${k.n}」(ITEM ${k.it})`,
+	k.ym ? `発売 ${releaseLabel(k)}` : "",
+	k.nc ? `使用する主なタミヤカラー${k.nc}色${headColors.length ? `(${headColors.join("、")}など)` : ""}と、他社塗料の対応番号` : "",
+].filter(Boolean).join("。");
+const amazon = [
+	{ label: `「${k.n}」をAmazonで探す`, url: amazonForKit(k) },
+	...k.colors.filter((c) => /^(XF|X|LP)-/.test(c.code)).slice(0, 3).map((c) => ({ label: `タミヤカラー ${c.code} ${c.name}をAmazonで探す`, url: amazonForColor(c.code, c.name) })),
+];
+---
+
+<Base title={`${k.n}(タミヤ ${k.it})の使用色と発売日`} description={desc}>
+	<header class="band intro">
+		<div class="frame">
+			<a href={k.sid ? `/series/${k.sid}` : "/series"} class="arrow-link">← {k.cat || "シリーズ一覧"}</a>
+			<p class="eyebrow">
+				{GENRE_SHORT[k.g] ?? k.g}{k.scale && ` · ${k.scale}`} · ITEM {k.it}{k.sno != null && ` · No.${k.sno}`}
+			</p>
+			<h1 class="intro__title kit-title">{k.n}</h1>
+			{k.en && <p class="kit-en" lang="en">{k.en}</p>}
+			<dl class="facts">
+				<div><dt>発売(公式ページの記載)</dt><dd>{releaseLabel(k)}</dd></div>
+				<div><dt>価格(税込)</dt><dd>{priceLabel(k)}</dd></div>
+				<div><dt>状態(公式)</dt><dd>{st ? <span class="st" data-st={st}>{st}</span> : "—"}</dd></div>
+				<div><dt>使用する主なタミヤカラー</dt><dd>{k.nc ? `${k.nc}色` : "記載なし"}</dd></div>
+			</dl>
+			<p class="facts-note">
+				再販されたキットは、公式ページに再販の日付が載っていることがあります。「生産休止」は公式の状態の表記で、店頭の在庫とは別です。
+			</p>
+		</div>
+	</header>
+
+	<section class="band section" aria-labelledby="colors-h">
+		<div class="frame kit-grid">
+			<div>
+				<h2 id="colors-h" class="section-head__title">使用する主なタミヤカラー</h2>
+				{
+					k.colors.length ? (
+						<>
+							<p class="lead">
+								タミヤ公式の製品ページに載っている色です。他社の塗料の番号は、姉妹サイト<a href={PAINT_SITE} rel="noopener">塗り継ぐ</a>の対応表から引いています(公式=メーカーの対応表、規格色=同じ規格の番号、名前=同じ名前とつやの基本色)。
+							</p>
+							{groups.map((g) => (
+								<div class="cgroup">
+									<h3 class="cgroup__h">{shortGroup(g.group)}</h3>
+									<ul class="colors">
+										{g.list.map((c) => (
+											<li class="color">
+												<span class="dot" style={`--dot:${FAMILY_DOT[c.paint?.fam ?? "other"] ?? "#ccc"}`} aria-hidden="true" />
+												<div class="color__main">
+													<a href={colorUrl(c.code)} class="color__code">{c.code}</a>
+													<span class="color__name">{c.name}</span>
+													{c.paint?.finish && c.paint.finish !== "不明" && <span class="color__finish">{c.paint.finish}</span>}
+													{c.note && <span class="color__note">{c.note}</span>}
+												</div>
+												<div class="color__other">
+													{c.paint && c.paint.other.filter((o) => o.b !== "tamiya").length ? (
+														c.paint.other.filter((o) => o.b !== "tamiya").map((o) => (
+															<a href={paintSiteUrl(o.b, o.n)} rel="noopener" class="other" title={`${BRAND_LABEL[o.b]} ${o.n} ${o.name}`}>
+																<span class="other__b">{BRAND_LABEL[o.b] ?? o.b}</span> {o.n}
+																<span class="other__why" data-why={o.why}>{WHY_LABEL[o.why]}</span>
+															</a>
+														))
+													) : c.paint ? (
+														<a href={paintSiteUrl("tamiya", c.code)} rel="noopener" class="other other--none">他社の対応は未確認 →</a>
+													) : null}
+												</div>
+											</li>
+										))}
+									</ul>
+								</div>
+							))}
+						</>
+					) : (
+						<p class="muted">このキットの公式ページには「使用する主なタミヤカラー」の記載がありません。組み立て説明図で確かめてください。</p>
+					)
+				}
+				{
+					k.tools.length > 0 && (
+						<div class="cgroup">
+							<h3 class="cgroup__h">あわせて紹介されている塗料・用品</h3>
+							<ul class="tools">
+								{k.tools.map((t) => <li>{t.name}</li>)}
+							</ul>
+						</div>
+					)
+				}
+				<p class="source">
+					出典:<a href={officialUrl(k.it)} rel="noopener" target="_blank">タミヤ公式の製品ページ(ITEM {k.it})</a>。発売の記載は「{k.dateText || "なし"}」。
+				</p>
+				<nav class="pn" aria-label="同じシリーズの前後">
+					{k.prev ? <a href={`/kit/${k.prev.it}`} class="pn__a">← {k.prev.sno != null && `No.${k.prev.sno} `}{k.prev.n}</a> : <span />}
+					{k.next && <a href={`/kit/${k.next.it}`} class="pn__a pn__a--next">{k.next.sno != null && `No.${k.next.sno} `}{k.next.n} →</a>}
+				</nav>
+			</div>
+			<aside class="kit-side">
+				<AdUnit kind="side" />
+				<AmazonBox links={amazon} />
+			</aside>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.kit-title {
+		max-width: 40ch;
+	}
+
+	.kit-en {
+		margin-top: var(--spacing-2);
+		font-family: var(--font-mono);
+		font-size: var(--font-size-xs);
+		color: var(--color-muted);
+	}
+
+	.facts {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+		gap: var(--spacing-3);
+		margin-top: var(--spacing-6);
+	}
+
+	.facts > div {
+		padding: var(--spacing-3) var(--spacing-4);
+		background: var(--color-surface);
+		border-radius: var(--radius-lg);
+		box-shadow: var(--shadow-card);
+	}
+
+	.facts dt {
+		font-size: var(--font-size-xs);
+		color: var(--color-muted);
+	}
+
+	.facts dd {
+		margin: var(--spacing-1) 0 0;
+		font-weight: 600;
+	}
+
+	.facts-note {
+		margin-top: var(--spacing-3);
+		font-size: var(--font-size-xs);
+		color: var(--color-muted);
+	}
+
+	.st {
+		display: inline-block;
+		padding: 1px 10px;
+		border-radius: var(--radius-full);
+		background: var(--color-fill);
+		font-size: var(--font-size-sm);
+	}
+
+	.st[data-st="定番"] {
+		background: var(--color-brand);
+		color: var(--color-on-brand);
+	}
+
+	.kit-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 300px;
+		gap: var(--spacing-10);
+		align-items: start;
+	}
+
+	.kit-side {
+		position: sticky;
+		top: var(--spacing-6);
+		display: grid;
+		gap: var(--spacing-6);
+	}
+
+	.lead {
+		margin: var(--spacing-3) 0 var(--spacing-6);
+		font-size: var(--font-size-sm);
+		line-height: 1.8;
+		color: var(--color-text-secondary);
+	}
+
+	.cgroup {
+		margin-top: var(--spacing-6);
+	}
+
+	.cgroup__h {
+		margin-bottom: var(--spacing-3);
+		font-size: var(--font-size-sm);
+		font-weight: 600;
+		color: var(--color-text-secondary);
+	}
+
+	.colors {
+		list-style: none;
+		background: var(--color-surface);
+		border-radius: var(--radius-lg);
+		box-shadow: var(--shadow-card);
+	}
+
+	.color {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr) auto;
+		align-items: center;
+		gap: var(--spacing-3);
+		padding: var(--spacing-3) var(--spacing-4);
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.color:last-child {
+		border-bottom: 0;
+	}
+
+	.dot {
+		width: 1rem;
+		height: 1rem;
+		border-radius: 50%;
+		background: var(--dot);
+		box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.15);
+	}
+
+	.color__main {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0 var(--spacing-2);
+	}
+
+	.color__code {
+		font-family: var(--font-mono);
+		font-weight: 600;
+	}
+
+	.color__finish,
+	.color__note {
+		font-size: var(--font-size-xs);
+		color: var(--color-muted);
+	}
+
+	.color__note {
+		flex-basis: 100%;
+	}
+
+	.color__other {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		gap: var(--spacing-1) var(--spacing-2);
+		max-width: 26rem;
+	}
+
+	.other {
+		padding: 2px 8px;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius);
+		font-family: var(--font-mono);
+		font-size: var(--font-size-xs);
+		color: var(--color-text);
+		text-decoration: none;
+		white-space: nowrap;
+	}
+
+	.other:hover {
+		border-color: var(--color-brand);
+	}
+
+	.other__b {
+		font-family: var(--font-body);
+		color: var(--color-muted);
+	}
+
+	.other__why {
+		margin-left: 2px;
+		font-family: var(--font-body);
+		font-size: 10px;
+		color: var(--color-muted);
+	}
+
+	.other__why[data-why="official"] {
+		color: var(--color-brand);
+		font-weight: 600;
+	}
+
+	.other--none {
+		font-family: var(--font-body);
+		color: var(--color-muted);
+	}
+
+	.tools {
+		padding-left: 1.2em;
+		font-size: var(--font-size-sm);
+		line-height: 1.9;
+		color: var(--color-text-secondary);
+	}
+
+	.muted {
+		color: var(--color-muted);
+	}
+
+	.source {
+		margin-top: var(--spacing-8);
+		font-size: var(--font-size-xs);
+		line-height: 1.8;
+		color: var(--color-muted);
+	}
+
+	.pn {
+		display: flex;
+		justify-content: space-between;
+		gap: var(--spacing-4);
+		margin-top: var(--spacing-8);
+		font-size: var(--font-size-sm);
+	}
+
+	.pn__a--next {
+		text-align: right;
+	}
+
+	@media (max-width: 900px) {
+		.kit-grid {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.kit-side {
+			position: static;
+		}
+
+		.color {
+			grid-template-columns: auto minmax(0, 1fr);
+		}
+
+		.color__other {
+			grid-column: 2;
+			justify-content: flex-start;
+		}
+	}
+</style>

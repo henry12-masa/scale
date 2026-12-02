@@ -1,0 +1,129 @@
+---
+import Base from "../../layouts/Base.astro";
+import { FAMILY_DOT, PAINT_SITE, colorUrl, loadCatalogIndex, loadColors } from "../../lib/catalog";
+
+const [index, colors] = await Promise.all([loadCatalogIndex(Astro.url.origin), loadColors(Astro.url.origin)]);
+if (!index || !colors) return new Response("名簿データを読み込めませんでした", { status: 500 });
+Astro.response.headers.set("Cache-Control", "public, max-age=3600");
+
+const LINES = [
+	{ key: "XF", label: "XF(アクリル・つや消し)" },
+	{ key: "X", label: "X(アクリル・光沢)" },
+	{ key: "LP", label: "LP(ラッカー)" },
+	{ key: "TS", label: "TS(スプレー)" },
+	{ key: "AS", label: "AS(エアーモデルスプレー)" },
+	{ key: "PS", label: "PS(ポリカーボネートスプレー)" },
+];
+const all = Object.values(colors);
+const num = (c: string) => Number(c.split("-")[1]);
+const lines = LINES.map((l) => ({ ...l, list: all.filter((c) => c.code.split("-")[0] === l.key).sort((a, b) => num(a.code) - num(b.code)) })).filter((l) => l.list.length);
+---
+
+<Base
+	title="タミヤカラーの番号から、使うキットを探す"
+	description={`タミヤカラー${all.length}色について、その色を「使用する主なタミヤカラー」に挙げているタミヤのキットを番号から逆引きできます。他社塗料の対応は塗り継ぐへ。`}
+>
+	<header class="band intro">
+		<div class="frame">
+			<p class="eyebrow">{all.length}色</p>
+			<h1 class="intro__title">色の番号から探す</h1>
+			<p class="intro__lead">
+				タミヤ公式の製品ページの「使用する主なタミヤカラー」を、色の側から集め直しました。手持ちの色で作れるキットを探したり、よく使う色を知ったりするのに使えます。他社の塗料との対応は、姉妹サイト<a href={PAINT_SITE} rel="noopener">塗り継ぐ</a>で確かめられます。
+			</p>
+		</div>
+	</header>
+
+	<section class="band section" aria-label="色">
+		<div class="frame">
+			{
+				lines.map((l) => (
+					<>
+						<h2 class="section-head__title l-h">{l.label}</h2>
+						<ul class="colors">
+							{l.list.map((c) => (
+								<li>
+									<a href={colorUrl(c.code)} class="c">
+										<span class="dot" style={`--dot:${FAMILY_DOT[c.paint?.fam ?? "other"] ?? "#ccc"}`} aria-hidden="true" />
+										<span class="c__code">{c.code}</span>
+										<span class="c__name">{c.name}</span>
+										<span class="c__n">{c.kits.length}</span>
+									</a>
+								</li>
+							))}
+						</ul>
+					</>
+				))
+			}
+			<p class="source">数字はその色を挙げているキットの数です。丸の色は塗り継ぐの「色の系統」の目印で、実際の色ではありません。</p>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.l-h {
+		margin: var(--spacing-10) 0 var(--spacing-4);
+	}
+
+	.l-h:first-child {
+		margin-top: 0;
+	}
+
+	.colors {
+		list-style: none;
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+		gap: var(--spacing-2);
+	}
+
+	.c {
+		display: grid;
+		grid-template-columns: auto auto minmax(0, 1fr) auto;
+		align-items: center;
+		gap: var(--spacing-2);
+		padding: var(--spacing-2) var(--spacing-3);
+		background: var(--color-surface);
+		border-radius: var(--radius);
+		box-shadow: var(--shadow-card);
+		color: inherit;
+		text-decoration: none;
+		font-size: var(--font-size-sm);
+	}
+
+	.c:hover .c__code {
+		color: var(--color-brand);
+	}
+
+	.dot {
+		width: 0.9rem;
+		height: 0.9rem;
+		border-radius: 50%;
+		background: var(--dot);
+		box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.15);
+	}
+
+	.c__code,
+	.c__n {
+		font-family: var(--font-mono);
+	}
+
+	.c__code {
+		font-weight: 600;
+	}
+
+	.c__name {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.c__n {
+		font-size: var(--font-size-xs);
+		color: var(--color-muted);
+	}
+
+	.source {
+		margin-top: var(--spacing-8);
+		font-size: var(--font-size-xs);
+		color: var(--color-muted);
+	}
+</style>

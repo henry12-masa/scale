@@ -1,0 +1,101 @@
+---
+import Base from "../../layouts/Base.astro";
+import { loadCatalogIndex } from "../../lib/catalog";
+
+const index = await loadCatalogIndex(Astro.url.origin);
+if (!index) return new Response("名簿データを読み込めませんでした", { status: 500 });
+Astro.response.headers.set("Cache-Control", "public, max-age=3600");
+const years = [...index.years].reverse();
+const decades = [...new Set(years.map(([y]) => Math.floor(y / 10) * 10))];
+const max = Math.max(...index.years.map(([, n]) => n));
+---
+
+<Base title="発売年から探す(タミヤ スケールモデル)" description="タミヤのスケールモデルを、公式の製品ページに載っている発売年ごとに。新製品の多かった年や、その年に出たキットをたどれます。">
+	<header class="band intro">
+		<div class="frame">
+			<p class="eyebrow">{index.years[0]?.[0]}〜{index.years.at(-1)?.[0]}年</p>
+			<h1 class="intro__title">発売年から探す</h1>
+			<p class="intro__lead">
+				公式の製品ページに載っている発売日の年で分けています。再販されたキットは、公式ページに再販の日付が書かれていることが多いので、その年に入ります。
+			</p>
+		</div>
+	</header>
+
+	<section class="band section" aria-label="年">
+		<div class="frame">
+			{
+				decades.map((d) => (
+					<>
+						<h2 class="section-head__title dec-h">{d}年代</h2>
+						<ul class="years">
+							{years.filter(([y]) => Math.floor(y / 10) * 10 === d).map(([y, n]) => (
+								<li>
+									<a href={`/year/${y}`} class="y">
+										<span class="y__label">{y}年</span>
+										<span class="y__bar" style={`--w:${Math.max(4, Math.round((n / max) * 100))}%`} aria-hidden="true" />
+										<span class="y__n">{n}点</span>
+									</a>
+								</li>
+							))}
+						</ul>
+					</>
+				))
+			}
+		</div>
+	</section>
+</Base>
+
+<style>
+	.dec-h {
+		margin: var(--spacing-8) 0 var(--spacing-3);
+	}
+
+	.dec-h:first-child {
+		margin-top: 0;
+	}
+
+	.years {
+		list-style: none;
+		background: var(--color-surface);
+		border-radius: var(--radius-lg);
+		box-shadow: var(--shadow-card);
+	}
+
+	.y {
+		display: grid;
+		grid-template-columns: 5rem minmax(0, 1fr) 4rem;
+		align-items: center;
+		gap: var(--spacing-3);
+		padding: var(--spacing-2) var(--spacing-4);
+		border-bottom: 1px solid var(--color-border);
+		color: inherit;
+		text-decoration: none;
+	}
+
+	li:last-child .y {
+		border-bottom: 0;
+	}
+
+	.y:hover .y__label {
+		color: var(--color-brand);
+	}
+
+	.y__label,
+	.y__n {
+		font-family: var(--font-mono);
+		font-size: var(--font-size-sm);
+	}
+
+	.y__n {
+		text-align: right;
+		color: var(--color-muted);
+	}
+
+	.y__bar {
+		height: 0.5rem;
+		width: var(--w);
+		border-radius: var(--radius-full);
+		background: var(--color-brand);
+		opacity: 0.7;
+	}
+</style>

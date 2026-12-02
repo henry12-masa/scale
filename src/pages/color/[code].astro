@@ -1,0 +1,179 @@
+---
+import Base from "../../layouts/Base.astro";
+import AmazonBox from "../../components/AmazonBox.astro";
+import {
+	BRAND_LABEL, FAMILY_DOT, GENRE_SHORT, WHY_LABEL, colorUrl, loadCatalogIndex, loadColors, loadSearch, paintSiteUrl, releaseLabel,
+} from "../../lib/catalog";
+import { amazonForColor } from "../../lib/amazon";
+
+const raw = decodeURIComponent(Astro.params.code ?? "").normalize("NFKC").toUpperCase().replace(/\s/g, "");
+const code = raw.replace(/^(LP|XF|X|TS|AS|PS)-?(\d+)$/, "$1-$2");
+const [index, colors, search] = await Promise.all([loadCatalogIndex(Astro.url.origin), loadColors(Astro.url.origin), loadSearch(Astro.url.origin)]);
+if (!index || !colors || !search) return new Response("名簿データを読み込めませんでした", { status: 500 });
+const c = colors[code];
+if (!c) return Astro.rewrite("/404");
+if (code !== Astro.params.code) return Astro.redirect(colorUrl(code), 301);
+Astro.response.headers.set("Cache-Control", "public, max-age=3600");
+
+const byIt = new Map(search.map((r) => [r[0], r]));
+const kits = c.kits.map((it) => byIt.get(it)).filter((r): r is NonNullable<typeof r> => !!r);
+const genres = index.genres.map((g) => ({ ...g, list: kits.filter((k) => k[4] === g.slug) })).filter((g) => g.list.length);
+const others = (c.paint?.other ?? []).filter((o) => o.b !== "tamiya");
+const sameTamiya = (c.paint?.other ?? []).filter((o) => o.b === "tamiya");
+const ymOf = (ym: string) => releaseLabel({ ym, day: "" });
+---
+
+<Base
+	title={`タミヤカラー ${c.code} ${c.name}を使うキット(${kits.length}点)`}
+	description={`タミヤカラー ${c.code}「${c.name}」を「使用する主なタミヤカラー」に挙げているタミヤのキット${kits.length}点。${others.length ? `他社では ${others.map((o) => `${BRAND_LABEL[o.b]} ${o.n}`).join("・")}。` : ""}`}
+>
+	<header class="band intro">
+		<div class="frame">
+			<a href="/color" class="arrow-link">← 色の番号から探す</a>
+			<p class="eyebrow">タミヤカラー{c.paint?.finish && c.paint.finish !== "不明" && ` · ${c.paint.finish}`}</p>
+			<h1 class="intro__title c-title">
+				<span class="dot" style={`--dot:${FAMILY_DOT[c.paint?.fam ?? "other"] ?? "#ccc"}`} aria-hidden="true" />
+				{c.code} {c.name}
+			</h1>
+			<p class="intro__lead">この色を「使用する主なタミヤカラー」に挙げているキットが、タミヤ公式の製品ページに{kits.length}点あります。</p>
+			{
+				(others.length > 0 || sameTamiya.length > 0) && (
+					<div class="others">
+						<p class="others__h">ほかの塗料で置き換えるなら(塗り継ぐの対応表より)</p>
+						<ul>
+							{[...sameTamiya, ...others].map((o) => (
+								<li>
+									<a href={paintSiteUrl(o.b, o.n)} rel="noopener" class="other">
+										{BRAND_LABEL[o.b]} <b>{o.n}</b> {o.name} <span class="why" data-why={o.why}>{WHY_LABEL[o.why]}</span>
+									</a>
+								</li>
+							))}
+						</ul>
+					</div>
+				)
+			}
+			<a href={paintSiteUrl("tamiya", c.code)} rel="noopener" class="arrow-link more">{c.code}の対応番号を塗り継ぐで詳しく見る →</a>
+		</div>
+	</header>
+
+	<section class="band section" aria-label="使うキット">
+		<div class="frame">
+			{
+				genres.map((g) => (
+					<>
+						<h2 class="section-head__title g-h">{GENRE_SHORT[g.slug]}({g.list.length})</h2>
+						<ul class="kits">
+							{g.list.map((k) => (
+								<li>
+									<a href={`/kit/${k[0]}`}>{k[1]}</a>
+									<span class="kits__meta">ITEM {k[0]}{k[3] && ` · ${ymOf(k[3])}`}</span>
+								</li>
+							))}
+						</ul>
+					</>
+				))
+			}
+			<AmazonBox links={[{ label: `タミヤカラー ${c.code} ${c.name}をAmazonで探す`, url: amazonForColor(c.code, c.name) }]} />
+			<p class="source">出典:タミヤ公式の製品ページ「使用する主なタミヤカラー」({index.updated}取得)。他社の対応は塗り継ぐ({index.paintUpdated}時点)。</p>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.c-title {
+		display: flex;
+		align-items: center;
+		gap: var(--spacing-3);
+	}
+
+	.dot {
+		flex: none;
+		width: 1.5rem;
+		height: 1.5rem;
+		border-radius: 50%;
+		background: var(--dot);
+		box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.15);
+	}
+
+	.others {
+		margin-top: var(--spacing-6);
+	}
+
+	.others__h {
+		font-size: var(--font-size-sm);
+		font-weight: 600;
+	}
+
+	.others ul {
+		list-style: none;
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--spacing-2);
+		margin-top: var(--spacing-2);
+	}
+
+	.other {
+		display: inline-block;
+		padding: var(--spacing-1) var(--spacing-3);
+		background: var(--color-surface);
+		border-radius: var(--radius);
+		box-shadow: var(--shadow-card);
+		font-size: var(--font-size-sm);
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.other b {
+		font-family: var(--font-mono);
+	}
+
+	.why {
+		margin-left: 4px;
+		font-size: var(--font-size-xs);
+		color: var(--color-muted);
+	}
+
+	.why[data-why="official"] {
+		color: var(--color-brand);
+		font-weight: 600;
+	}
+
+	.more {
+		display: inline-block;
+		margin-top: var(--spacing-5);
+	}
+
+	.g-h {
+		margin: var(--spacing-10) 0 var(--spacing-4);
+	}
+
+	.g-h:first-of-type {
+		margin-top: 0;
+	}
+
+	.kits {
+		list-style: none;
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+		gap: var(--spacing-2) var(--spacing-6);
+	}
+
+	.kits li {
+		padding: var(--spacing-2) 0;
+		border-bottom: 1px solid var(--color-border);
+		font-size: var(--font-size-sm);
+	}
+
+	.kits__meta {
+		display: block;
+		font-family: var(--font-mono);
+		font-size: var(--font-size-xs);
+		color: var(--color-muted);
+	}
+
+	.source {
+		margin-top: var(--spacing-8);
+		font-size: var(--font-size-xs);
+		color: var(--color-muted);
+	}
+</style>

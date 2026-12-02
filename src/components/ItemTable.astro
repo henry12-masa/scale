@@ -1,0 +1,170 @@
+---
+import type { Kit } from "../lib/catalog";
+import { GENRE_SHORT, priceLabel, releaseLabel, statusLabel } from "../lib/catalog";
+
+interface Props {
+	items: Kit[];
+	/** ジャンルの列を出すか */
+	showGenre?: boolean;
+	/** シリーズ名を製品名の下に出すか */
+	showSeries?: boolean;
+	caption?: string;
+}
+const { items, showGenre = false, showSeries = true, caption } = Astro.props;
+---
+
+<div class="it-wrap">
+	<table class="it">
+		{caption && <caption class="sr-only">{caption}</caption>}
+		<thead>
+			<tr>
+				<th scope="col">品番</th>
+				{showGenre && <th scope="col">ジャンル</th>}
+				<th scope="col">製品名</th>
+				<th scope="col">発売</th>
+				<th scope="col" class="it__price">価格(税込)</th>
+				<th scope="col">状態</th>
+			</tr>
+		</thead>
+		<tbody>
+			{
+				items.map((k) => (
+					<tr>
+						<td class="it__no">{k.it}</td>
+						{showGenre && (
+							<td>
+								<span class="it__badge">{GENRE_SHORT[k.g] ?? k.g}</span>
+							</td>
+						)}
+						<td class="it__name">
+							<a href={`/kit/${k.it}`}>{k.n}</a>
+							{showSeries && k.cat && <span class="it__series">{k.cat}{k.sno != null ? ` No.${k.sno}` : ""}</span>}
+							{k.nc > 0 && <span class="it__colors">使う色 {k.nc}</span>}
+						</td>
+						<td class="it__date">{releaseLabel(k)}</td>
+						<td class="it__price">{priceLabel(k)}</td>
+						<td class="it__st">{k.st && <span class="st" data-st={statusLabel(k.st)}>{statusLabel(k.st)}</span>}</td>
+					</tr>
+				))
+			}
+		</tbody>
+	</table>
+</div>
+
+<style>
+	.it-wrap {
+		overflow-x: auto;
+		background: var(--color-surface);
+		border-radius: var(--radius-lg);
+		box-shadow: var(--shadow-card);
+	}
+
+	.it {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: var(--font-size-sm);
+	}
+
+	.it th,
+	.it td {
+		padding: var(--spacing-3) var(--spacing-4);
+		border-bottom: 1px solid var(--color-border);
+		text-align: left;
+		vertical-align: top;
+	}
+
+	.it th {
+		font-size: var(--font-size-xs);
+		font-weight: 500;
+		color: var(--color-muted);
+		white-space: nowrap;
+	}
+
+	.it tr:last-child td {
+		border-bottom: 0;
+	}
+
+	.it__no,
+	.it__date,
+	.it__price {
+		font-family: var(--font-mono);
+		font-size: var(--font-size-xs);
+		white-space: nowrap;
+	}
+
+	.it__name {
+		min-width: 16rem;
+	}
+
+	.it__name > a {
+		font-weight: 500;
+	}
+
+	.it__series,
+	.it__colors {
+		display: block;
+		margin-top: var(--spacing-1);
+		font-size: var(--font-size-xs);
+		color: var(--color-muted);
+	}
+
+	.it__colors {
+		display: inline-block;
+		color: var(--color-text-secondary);
+	}
+
+	.it__badge,
+	.st {
+		display: inline-block;
+		padding: 1px 8px;
+		border-radius: var(--radius-full);
+		background: var(--color-fill);
+		font-size: var(--font-size-xs);
+		white-space: nowrap;
+	}
+
+	/* いま作られている定番だけブランド色で目立たせる */
+	.st[data-st="定番"] {
+		background: var(--color-brand);
+		color: var(--color-on-brand);
+	}
+
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+	}
+
+	/* スマホ: 1件をカードのように縦に積む */
+	@media (max-width: 640px) {
+		.it thead {
+			display: none;
+		}
+
+		.it tr {
+			display: grid;
+			grid-template-columns: auto 1fr auto;
+			align-items: center;
+			gap: var(--spacing-1) var(--spacing-3);
+			padding: var(--spacing-3) var(--spacing-4);
+			border-bottom: 1px solid var(--color-border);
+		}
+
+		.it tr:last-child {
+			border-bottom: 0;
+		}
+
+		.it td {
+			padding: 0;
+			border: 0;
+		}
+
+		.it__name {
+			grid-column: 1 / -1;
+			grid-row: 1;
+			min-width: 0;
+		}
+	}
+</style>

@@ -1,0 +1,2652 @@
+{
+	"$schema": "https://emdashcms.com/seed.schema.json",
+	"version": "1",
+	"meta": {
+		"name": "彩り継ぐ",
+		"description": "タミヤのスケールモデルを、公式の発売日・状態・使う色とあわせて探せる名簿サイト",
+		"author": "彩り継ぐ編集部"
+	},
+	"settings": {
+		"title": "彩り継ぐ",
+		"tagline": "タミヤのスケールモデルを、公式の製品ページで確かめた発売日・状態・使う色とあわせて探せる名簿。キットの色から、Mr.カラーやガイアカラーの番号までたどれます。"
+	},
+	"collections": [
+		{
+			"slug": "posts",
+			"label": "特集",
+			"labelSingular": "特集",
+			"urlPattern": "/posts/{slug}",
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"scheduling",
+				"search",
+				"seo"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "タイトル",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "featured_image",
+					"label": "アイキャッチ",
+					"type": "image"
+				},
+				{
+					"slug": "content",
+					"label": "本文",
+					"type": "portableText",
+					"searchable": true
+				},
+				{
+					"slug": "excerpt",
+					"label": "抜粋",
+					"type": "text"
+				}
+			]
+		},
+		{
+			"slug": "pages",
+			"label": "固定ページ",
+			"labelSingular": "固定ページ",
+			"urlPattern": "/pages/{slug}",
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"search",
+				"seo"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "タイトル",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "content",
+					"label": "本文",
+					"type": "portableText",
+					"searchable": true
+				}
+			]
+		}
+	],
+	"taxonomies": [
+		{
+			"name": "category",
+			"label": "特集カテゴリ",
+			"labelSingular": "特集カテゴリ",
+			"hierarchical": true,
+			"collections": [
+				"posts"
+			],
+			"terms": [
+				{
+					"slug": "guide",
+					"label": "色と塗料のガイド"
+				},
+				{
+					"slug": "history",
+					"label": "シリーズの記録"
+				}
+			]
+		},
+		{
+			"name": "tag",
+			"label": "タグ",
+			"labelSingular": "タグ",
+			"hierarchical": false,
+			"collections": [
+				"posts"
+			],
+			"terms": [
+				{
+					"slug": "beginner",
+					"label": "はじめての人へ"
+				},
+				{
+					"slug": "paint",
+					"label": "塗料"
+				},
+				{
+					"slug": "military",
+					"label": "ミリタリー"
+				}
+			]
+		}
+	],
+	"bylines": [
+		{
+			"id": "byline-editorial",
+			"slug": "editorial",
+			"displayName": "彩り継ぐ編集部"
+		}
+	],
+	"menus": [
+		{
+			"name": "primary",
+			"label": "メインメニュー",
+			"items": [
+				{
+					"type": "custom",
+					"label": "シリーズ",
+					"url": "/series"
+				},
+				{
+					"type": "custom",
+					"label": "発売年",
+					"url": "/year"
+				},
+				{
+					"type": "custom",
+					"label": "色の番号",
+					"url": "/color"
+				},
+				{
+					"type": "custom",
+					"label": "特集",
+					"url": "/posts"
+				},
+				{
+					"type": "custom",
+					"label": "このサイトについて",
+					"url": "/pages/about"
+				}
+			]
+		}
+	],
+	"widgetAreas": [
+		{
+			"name": "sidebar",
+			"label": "サイドバー",
+			"description": "特集記事ページに表示",
+			"widgets": [
+				{
+					"type": "component",
+					"componentId": "core:search",
+					"title": "検索"
+				},
+				{
+					"type": "component",
+					"componentId": "core:categories",
+					"title": "特集カテゴリ"
+				},
+				{
+					"type": "component",
+					"componentId": "core:recent-posts",
+					"title": "新しい特集",
+					"props": {
+						"count": 5,
+						"showDate": false
+					}
+				}
+			]
+		},
+		{
+			"name": "footer",
+			"label": "フッター",
+			"description": "フッターに表示",
+			"widgets": [
+				{
+					"type": "content",
+					"title": "編集方針",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "f0",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "f1",
+									"text": "名簿はタミヤ公式サイトの製品一覧・製品ページで確かめた内容だけを載せ、推測で埋めません。当サイトはファンによる非公式のサイトで、株式会社タミヤとは関係ありません。「タミヤ」「TAMIYA」は株式会社タミヤの商標です。"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"content": {
+		"posts": [
+			{
+				"id": "post-most-used-colors",
+				"slug": "most-used-colors",
+				"status": "published",
+				"data": {
+					"title": "よく使われるタミヤカラー:公式の「使用する主な色」を数えてみた",
+					"excerpt": "タミヤ公式の製品ページに「使用する主なタミヤカラー」が載っているキット393点を集計。全体とジャンル別に、よく挙がる色を並べました。",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "k1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k0",
+									"text": "タミヤ公式の製品ページには、「使用する主なタミヤカラー」の欄があるキットがあります。当サイトの名簿1,662点のうち、この欄があるキットは393点、挙がっている色は283種類でした。どの色が多くのキットで挙がっているかを数えました。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k3",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k2",
+									"text": "全体で多い色(アクリル X・XF)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k7",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k4",
+									"href": "/color/XF-1"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k5",
+									"text": "XF-1 フラットブラック",
+									"marks": [
+										"k4"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k6",
+									"text": ":293点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kb",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k8",
+									"href": "/color/X-11"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k9",
+									"text": "X-11 クロームシルバー",
+									"marks": [
+										"k8"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "ka",
+									"text": ":261点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kf",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kc",
+									"href": "/color/XF-56"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kd",
+									"text": "XF-56 メタリックグレイ",
+									"marks": [
+										"kc"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "ke",
+									"text": ":230点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kj",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kg",
+									"href": "/color/X-10"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kh",
+									"text": "X-10 ガンメタル",
+									"marks": [
+										"kg"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "ki",
+									"text": ":216点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kn",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kk",
+									"href": "/color/X-18"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kl",
+									"text": "X-18 セミグロスブラック",
+									"marks": [
+										"kk"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "km",
+									"text": ":211点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kr",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "ko",
+									"href": "/color/XF-15"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kp",
+									"text": "XF-15 フラットフレッシュ",
+									"marks": [
+										"ko"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kq",
+									"text": ":195点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kv",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "ks",
+									"href": "/color/XF-2"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kt",
+									"text": "XF-2 フラットホワイト",
+									"marks": [
+										"ks"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "ku",
+									"text": ":191点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kz",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kw",
+									"href": "/color/XF-64"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kx",
+									"text": "XF-64 レッドブラウン",
+									"marks": [
+										"kw"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "ky",
+									"text": ":181点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k13",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k10",
+									"href": "/color/X-7"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k11",
+									"text": "X-7 レッド",
+									"marks": [
+										"k10"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k12",
+									"text": ":159点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k17",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k14",
+									"href": "/color/XF-16"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k15",
+									"text": "XF-16 フラットアルミ",
+									"marks": [
+										"k14"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k16",
+									"text": ":151点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k1b",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k18",
+									"href": "/color/X-1"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k19",
+									"text": "X-1 ブラック",
+									"marks": [
+										"k18"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k1a",
+									"text": ":138点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k1f",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k1c",
+									"href": "/color/XF-85"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k1d",
+									"text": "XF-85 ラバーブラック",
+									"marks": [
+										"k1c"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k1e",
+									"text": ":129点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k1h",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k1g",
+									"text": "つや消しの黒やシルバーのように、ジャンルを問わず挙がる色が上に来ました。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k1j",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k1i",
+									"text": "ミリタリーで多い色",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k1n",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k1k",
+									"href": "/color/XF-15"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k1l",
+									"text": "XF-15 フラットフレッシュ",
+									"marks": [
+										"k1k"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k1m",
+									"text": ":135点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k1r",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k1o",
+									"href": "/color/XF-64"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k1p",
+									"text": "XF-64 レッドブラウン",
+									"marks": [
+										"k1o"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k1q",
+									"text": ":130点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k1v",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k1s",
+									"href": "/color/XF-1"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k1t",
+									"text": "XF-1 フラットブラック",
+									"marks": [
+										"k1s"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k1u",
+									"text": ":129点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k1z",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k1w",
+									"href": "/color/X-10"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k1x",
+									"text": "X-10 ガンメタル",
+									"marks": [
+										"k1w"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k1y",
+									"text": ":113点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k23",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k20",
+									"href": "/color/XF-56"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k21",
+									"text": "XF-56 メタリックグレイ",
+									"marks": [
+										"k20"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k22",
+									"text": ":111点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k27",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k24",
+									"href": "/color/X-11"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k25",
+									"text": "X-11 クロームシルバー",
+									"marks": [
+										"k24"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k26",
+									"text": ":102点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k29",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k28",
+									"text": "飛行機で多い色",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k2d",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k2a",
+									"href": "/color/X-18"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k2b",
+									"text": "X-18 セミグロスブラック",
+									"marks": [
+										"k2a"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k2c",
+									"text": ":33点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k2h",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k2e",
+									"href": "/color/XF-1"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k2f",
+									"text": "XF-1 フラットブラック",
+									"marks": [
+										"k2e"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k2g",
+									"text": ":33点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k2l",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k2i",
+									"href": "/color/X-11"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k2j",
+									"text": "X-11 クロームシルバー",
+									"marks": [
+										"k2i"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k2k",
+									"text": ":32点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k2p",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k2m",
+									"href": "/color/X-10"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k2n",
+									"text": "X-10 ガンメタル",
+									"marks": [
+										"k2m"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k2o",
+									"text": ":32点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k2t",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k2q",
+									"href": "/color/XF-7"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k2r",
+									"text": "XF-7 フラットレッド",
+									"marks": [
+										"k2q"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k2s",
+									"text": ":32点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k2x",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k2u",
+									"href": "/color/XF-16"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k2v",
+									"text": "XF-16 フラットアルミ",
+									"marks": [
+										"k2u"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k2w",
+									"text": ":31点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k2z",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k2y",
+									"text": "艦船で多い色",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k33",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k30",
+									"href": "/color/XF-1"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k31",
+									"text": "XF-1 フラットブラック",
+									"marks": [
+										"k30"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k32",
+									"text": ":9点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k37",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k34",
+									"href": "/color/XF-2"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k35",
+									"text": "XF-2 フラットホワイト",
+									"marks": [
+										"k34"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k36",
+									"text": ":6点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k3b",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k38",
+									"href": "/color/X-10"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k39",
+									"text": "X-10 ガンメタル",
+									"marks": [
+										"k38"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k3a",
+									"text": ":4点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k3f",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k3c",
+									"href": "/color/XF-50"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k3d",
+									"text": "XF-50 フィールドブルー",
+									"marks": [
+										"k3c"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k3e",
+									"text": ":4点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k3j",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k3g",
+									"href": "/color/XF-53"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k3h",
+									"text": "XF-53 ニュートラルグレイ",
+									"marks": [
+										"k3g"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k3i",
+									"text": ":3点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k3n",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k3k",
+									"href": "/color/X-1"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k3l",
+									"text": "X-1 ブラック",
+									"marks": [
+										"k3k"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k3m",
+									"text": ":2点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k3p",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k3o",
+									"text": "カーで多い色",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k3t",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k3q",
+									"href": "/color/X-18"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k3r",
+									"text": "X-18 セミグロスブラック",
+									"marks": [
+										"k3q"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k3s",
+									"text": ":81点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k3x",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k3u",
+									"href": "/color/X-11"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k3v",
+									"text": "X-11 クロームシルバー",
+									"marks": [
+										"k3u"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k3w",
+									"text": ":80点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k41",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k3y",
+									"href": "/color/XF-1"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k3z",
+									"text": "XF-1 フラットブラック",
+									"marks": [
+										"k3y"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k40",
+									"text": ":71点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k45",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k42",
+									"href": "/color/XF-16"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k43",
+									"text": "XF-16 フラットアルミ",
+									"marks": [
+										"k42"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k44",
+									"text": ":69点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k49",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k46",
+									"href": "/color/X-27"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k47",
+									"text": "X-27 クリヤーレッド",
+									"marks": [
+										"k46"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k48",
+									"text": ":60点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k4d",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k4a",
+									"href": "/color/X-1"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k4b",
+									"text": "X-1 ブラック",
+									"marks": [
+										"k4a"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k4c",
+									"text": ":57点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k4f",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k4e",
+									"text": "オートバイで多い色",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k4j",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k4g",
+									"href": "/color/X-11"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k4h",
+									"text": "X-11 クロームシルバー",
+									"marks": [
+										"k4g"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k4i",
+									"text": ":22点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k4n",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k4k",
+									"href": "/color/XF-1"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k4l",
+									"text": "XF-1 フラットブラック",
+									"marks": [
+										"k4k"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k4m",
+									"text": ":21点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k4r",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k4o",
+									"href": "/color/X-18"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k4p",
+									"text": "X-18 セミグロスブラック",
+									"marks": [
+										"k4o"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k4q",
+									"text": ":20点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k4v",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k4s",
+									"href": "/color/XF-56"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k4t",
+									"text": "XF-56 メタリックグレイ",
+									"marks": [
+										"k4s"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k4u",
+									"text": ":20点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k4z",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k4w",
+									"href": "/color/XF-16"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k4x",
+									"text": "XF-16 フラットアルミ",
+									"marks": [
+										"k4w"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k4y",
+									"text": ":19点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k53",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k50",
+									"href": "/color/X-1"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k51",
+									"text": "X-1 ブラック",
+									"marks": [
+										"k50"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k52",
+									"text": ":18点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k55",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k54",
+									"text": "数え方",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k5a",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k57",
+									"href": "/color"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k56",
+									"text": "同じキットの欄に、同じ色がラッカー(LP)・アクリル(XF)・スプレー(TS)と種類違いで並んでいることがあります。ここでは番号ごとに数えているので、たとえばLP-55とXF-88は別の色として数えています。色の番号のページ(",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k58",
+									"text": "色の番号から探す",
+									"marks": [
+										"k57"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k59",
+									"text": ")では、その色を挙げているキットの一覧と、他社の塗料の対応番号を見られます。",
+									"marks": []
+								}
+							]
+						}
+					]
+				},
+				"bylines": [
+					{
+						"byline": "byline-editorial"
+					}
+				],
+				"taxonomies": {
+					"category": [
+						"guide"
+					],
+					"tag": [
+						"paint",
+						"beginner"
+					]
+				}
+			},
+			{
+				"id": "post-military-miniature-35",
+				"slug": "military-miniature-35",
+				"status": "published",
+				"data": {
+					"title": "1/35 ミリタリーミニチュアシリーズの名簿:全354点を番号順に",
+					"excerpt": "タミヤ 1/35 ミリタリーミニチュアシリーズのうち、公式サイトに製品ページがある354点の内訳。いま定番として作られているのは226点です。",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "k5f",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k5c",
+									"href": "/series/103020"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k5b",
+									"text": "タミヤの1/35 ミリタリーミニチュアシリーズ(MM)は、戦車・車両・フィギュアをそろえたシリーズです。タミヤ公式サイトで製品ページがあるものは354点で、そのうち226点が公式の一覧で「定番製品」になっています。全点は",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k5d",
+									"text": "1/35 ミリタリーミニチュアシリーズの一覧",
+									"marks": [
+										"k5c"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k5e",
+									"text": "で番号順に見られます。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k5h",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k5g",
+									"text": "公式ページの発売日を年代で分けると",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k5j",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k5i",
+									"text": "1970年代:54点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k5l",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k5k",
+									"text": "1980年代:18点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k5n",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k5m",
+									"text": "1990年代:84点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k5p",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k5o",
+									"text": "2000年代:65点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k5r",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k5q",
+									"text": "2010年代:91点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k5t",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k5s",
+									"text": "2020年代:42点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k5v",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k5u",
+									"text": "公式ページの発売日は、再販されたキットでは再販の日付になっていることがあります。たとえばシリーズはタミヤ公式の案内では1968年に始まっていますが、No.1「1/35 ドイツ戦車兵セット」の製品ページの日付は2019年3月2日です。そのため、この年代分けは「いま公式ページに載っている日付」で数えたものです。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k5x",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k5w",
+									"text": "最近の発売",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k61",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k5y",
+									"href": "/kit/35081"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k5z",
+									"text": "1/35 アメリカ 自走対空機銃 M16 スカイクリーナー",
+									"marks": [
+										"k5y"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k60",
+									"text": "(No.81、2026年10月24日)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k65",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k62",
+									"href": "/kit/35083"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k63",
+									"text": "1/35 アメリカ陸軍 M21モーターキャリヤー",
+									"marks": [
+										"k62"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k64",
+									"text": "(No.83、2026年10月24日)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k69",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k66",
+									"href": "/kit/35394"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k67",
+									"text": "1/35 ドイツRSO/01多用途牽引車",
+									"marks": [
+										"k66"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k68",
+									"text": "(No.394、2026年10月10日)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k6d",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k6a",
+									"href": "/kit/35070"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k6b",
+									"text": "1/35 アメリカ M3A2 パーソナルキャリヤー",
+									"marks": [
+										"k6a"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k6c",
+									"text": "(No.70、2026年9月19日)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k6h",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k6e",
+									"href": "/kit/35103"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k6f",
+									"text": "1/35 ドイツ・フィールドキッチンセット",
+									"marks": [
+										"k6e"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k6g",
+									"text": "(No.103、2026年8月1日)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k6l",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k6i",
+									"href": "/kit/35391"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k6j",
+									"text": "1/35 アメリカ軽戦車M24 チャーフィー (ヨーロッパ戦線)",
+									"marks": [
+										"k6i"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k6k",
+									"text": "(No.391、2026年7月11日)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k6p",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k6m",
+									"href": "/kit/35140"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k6n",
+									"text": "1/35 アメリカ M60A3戦車",
+									"marks": [
+										"k6m"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k6o",
+									"text": "(No.140、2026年4月11日)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k6t",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k6q",
+									"href": "/kit/35328"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k6r",
+									"text": "1/35 イスラエル軍戦車 ティラン5",
+									"marks": [
+										"k6q"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k6s",
+									"text": "(No.328、2026年4月11日)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k6v",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k6u",
+									"text": "読み方",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k6x",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k6w",
+									"text": "キットのページでは、公式の「使用する主なタミヤカラー」と、その色の他社の塗料の番号(姉妹サイト塗り継ぐの対応表)を並べています。",
+									"marks": []
+								}
+							]
+						}
+					]
+				},
+				"bylines": [
+					{
+						"byline": "byline-editorial"
+					}
+				],
+				"taxonomies": {
+					"category": [
+						"history"
+					],
+					"tag": [
+						"military"
+					]
+				}
+			},
+			{
+				"id": "post-german-tank-colors",
+				"slug": "german-tank-colors",
+				"status": "published",
+				"data": {
+					"title": "ドイツ戦車の3色:ダークイエロー・ダークグリーン・レッドブラウンを使うキット",
+					"excerpt": "XF-60・XF-61・XF-64と、その代わりに使えるとタミヤが案内しているXF-88・XF-89・XF-90。この6色のどれかを挙げているキットは218点です。",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "k6z",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k6y",
+									"text": "第二次大戦のドイツ戦車の迷彩でよく使われるのが、ダークイエロー・ダークグリーン・レッドブラウンの3色です。タミヤカラーには、以前からある色と、名前に「2(ドイツ陸軍)」がつく色があります。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k71",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k70",
+									"text": "公式の案内",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k78",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k72",
+									"href": "/color/XF-60"
+								},
+								{
+									"_type": "link",
+									"_key": "k75",
+									"href": "/color/XF-88"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k73",
+									"text": "XF-60 ダークイエロー",
+									"marks": [
+										"k72"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k74",
+									"text": "(103点)と ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k76",
+									"text": "XF-88 ダークイエロー2(ドイツ陸軍)",
+									"marks": [
+										"k75"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k77",
+									"text": "(25点):XF-88は公式ページに「車体色(ダークイエローの代わりに使えます)」と書かれています",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k7f",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k79",
+									"href": "/color/XF-61"
+								},
+								{
+									"_type": "link",
+									"_key": "k7c",
+									"href": "/color/XF-89"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k7a",
+									"text": "XF-61 ダークグリーン",
+									"marks": [
+										"k79"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k7b",
+									"text": "(76点)と ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k7d",
+									"text": "XF-89 ダークグリーン2(ドイツ陸軍)",
+									"marks": [
+										"k7c"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k7e",
+									"text": "(21点):XF-89は公式ページに「車体色(ダークグリーンの代わりに使えます)」と書かれています",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k7m",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k7g",
+									"href": "/color/XF-64"
+								},
+								{
+									"_type": "link",
+									"_key": "k7j",
+									"href": "/color/XF-90"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k7h",
+									"text": "XF-64 レッドブラウン",
+									"marks": [
+										"k7g"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k7i",
+									"text": "(181点)と ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k7k",
+									"text": "XF-90 レッドブラウン2(ドイツ陸軍)",
+									"marks": [
+										"k7j"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k7l",
+									"text": "(21点):XF-90は公式ページに「車体色(レッドブラウンの代わりに使えます)」と書かれています",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k7o",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k7n",
+									"text": "点数は、その色を「使用する主なタミヤカラー」に挙げているキットの数です。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k7q",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k7p",
+									"text": "6色のどれかを使うキット(ジャンル別)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k7s",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k7r",
+									"text": "ミリタリー:158点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k7u",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k7t",
+									"text": "飛行機:28点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k7w",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k7v",
+									"text": "カー:7点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k7y",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k7x",
+									"text": "オートバイ:1点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k80",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k7z",
+									"text": "他社の塗料に置き換えるなら",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k82",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k81",
+									"text": "それぞれの色のページに、Mr.カラー・水性ホビーカラー・ガイアカラーの対応番号を、姉妹サイト塗り継ぐの対応表から載せています。公式に対応が示されているもの、同じ規格の番号のもの、同じ名前とつやの基本色のものを分けて書いています。",
+									"marks": []
+								}
+							]
+						}
+					]
+				},
+				"bylines": [
+					{
+						"byline": "byline-editorial"
+					}
+				],
+				"taxonomies": {
+					"category": [
+						"guide"
+					],
+					"tag": [
+						"paint",
+						"military"
+					]
+				}
+			}
+		],
+		"pages": [
+			{
+				"id": "about",
+				"slug": "about",
+				"status": "published",
+				"data": {
+					"title": "このサイトについて",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "k84",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k83",
+									"text": "「彩り継ぐ」は、タミヤのスケールモデルを、公式の製品ページで確かめた発売日・状態・使う色とあわせて探せる名簿サイトです。キットで使う色から、他社の塗料の番号までたどれるようにしています。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k86",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k85",
+									"text": "名簿の出典",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k88",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k87",
+									"text": "名簿は、タミヤ公式サイト(tamiya.com)の次の情報から作っています。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k8a",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k89",
+									"text": "ジャンル別の製品一覧:品番・製品名・シリーズ・税込価格",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k8c",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k8b",
+									"text": "各キットの製品ページ:シリーズの番号・英語名・発売日・「使用する主なタミヤカラー」",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k8e",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k8d",
+									"text": "公式の製品の状態の一覧:「定番製品」「生産休止製品」などの区別",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k8g",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k8f",
+									"text": "いま1,662点を載せています。2026-12-02時点の情報です。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k8i",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k8h",
+									"text": "他社の塗料の番号",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k8k",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k8j",
+									"text": "キットや色のページにある Mr.カラー・水性ホビーカラー・ガイアカラーの番号は、姉妹サイト「塗り継ぐ」(paint.napoblog.com)の対応表から引いています。メーカーが示している対応、同じ規格の番号を名乗る色、同じ名前とつやの基本色を分けて書いています。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k8m",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k8l",
+									"text": "載せていないもの",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k8o",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k8n",
+									"text": "製品の写真と説明文は載せていません。公式サイトに製品ページのないキットは名簿に入っていません。再販されたキットは、公式ページに再販の日付が書かれていることがあり、最初の発売年とは限りません。「生産休止」は公式の状態の表記で、店頭の在庫とは別です。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k8q",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k8p",
+									"text": "情報について",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k8s",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k8r",
+									"text": "誤りに気づいたら、ぜひ教えてください。当サイトはファンによる非公式のサイトで、株式会社タミヤとは関係ありません。「タミヤ」「TAMIYA」は株式会社タミヤの商標です。",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			}
+		]
+	}
+}
