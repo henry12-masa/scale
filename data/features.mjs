@@ -57,7 +57,7 @@ const feature = (slug, title, excerpt, category, tags, source) => ({ slug, title
 const rows = loadRoster().filter((r) => r.page);
 const fmt = (n) => n.toLocaleString("ja-JP");
 const bullets = (lines) => lines.map((l) => `- ${l}`).join("\n");
-const kitLink = (r) => `[[/kit/${r.it}|${r.n}]]`;
+const kitLink = (r) => `[[/kit/${r.it}|${r.n.replace(/\[/g, "［").replace(/\]/g, "］")}]]`;
 const colorLink = (code, name) => `[[/color/${code}|${code} ${name}]]`;
 
 // よく使われる色
@@ -140,7 +140,7 @@ ${decadeLines(list)}
 ## 最近の発売
 
 ${bullets(newest(list).map((r) => `${kitLink(r)}(${r.sno != null ? `No.${r.sno}、` : ""}${ymJa(r)})`))}
-${tops.length ? `
+${tops.length && withC.length >= 5 ? `
 ## このシリーズでよく挙がる色(アクリル X・XF)
 
 公式ページに「使用する主なタミヤカラー」があるのは${withC.length}点です。そのなかで多く挙がっている色です。
@@ -182,6 +182,42 @@ const colorBlock = (codes) => codes.map((code) => {
 }).filter(Boolean).join("\n\n");
 const usingAny = (codes) => rows.filter((r) => r.colors.some((c) => codes.includes(c.code)));
 const genreSplit = (list) => bullets(Object.entries(GLABEL).map(([g, l]) => [l, list.filter((r) => r.g === g).length]).filter(([, n]) => n).map(([l, n]) => `${l}:${n}点`));
+
+// ---- 2026-12-02 追加分(2回目)の材料
+const yearKits = (y) => rows.filter((r) => r.ym.startsWith(String(y))).sort((a, b) => (a.day || a.ym).localeCompare(b.day || b.ym) || a.it.localeCompare(b.it));
+const GLABEL_ALL = { ...GLABEL, italeri: "イタレリ", special: "限定・特別企画", dino: "恐竜" };
+const yearBody = (y) => {
+	const list = yearKits(y);
+	const byG = Object.entries(GLABEL_ALL).map(([g, l]) => [l, list.filter((r) => r.g === g)]).filter(([, l]) => l.length);
+	return `
+タミヤ公式の製品ページで、発売日が${y}年になっているスケールモデルは${list.length}点です(取得した日の時点。発売予定のものを含みます)。年ごとの一覧は[[/year/${y}|${y}年に発売のキット]]でも見られます。
+
+## ジャンル別
+
+${bullets(byG.map(([l, k]) => `${l}:${k.length}点`))}
+
+${byG.map(([l, k]) => `## ${l}\n\n${bullets(k.map((r) => `${kitLink(r)}(${ymJa(r)})`))}`).join("\n\n")}
+
+## 読むときの注意
+
+公式ページの発売日は、再販されたキットでは再販の日付になります。ここには、${y}年に再販されたキットも入っています。発売日は延期されることがあるので、発売前のものは公式ページでも確かめてください。
+`;
+};
+const mmAll = seriesOf(103020);
+const COUNTRY = ["ドイツ", "西ドイツ", "アメリカ", "イギリス", "ソビエト", "旧ソビエト", "ロシア", "陸上自衛隊", "日本", "フランス", "イタリア", "イスラエル", "フィンランド"];
+const countryOf = (n) => {
+	const t = n.replace(/^1\/35\s*/, "").replace(/^WWII\s*/, "");
+	return COUNTRY.filter((c) => t.startsWith(c)).sort((a, b) => b.length - a.length)[0] ?? "";
+};
+const byCountry = COUNTRY.map((c) => [c, mmAll.filter((r) => countryOf(r.n) === c)]).filter(([, l]) => l.length).sort((a, b) => b[1].length - a[1].length);
+const noCountry = mmAll.filter((r) => !countryOf(r.n));
+const KOSHO = ["LP-12", "LP-13", "LP-14", "LP-15", "XF-75", "TS-66", "TS-99"];
+const CLEAR = ["X-27", "X-26", "X-23", "X-25", "X-24", "X-22", "LP-52", "LP-53", "LP-68", "LP-69", "LP-9", "TS-74", "TS-73", "TS-72", "TS-13"];
+const clearKits = usingAny(CLEAR);
+const clearByGenre = (code) => {
+	const e = colorCount.get(code);
+	return e ? `${colorLink(code, e.name)}:${e.n}点(カー${e.byG.car ?? 0}点・オートバイ${e.byG.bike ?? 0}点)` : "";
+};
 
 export const features = [
 	feature(
@@ -372,6 +408,123 @@ ${genreSplit(usingAny(["XF-62", "LP-28", "TS-5", "TS-28"]))}
 ### ジャーマングレイ(3色のどれか)
 
 ${genreSplit(usingAny(["XF-63", "LP-27", "TS-4"]))}
+`,
+	),
+	feature(
+		"new-kits-2026",
+		`2026年に発売のタミヤ スケールモデル(${yearKits(2026).length}点)`,
+		`タミヤ公式の製品ページで発売日が2026年のスケールモデル${yearKits(2026).length}点を、ジャンル別・発売日順に並べました。再販も含みます。`,
+		"history",
+		[],
+		yearBody(2026),
+	),
+	feature(
+		"new-kits-2025",
+		`2025年に発売のタミヤ スケールモデル(${yearKits(2025).length}点)`,
+		`タミヤ公式の製品ページで発売日が2025年のスケールモデル${yearKits(2025).length}点を、ジャンル別・発売日順に並べました。再販も含みます。`,
+		"history",
+		[],
+		yearBody(2025),
+	),
+	feature(
+		"warbird-72",
+		`1/72 ウォーバードコレクションの名簿:全${seriesOf(104080).length}点を番号順に`,
+		`タミヤ 1/72 ウォーバードコレクションのうち、公式サイトに製品ページがある${seriesOf(104080).length}点の内訳。`,
+		"history",
+		[],
+		seriesBody(104080, seriesOf(104080), "タミヤの1/72 ウォーバードコレクションは、飛行機を1/72で作るシリーズです。"),
+	),
+	feature(
+		"motorcycle-12",
+		`1/12 オートバイシリーズの名簿:全${seriesOf(102030).length}点を番号順に`,
+		`タミヤ 1/12 オートバイシリーズのうち、公式サイトに製品ページがある${seriesOf(102030).length}点の内訳と、よく挙がる色。`,
+		"history",
+		[],
+		seriesBody(102030, seriesOf(102030), "タミヤの1/12 オートバイシリーズは、市販車やレース車両のオートバイを1/12で作るシリーズです。"),
+	),
+	feature(
+		"ship-350",
+		`1/350 艦船シリーズの名簿:全${seriesOf(105010).length}点を番号順に`,
+		`タミヤ 1/350 艦船シリーズのうち、公式サイトに製品ページがある${seriesOf(105010).length}点の内訳。`,
+		"history",
+		[],
+		seriesBody(105010, seriesOf(105010), "タミヤの1/350 艦船シリーズは、艦船を1/350で作るシリーズです。"),
+	),
+	feature(
+		"military-miniature-35-countries",
+		"1/35 ミリタリーミニチュアを国で分けると:製品名の書き出しで数えた",
+		`1/35 ミリタリーミニチュアシリーズ${mmAll.length}点を、製品名の最初に書かれた国名で分けました。いちばん多いのは${byCountry[0][0]}の${byCountry[0][1].length}点です。`,
+		"history",
+		["military"],
+		`
+タミヤの1/35 ミリタリーミニチュアシリーズは、製品名の多くが「1/35 ドイツ重戦車 タイガーI 後期生産型」のように国名から始まります。公式サイトに製品ページがある${mmAll.length}点を、製品名の最初に書かれた国名で数えました。
+
+## 国名ごとの点数
+
+${bullets(byCountry.map(([c, l]) => `${c}:${l.length}点(うち定番${l.filter((r) => r.status === "定番製品").length}点)`))}
+- 国名から始まらないもの:${noCountry.length}点
+
+## 数え方
+
+製品名の書き出しだけで分けています。「西ドイツ」「旧ソビエト」は、製品名の書き方のまま「ドイツ」「ソビエト」とは別に数えました。「WWII」から始まる製品名は、そのあとの国名で数えています。
+
+国名から始まらないものには、情景用の小物セット、砲弾やエッチンググリルのような部品のセット、国名を書かずに車両名から始まるキットなどが入ります。たとえば次のようなものです。
+
+${bullets(noCountry.slice(0, 8).map(kitLink))}
+
+キットの国やどの軍のものかは、製品名に書かれていないことがあるので、ここでは推測で分けていません。全点は[[/series/103020|1/35 ミリタリーミニチュアシリーズの一覧]]で見られます。
+`,
+	),
+	feature(
+		"ijn-arsenal-greys",
+		"呉・佐世保・舞鶴・横須賀:日本海軍の工廠グレイを使うキット",
+		`タミヤカラーの日本海軍の工廠グレイ(ラッカー・アクリル・スプレー)のどれかを「使用する主なタミヤカラー」に挙げているキットは${usingAny(KOSHO).length}点です。`,
+		"guide",
+		["paint"],
+		`
+タミヤカラーには、日本海軍の工廠(呉・佐世保・舞鶴・横須賀)の名前がついたグレイがあります。ラッカー(LP)には4つの工廠すべての色があり、アクリル(XF)とスプレー(TS)にも一部があります。
+
+名簿のなかで、これらの色を「使用する主なタミヤカラー」に挙げているキットは${usingAny(KOSHO).length}点でした。艦船だけでなく、飛行機やカー・オートバイのキットにも挙がっています。
+
+## 色ごとの点数と、置き換えられる塗料
+
+点数はその色を挙げているキットの数です。置き換えは、姉妹サイト塗り継ぐの対応表のうち、タミヤ公式の互換表にある組み合わせと、他社の「公式の対応」「同じ規格色」だけを載せています。
+
+${colorBlock(KOSHO)}
+
+## これらの色を挙げているキット
+
+${bullets(usingAny(KOSHO).map((r) => `${kitLink(r)}:${r.colors.filter((c) => KOSHO.includes(c.code)).map((c) => c.code).join("・")}`))}
+
+艦船のキットのうち、公式ページに「使用する主なタミヤカラー」があるものはまだ少なく、ここに挙がっていない艦船のキットもあります。
+`,
+	),
+	feature(
+		"clear-colors-cars",
+		"クリヤーレッド・クリヤーオレンジ:カーとオートバイで多く挙がるクリヤー色",
+		`X-27 クリヤーレッドは${colorCount.get("X-27")?.n ?? 0}点、X-26 クリヤーオレンジは${colorCount.get("X-26")?.n ?? 0}点のキットで「使用する主なタミヤカラー」に挙がっています。クリヤー色を挙げているキットは${clearKits.length}点です。`,
+		"guide",
+		["paint"],
+		`
+タミヤカラーには、透明な色の「クリヤー」の系統があります。名簿のなかで、クリヤーの名前がつく色を「使用する主なタミヤカラー」に挙げているキットは${clearKits.length}点でした。
+
+## アクリル(X)のクリヤー色
+
+${bullets(["X-27", "X-26", "X-23", "X-25", "X-24", "X-22"].map(clearByGenre).filter(Boolean))}
+
+## ラッカー(LP)・スプレー(TS)のクリヤー色
+
+${bullets(["LP-52", "LP-53", "LP-68", "LP-69", "LP-9", "TS-74", "TS-73", "TS-72", "TS-13"].map(clearByGenre).filter(Boolean))}
+
+## ジャンル別
+
+${genreSplit(clearKits)}
+
+クリヤー色を挙げているキットは、カーがいちばん多くなっています。点数は、その色を挙げているキットの数です。
+
+## 他社の塗料に置き換えるなら
+
+色の番号のページから、姉妹サイト塗り継ぐの対応表に進めます。クリヤー色は、塗り重ねる回数や下地の色で見え方が変わるので、名前が同じ色でも同じ仕上がりになるとは限りません。
 `,
 	),
 ];
