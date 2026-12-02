@@ -13,7 +13,9 @@ import Base from "../../layouts/Base.astro";
 import Byline from "../../components/Byline.astro";
 import PostCard from "../../components/PostCard.astro";
 import AdUnit from "../../components/AdUnit.astro";
+import AmazonBox from "../../components/AmazonBox.astro";
 import { splitAtHeading } from "../../lib/ads";
+import { TOOLS, amazonFromPost } from "../../lib/amazon";
 import { formatDate } from "../../utils/locale";
 import { getReadingTime } from "../../utils/reading-time";
 import { resolveBlogSiteIdentity } from "../../utils/site-identity";
@@ -113,6 +115,9 @@ const hasHeadings = (post.data.content ?? []).some(
 
 // 本文の2つ目の見出しの前に記事内広告を挟む
 const [contentHead, contentTail] = splitAtHeading((post.data.content ?? []) as any[]);
+// 本文で紹介したキット・色のAmazon検索リンク(なければ道具)
+const fromPost = amazonFromPost(post.data.content);
+const postAmazon = fromPost.length ? fromPost : TOOLS;
 ---
 
 <Base
@@ -243,6 +248,8 @@ const [contentHead, contentTail] = splitAtHeading((post.data.content ?? []) as a
 						<AdUnit kind="article" />
 						{contentTail.length > 0 && <PortableText value={contentTail} />}
 					</div>
+
+					<div class="post-amazon"><AmazonBox title="この記事のキットと塗料をAmazonで探す" links={postAmazon} /></div>
 
 					<aside class="post-catalog" aria-labelledby="post-catalog-title">
 						<h2 id="post-catalog-title" class="post-catalog__title">キットの名簿で調べる</h2>
@@ -1002,6 +1009,10 @@ const [contentHead, contentTail] = splitAtHeading((post.data.content ?? []) as a
 	}
 
 	/* 続けて読む */
+	.post-amazon {
+		margin-top: var(--spacing-10);
+	}
+
 	.post-catalog {
 		margin-top: var(--spacing-8);
 		padding: var(--spacing-5) var(--spacing-6);

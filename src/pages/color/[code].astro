@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import AmazonBox from "../../components/AmazonBox.astro";
+import AdUnit from "../../components/AdUnit.astro";
 import {
 	BRAND_LABEL, FAMILY_DOT, GENRE_SHORT, WHY_LABEL, colorUrl, loadCatalogIndex, loadColors, loadSearch, paintSiteUrl, releaseLabel,
 } from "../../lib/catalog";
@@ -58,6 +59,7 @@ const ymOf = (ym: string) => releaseLabel({ ym, day: "" });
 
 	<section class="band section" aria-label="使うキット">
 		<div class="frame">
+			<AdUnit kind="article" class="list-ad" />
 			{
 				genres.map((g) => (
 					<>

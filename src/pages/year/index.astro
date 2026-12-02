@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import AdUnit from "../../components/AdUnit.astro";
 import { loadCatalogIndex } from "../../lib/catalog";
 
 const index = await loadCatalogIndex(Astro.url.origin);
@@ -23,6 +24,7 @@ const max = Math.max(...index.years.map(([, n]) => n));
 
 	<section class="band section" aria-label="年">
 		<div class="frame">
+			<AdUnit kind="article" class="list-ad" />
 			{
 				decades.map((d) => (
 					<>

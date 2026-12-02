@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import AdUnit from "../../components/AdUnit.astro";
 import { loadCatalogIndex } from "../../lib/catalog";
 
 const index = await loadCatalogIndex(Astro.url.origin);
@@ -26,6 +27,7 @@ const span = (s: { from: string; to: string }) => (s.from ? (s.from === s.to ? `
 
 	<section class="band section" aria-label="シリーズ">
 		<div class="frame">
+			<AdUnit kind="article" class="list-ad" />
 			{
 				index.genres.map((g) => (
 					<>

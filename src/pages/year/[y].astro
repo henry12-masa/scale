@@ -1,6 +1,9 @@
 ---
 import Base from "../../layouts/Base.astro";
 import ItemTable from "../../components/ItemTable.astro";
+import AdUnit from "../../components/AdUnit.astro";
+import AmazonBox from "../../components/AmazonBox.astro";
+import { TOOLS } from "../../lib/amazon";
 import { GENRE_SHORT, loadCatalogIndex, loadYear } from "../../lib/catalog";
 
 const y = Number(Astro.params.y);
@@ -33,6 +36,7 @@ const byGenre = index.genres.map((g) => ({ ...g, list: kits.filter((k) => k.g ==
 
 	<section class="band section" aria-label="一覧">
 		<div class="frame">
+			<AdUnit kind="article" class="list-ad" />
 			{
 				byGenre.map((g) => (
 					<>
@@ -41,6 +45,7 @@ const byGenre = index.genres.map((g) => ({ ...g, list: kits.filter((k) => k.g ==
 					</>
 				))
 			}
+			<AmazonBox title="あると便利な道具" links={TOOLS} />
 			<nav class="pn" aria-label="前後の年">
 				{prev ? <a href={`/year/${prev}`}>← {prev}年</a> : <span />}
 				{next && <a href={`/year/${next}`}>{next}年 →</a>}

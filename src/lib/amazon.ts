@@ -31,6 +31,38 @@ export function amazonForColor(code: string, name: string): string {
 	return amazonSearchUrl(`タミヤカラー ${code} ${name}`);
 }
 
+type PtBlock = { markDefs?: Array<{ _key: string; _type: string; href?: string }>; children?: Array<{ text?: string; marks?: string[] }> };
+
+/**
+ * 特集の本文(Portable Text)のリンクから、Amazonの検索リンクを作る。
+ * /kit/品番 → そのキット、/color/番号 → そのタミヤカラー。それぞれ先に出てきた順に最大 max 件。
+ */
+export function amazonFromPost(content: unknown, max = 3): AmazonLink[] {
+	const kits: AmazonLink[] = [];
+	const colors: AmazonLink[] = [];
+	const seen = new Set<string>();
+	for (const b of (Array.isArray(content) ? content : []) as PtBlock[]) {
+		for (const c of b.children ?? []) {
+			for (const m of c.marks ?? []) {
+				const href = b.markDefs?.find((d) => d._key === m && d._type === "link")?.href ?? "";
+				const text = (c.text ?? "").trim();
+				if (!text || seen.has(href)) continue;
+				const kit = href.match(/^\/kit\/([\w-]+)$/);
+				const color = href.match(/^\/color\/([A-Z]{1,2}-\d+)$/);
+				if (kit && kits.length < max) {
+					seen.add(href);
+					kits.push({ label: `「${text}」をAmazonで探す`, url: amazonForKit({ it: kit[1], n: text }) });
+				} else if (color && colors.length < max) {
+					seen.add(href);
+					const name = text.replace(/^[A-Z]{1,2}-\d+\s*/, "");
+					colors.push({ label: `タミヤカラー ${color[1]} ${name}をAmazonで探す`, url: amazonForColor(color[1], name) });
+				}
+			}
+		}
+	}
+	return [...colors, ...kits];
+}
+
 /** 一覧ページで出す道具(検索リンクだけ。商品の良し悪しは書かない) */
 export const TOOLS: AmazonLink[] = [
 	{ label: "タミヤ 薄刃ニッパーをAmazonで探す", url: amazonSearchUrl("タミヤ 薄刃ニッパー") },

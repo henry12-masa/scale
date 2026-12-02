@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import ItemTable from "../../components/ItemTable.astro";
 import AmazonBox from "../../components/AmazonBox.astro";
+import AdUnit from "../../components/AdUnit.astro";
 import { GENRE_SHORT, loadCatalogIndex, loadSeries } from "../../lib/catalog";
 import { TOOLS } from "../../lib/amazon";
 
@@ -37,6 +38,7 @@ const span = info.from ? (info.from === info.to ? `${info.from}年` : `${info.fr
 
 	<section class="band section" aria-label="一覧">
 		<div class="frame">
+			<AdUnit kind="article" class="list-ad" />
 			<ItemTable items={shown} showSeries={false} caption={info.label} />
 			<AmazonBox title="あると便利な道具" links={TOOLS} />
 			<p class="source">

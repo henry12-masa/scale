@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import AdUnit from "../../components/AdUnit.astro";
 import { FAMILY_DOT, PAINT_SITE, colorUrl, loadCatalogIndex, loadColors } from "../../lib/catalog";
 
 const [index, colors] = await Promise.all([loadCatalogIndex(Astro.url.origin), loadColors(Astro.url.origin)]);
@@ -35,6 +36,7 @@ const lines = LINES.map((l) => ({ ...l, list: all.filter((c) => c.code.split("-"
 
 	<section class="band section" aria-label="色">
 		<div class="frame">
+			<AdUnit kind="article" class="list-ad" />
 			{
 				lines.map((l) => (
 					<>
