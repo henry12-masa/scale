@@ -2,7 +2,7 @@
 
 タミヤのスケールモデルを、公式の製品ページで確かめた発売日・状態・使う色とあわせて探せる名簿サイト。キットの「使用する主なタミヤカラー」から、姉妹サイト「塗り継ぐ」の対応表で他社の塗料の番号までたどれる。
 
-公開: https://scale.napoblog.com(2026-12-02、`npm run deploy` の手動デプロイ)
+公開: https://scale.napoblog.com(2026-12-02)。GitHub henry12-masa/scale の main への push で Cloudflare Workers Builds が自動デプロイ(ビルド `npm run build`、デプロイ `npx wrangler deploy`、プレビューのビルドは無効)
 
 [EmDash](https://github.com/emdash-cms/emdash)(Astro製CMS)で作り、Cloudflare Workers + D1 + R2 で動かす。乗り継ぐ(tomica-curation)を複製して作った。
 
@@ -55,7 +55,8 @@ npx astro dev --port 4420
 - (済 2026-12-02)サイト名は「彩り継ぐ」に決定
 - (済 2026-12-02)D1「scale-curation」・KV「scale-curation-session」・R2「scale-curation-media」を作成し `wrangler.jsonc` に記入。`EMDASH_ENCRYPTION_KEY`(emdash_enc_v1_ で始まる形式)を wrangler secret に登録(控えは .dev.vars、git に入れない)
 - (済 2026-12-02)公開。管理者作成済み、trigram検索を posts・pages で有効化、Search Console に URLプレフィックスで登録(自動確認)、sitemap.xml・sitemap-catalog.xml 送信
-- まだ: GitHub のリポジトリと Workers Builds の自動デプロイ、火・金の curation-sites-update への追加
+- (済 2026-12-02)GitHub henry12-masa/scale と Workers Builds の自動デプロイ
+- まだ: 火・金の curation-sites-update への追加
 - Amazonタグはプラモ系と同じ thiery-puramo-22。AdSenseユニットは巻き継ぐ・乗り継ぐと同じものを仮に使っている
 
 当サイトはファンによる非公式のサイトで、株式会社タミヤとは関係ありません。「タミヤ」「TAMIYA」は株式会社タミヤの商標です。
