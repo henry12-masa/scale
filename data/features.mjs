@@ -476,6 +476,66 @@ const starterFeature = (slug, what, pick, tags = ["paint", "beginner"]) => {
 	].filter(Boolean).join("\n\n"));
 };
 
+// ---- いま持っている塗料で次に作れるキット。元のキットの色(アクリル X・XF)がどれだけ重なるかで並べる
+const nextFeature = (slug, it) => {
+	const base = byIt.get(it);
+	const own = acrylSet(base);
+	if (own.size < 9) throw new Error(`色が少ない: ${slug}`);
+	const name = base.n.replace(/\s+/g, " ").replace(/\[/g, "［").replace(/\]/g, "］");
+	const list = chKits.filter((r) => r.it !== it && acrylSet(r).size >= 5).map((r) => {
+		const q = [...acrylSet(r)];
+		const miss = q.filter(([c]) => !own.has(c)).sort(colorSort);
+		return { r, n: q.length, miss, rate: (q.length - miss.length) / q.length };
+	}).sort((a, b) => b.rate - a.rate || b.n - a.n || a.r.it.localeCompare(b.r.it)).slice(0, 20);
+	const line = (x) => `${kitLink(x.r)}:${x.n}色のうち${x.n - x.miss.length}色が共通。${x.miss.length ? `足す色は${x.miss.map(([c, n]) => colorLink(c, n)).join("、")}` : "足す色はなし"}(${yen(x.r.price)})`;
+	const groups = [["足す色がないキット", (x) => x.miss.length === 0], ["1〜2色足すキット", (x) => x.miss.length >= 1 && x.miss.length <= 2], ["3色以上足すキット", (x) => x.miss.length >= 3]].map(([h, f]) => [h, list.filter(f)]).filter(([, l]) => l.length);
+	const best = list[0];
+	return feature(slug, `${name}の次に作るなら?同じ塗料が使えるキット20点`, `${name}で使うアクリル${own.size}色を持っている人向けに、色の重なりが大きい定番キット20点を並べました。`, "guide", ["paint"], [
+		`${kitLink(base)}の公式ページに挙がっているアクリル塗料(X・XF)は${own.size}色です。この${own.size}色を持っているとして、ほかの定番キットで使う色がどれだけそろうかを数えました。重なりの割合がいちばん大きいのは${kitLink(best.r)}で、${best.n}色のうち${best.n - best.miss.length}色が共通です。`,
+		`## 元になる${own.size}色`,
+		bullets([...own].sort(colorSort).map(([c, n]) => colorLink(c, n))),
+		...groups.flatMap(([h, l]) => [`## ${h}`, bullets(l.map(line))]),
+		"## 読むときの注意",
+		`いま定番で、アクリルが5色以上挙がっているキットから、重なりの割合が大きい20点を選びました。「足す色がない」は、公式ページに挙がっているアクリルの中での話です。${colorNote.replace("と、アクリルが2色以下のキット", "")}価格は取得した日の公式の一覧のものです。`,
+	].join("\n\n"));
+};
+// ---- 生産休止の一覧。公式ページにある発売日の年代で分ける
+const discontinuedFeature = (slug, what, pick) => {
+	const all = rows.filter((r) => pick(r));
+	const l = all.filter((r) => r.status === "生産休止製品").sort((a, b) => a.ym.localeCompare(b.ym) || a.it.localeCompare(b.it));
+	if (l.length < 8) throw new Error(`少なすぎる: ${slug} ${l.length}`);
+	const cur = all.filter((r) => r.status === "定番製品").length;
+	const dec = (r) => (r.ym ? `${Math.floor(Number(r.ym.slice(0, 4)) / 10) * 10}年代` : "発売日の記載なし");
+	const gs = [...new Set(l.map(dec))].sort((a, b) => (a < b ? -1 : 1));
+	const wc = l.filter((r) => r.colors.length).length;
+	return feature(slug, `生産休止になっている${what}:${l.length}点の一覧`, `公式の一覧で「生産休止製品」になっている${what}${l.length}点を、公式ページの発売日の年代で分けました。`, "guide", [], [
+		`公式サイトに製品ページがある${what}は${all.length}点です。そのうち${l.length}点が「生産休止製品」、${cur}点が「定番製品」です。${wc ? `生産休止のうち${wc}点は、使う色の欄が公式ページに残っています。` : ""}中古品や店に残った品を探すとき、品番と当時の情報を確かめるための一覧です。`,
+		"## 年代ごとの点数",
+		bullets(gs.map((d) => `${d}:${l.filter((r) => dec(r) === d).length}点`)),
+		...gs.flatMap((d) => [`## ${d}`, bullets(l.filter((r) => dec(r) === d).map((r) => `${kitLink(r)}(品番${[r.it, r.ym ? ymJa(r) : "", r.price ? `価格欄 ${yen(r.price)}` : "", r.colors.length ? "色の欄あり" : ""].filter(Boolean).join("、")})`))]),
+		"## 読むときの注意",
+		"生産休止は、取得した日の公式の一覧での状態です。また作られることもあります。発売日は、再販されたキットでは再販の日付のことがあります。価格欄は公式の一覧に残っている金額で、中古品の値段ではありません。",
+	].join("\n\n"));
+};
+// ---- 道具・仕上げ材。公式の製品ページで案内されているキットを数える
+const toolFeature = (slug, what, re, excerptTail) => {
+	const kits = rows.filter((r) => hasTool(r, re) && !/ディテールアップ|カタログ/.test(r.cat));
+	const m = new Map();
+	for (const r of kits) for (const t of r.tools) if (re.test(t.name)) m.set(t.item, { name: t.name.replace(/\s+/g, " "), item: t.item, kits: [...(m.get(t.item)?.kits ?? []), r] });
+	const ts = [...m.values()].sort((a, b) => b.kits.length - a.kits.length);
+	if (kits.length < 5 || ts.length < 2) throw new Error(`少なすぎる: ${slug} ${kits.length}`);
+	const cur = kits.filter((r) => r.status === "定番製品");
+	const gl = (l) => Object.entries(GLABEL_ALL).map(([g, x]) => [x, l.filter((r) => r.g === g).length]).filter(([, n]) => n).map(([x, n]) => `${x}${n}`).join("、");
+	return feature(slug, `${what}:公式ページで案内されているキット${kits.length}点`, `公式の製品ページで${what}が案内されているキット${kits.length}点を、${excerptTail}。`, "guide", ["beginner"], [
+		`タミヤ公式の製品ページには、組み立てや仕上げに使う道具が案内されているものがあります。${what}が案内されているのは${kits.length}点で、いま定番は${cur.length}点です。`,
+		"## 種類ごとの点数",
+		bullets(ts.map((t) => `${t.name}(品番${t.item}):${t.kits.length}点(${gl(t.kits)})`)),
+		...Object.entries(GLABEL_ALL).map(([g, x]) => [x, cur.filter((r) => r.g === g)]).filter(([, l]) => l.length).flatMap(([x, l]) => [`## ${x}の定番キット`, bullets(l.map((r) => `${kitLink(r)}:${[...new Set(r.tools.filter((t) => re.test(t.name)).map((t) => t.name.replace(/\s+/g, " ")))].join("、")}`))]),
+		"## 読むときの注意",
+		"道具の案内がある製品ページだけを数えています。案内がないキットに使えない、という意味ではありません。1つのキットが複数の種類に入ることがあります。",
+	].join("\n\n"));
+};
+
 export const features = [
 	feature(
 		"most-used-colors",
@@ -1305,6 +1365,61 @@ ${bullets(usingAny(JP_AIR).map((r) => `${kitLink(r)}:${r.colors.filter((c) => JP
 	colorFeature("lp-basic", "ラッカー塗料LPの黒・白・銀:8色を使うキット", "ラッカー塗料LPの8色の", ["LP-1", "LP-2", "LP-3", "LP-4", "LP-5", "LP-11", "LP-38", "LP-61"], "びん入りのラッカー塗料(LP)のうち、黒・白・銀などの8色です。"),
 	colorFeature("lp-military", "ラッカー塗料LPのミリタリー色:9色を使うキット", "ラッカー塗料LPの9色の", ["LP-27", "LP-28", "LP-29", "LP-30", "LP-54", "LP-55", "LP-56", "LP-57", "LP-65"], "びん入りのラッカー塗料(LP)のうち、ミリタリーのキットで多く挙がる9色です。"),
 	colorFeature("lp-clear", "ラッカー塗料LPのクリヤー色とスモーク:5色を使うキット", "ラッカー塗料LPの5色の", ["LP-52", "LP-53", "LP-67", "LP-68", "LP-69"], "びん入りのラッカー塗料(LP)のうち、クリヤー色とスモークの5色です。"),
+	// ---- いま持っている塗料で次に作れるキット
+	nextFeature("next-tiger-early", "35216"),
+	nextFeature("next-king-tiger", "35164"),
+	nextFeature("next-panther-d", "35345"),
+	nextFeature("next-panzer4-f", "35374"),
+	nextFeature("next-marder1", "35370"),
+	nextFeature("next-sherman", "35190"),
+	nextFeature("next-easy-eight", "35346"),
+	nextFeature("next-m10", "35350"),
+	nextFeature("next-chaffee-stuart", "35360"),
+	nextFeature("next-kv1", "35372"),
+	nextFeature("next-t55", "35257"),
+	nextFeature("next-comet", "35380"),
+	nextFeature("next-abrams", "35326"),
+	nextFeature("next-leopard2", "35387"),
+	nextFeature("next-type10", "35329"),
+	nextFeature("next-type16", "35383"),
+	nextFeature("next-kettenkrad", "35377"),
+	nextFeature("next-zero52", "61103"),
+	nextFeature("next-hien", "61115"),
+	nextFeature("next-bf109g6", "61117"),
+	nextFeature("next-spitfire1", "61119"),
+	nextFeature("next-f14a", "61114"),
+	nextFeature("next-f16cj", "61098"),
+	nextFeature("next-f35a", "61124"),
+	nextFeature("next-240zg", "24360"),
+	nextFeature("next-hakosuka", "24194"),
+	nextFeature("next-gr86", "24361"),
+	nextFeature("next-cbr1000rrr", "14138"),
+	nextFeature("next-ninja-h2r", "14131"),
+	// ---- 生産休止の一覧
+	discontinuedFeature("discontinued-35", "1/35 ミリタリーミニチュア", (r) => r.catId === 103020),
+	discontinuedFeature("discontinued-48-military", "1/48 ミリタリーミニチュア", (r) => r.catId === 103040),
+	discontinuedFeature("discontinued-24-cars", "1/24 スポーツカー", (r) => r.catId === 101050),
+	discontinuedFeature("discontinued-12-cars", "1/12 ビッグスケールの車", (r) => r.catId === 101010),
+	discontinuedFeature("discontinued-20-f1", "1/20 グランプリコレクション", (r) => r.catId === 101030),
+	discontinuedFeature("discontinued-12-bikes", "1/12 オートバイ", (r) => r.catId === 102030),
+	discontinuedFeature("discontinued-6-bikes", "1/6 オートバイ", (r) => r.catId === 102010),
+	discontinuedFeature("discontinued-72-aircraft", "1/72 ウォーバードコレクション", (r) => r.catId === 104080),
+	discontinuedFeature("discontinued-48-aircraft", "1/48 傑作機", (r) => r.catId === 104030),
+	discontinuedFeature("discontinued-100-aircraft", "1/100 コンバットプレーン", (r) => r.catId === 104050),
+	discontinuedFeature("discontinued-350-ships", "1/350 艦船", (r) => r.catId === 105010),
+	// ---- 道具と仕上げ材
+	toolFeature("tool-panel-line", "スミ入れ塗料", /スミ入れ/, "色ごとの点数とあわせて並べました"),
+	toolFeature("tool-weathering-master", "ウェザリングマスター", /ウェザリング ?マスター/, "種類ごとの点数とあわせて並べました"),
+	toolFeature("tool-weathering-stick", "ウェザリングスティック", /ウェザリングスティック/, "種類ごとの点数とあわせて並べました"),
+	toolFeature("tool-drills", "ピンバイスとドリル刃", /ピンバイス|ドリル刃/, "太さごとの点数とあわせて並べました"),
+	toolFeature("tool-glue", "接着剤", /接着剤|セメント|クラフトボンド/, "種類ごとの点数とあわせて並べました"),
+	toolFeature("tool-polish", "コンパウンドとつや出し用品", /コンパウンド|モデリングワックス|つや出し/, "種類ごとの点数とあわせて並べました"),
+	toolFeature("tool-etching", "エッチング用の工具とメタルプライマー", /エッチング(ヤスリ|バサミ|ベンダー)|メタルプライマー/, "種類ごとの点数とあわせて並べました"),
+	toolFeature("tool-decal", "マークフィットとデカールピンセット", /マークフィット|デカールピンセット/, "種類ごとの点数とあわせて並べました"),
+	// ---- 最初にそろえる色(追加)
+	starterFeature("starter-jgsdf", "陸上自衛隊の車両", (r) => r.g === "military" && /陸上自衛隊/.test(r.n) && !FIG.test(r.n)),
+	starterFeature("starter-toyota-nissan", "トヨタ・ニッサンの車", (r) => r.g === "car" && /トヨタ|ニッサン|NISSAN/i.test(r.n)),
+	starterFeature("starter-race-cars", "車のレースモデル(1/12・1/20)", (r) => r.g === "car" && (r.scale === "1/12" || r.scale === "1/20")),
 ];
 
 // 特集リンクの題名を入れる
