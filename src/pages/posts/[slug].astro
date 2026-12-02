@@ -10,7 +10,6 @@ import {
 import { Image, PortableText, WidgetArea } from "emdash/ui";
 import { Comments, CommentForm } from "emdash/ui/comments";
 import Base from "../../layouts/Base.astro";
-import TankBackdrop from "../../components/TankBackdrop.astro";
 import Byline from "../../components/Byline.astro";
 import PostCard from "../../components/PostCard.astro";
 import AdUnit from "../../components/AdUnit.astro";
@@ -23,6 +22,9 @@ import { resolveBlogSiteIdentity } from "../../utils/site-identity";
 import "../../styles/prose.css";
 
 const slug = decodeSlug(Astro.params.slug);
+// 見出しの背景の戦車のイラスト(public/img/tanks/tank-1〜5.webp)。記事ごとに slug から決めるので、同じ記事はいつも同じ絵
+const TANK_ILLUSTS = 5;
+const tankIllust = `/img/tanks/tank-${([...(slug ?? "")].reduce((h, c) => (h * 31 + c.codePointAt(0)!) >>> 0, 7) % TANK_ILLUSTS) + 1}.webp`;
 
 if (!slug) {
 	return Astro.rewrite("/404");
@@ -135,7 +137,9 @@ const postAmazon = fromPost.length ? fromPost : TOOLS;
 >
 	<article class="post">
 		<header class="intro post-header tank-host">
-			<div class="tank-wrap tank-wrap--sub" aria-hidden="true"><TankBackdrop /></div>
+			<div class="tank-wrap tank-wrap--illust" aria-hidden="true">
+				<img src={tankIllust} alt="" width="1100" height="733" decoding="async" fetchpriority="low" class="tank-illust" />
+			</div>
 			<div class="frame">
 				<div class="post-header__inner">
 					<a href="/posts" class="arrow-link back-link">

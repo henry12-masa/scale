@@ -80,3 +80,41 @@ h1, h2, h3, .feature__title {
 		opacity: 0.08;
 	}
 }
+
+/* ---- 特集の見出しの背景の戦車のイラスト(記事ごとに5枚から1枚) ---- */
+.tank-wrap--illust .tank-illust {
+	position: absolute;
+	right: max(-4rem, calc((100% - 1200px) / 2 - 4rem));
+	top: 50%;
+	width: min(62%, 820px);
+	height: auto;
+	transform: translateY(-50%);
+	opacity: 0.16;
+	mix-blend-mode: multiply;
+	/* 左の端(本文側)をぼかして、文字の後ろで線が途切れて見えないように */
+	-webkit-mask-image: linear-gradient(to right, transparent 0%, #000 35%);
+	mask-image: linear-gradient(to right, transparent 0%, #000 35%);
+}
+
+/* 暗い表示: 線を白く反転。フッターの切り替え(:root.dark / :root.light)を OS の設定より優先する */
+:root.dark .tank-wrap--illust .tank-illust {
+	filter: invert(1);
+	mix-blend-mode: screen;
+	opacity: 0.12;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not(.light) .tank-wrap--illust .tank-illust {
+		filter: invert(1);
+		mix-blend-mode: screen;
+		opacity: 0.12;
+	}
+}
+
+@media (max-width: 760px) {
+	.tank-wrap--illust .tank-illust {
+		right: -20%;
+		width: 120%;
+		opacity: 0.09;
+	}
+}
