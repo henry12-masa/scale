@@ -405,6 +405,77 @@ const cases = [...new Set(chKits.flatMap((r) => r.tools.map((t) => t.name)).filt
 const TOOLCUT = [["スミ入れ塗料", /スミ入れ/], ["ウェザリングマスター", /ウェザリング ?マスター/], ["ウェザリングスティック", /ウェザリングスティック/], ["精密ピンバイス", /ピンバイス/], ["瞬間接着剤", /瞬間接着剤/], ["多用途接着剤", /多用途接着剤/], ["コンパウンド", /コンパウンド/], ["マークフィット", /マークフィット/]];
 const milPart = (re) => chAll.filter((r) => r.g === "military" && re.test(r.n) && !/砲身付き|エッチングパーツ付き/.test(r.n));
 
+// ---- 使う色の見比べ。同じ題材のキットで、公式の「使用する主なタミヤカラー」(アクリル X・XF)の共通の色と違う色を出す
+const acrylSet = (r) => new Map(r.colors.filter((c) => /^(X|XF)-/.test(c.code)).map((c) => [c.code, c.name]));
+const colorSort = ([a], [b]) => a.split("-")[0].localeCompare(b.split("-")[0]) || Number(a.split("-")[1]) - Number(b.split("-")[1]);
+const pickColored = (g, re, not) => rows.filter((r) => r.g === g && re.test(r.n) && !(not && not.test(r.n)) && !/ディテールアップ|カタログ/.test(r.cat) && !ACC.test(r.n) && acrylSet(r).size >= 3).sort((a, b) => a.it.localeCompare(b.it));
+const colorNote = "公式ページに色の欄がないキットと、アクリルが2色以下のキットは入っていません。公式の欄は「主な」色なので、説明書ではほかの色も使うことがあります。ラッカー(LP)やスプレー(TS・AS)は数えていません。";
+// 公式ページで「〜の代わりに使えます」とある色は、両方をそろえなくてよいことを添える
+const altText = (codes) => { const l = [...codes].filter((c) => altNotes.has(c)).sort(); return l.length ? `公式ページの注記:${l.map((c) => `${c}は「${altNotes.get(c).replace(/^※/, "")}」`).join("、")}。` : ""; };
+const compareFeature = (slug, what, g, re, not, tags = ["paint"]) => {
+	const kits = pickColored(g, re, not);
+	if (kits.length < 3) throw new Error(`少なすぎる: ${slug} ${kits.length}`);
+	const sets = kits.map(acrylSet);
+	const all = new Map(sets.flatMap((m) => [...m]));
+	const cnt = (c) => sets.filter((m) => m.has(c)).length;
+	const list = [...all].sort(colorSort);
+	const common = list.filter(([c]) => cnt(c) === kits.length);
+	const some = list.filter(([c]) => cnt(c) > 1 && cnt(c) < kits.length).sort((a, b) => cnt(b[0]) - cnt(a[0]) || colorSort(a, b));
+	const one = kits.map((r, i) => [r, [...sets[i]].filter(([c]) => cnt(c) === 1).sort(colorSort)]);
+	return feature(slug, `${what}で使う色を見比べる:${kits.length}点の共通の色と違う色`, `${what}のキット${kits.length}点で、公式が挙げるアクリルの色を見比べました。全部で${all.size}色、共通は${common.length}色です。`, "guide", tags, [
+		`${what}のキットのうち、公式ページに「使用する主なタミヤカラー」がある${kits.length}点で、アクリル塗料(X・XF)を見比べました。全部合わせると${all.size}色で、${kits.length}点すべてに挙がっている色は${common.length}色です。`,
+		"## 見比べたキットと色の数",
+		bullets(kits.map((r, i) => `${kitLink(r)}:${sets[i].size}色(${STATUS_LABEL[r.status] ?? (r.status || "状態の記載なし").replace(/製品$/, "")})`)),
+		"## すべてのキットに挙がっている色",
+		common.length ? bullets(common.map(([c, n]) => colorLink(c, n))) : "すべてに共通する色はありませんでした。",
+		some.length ? "## 2点以上に挙がっている色" : "",
+		some.length ? bullets(some.map(([c, n]) => `${colorLink(c, n)}:${kits.length}点のうち${cnt(c)}点`)) : "",
+		"## そのキットにだけ挙がっている色",
+		bullets(one.map(([r, l]) => `${kitLink(r)}:${l.length ? l.map(([c, n]) => colorLink(c, n)).join("、") : "なし"}`)),
+		altText(all.keys()) ? "## 代わりに使える色" : "",
+		altText(all.keys()),
+		"## 読むときの注意",
+		`題材は製品名で拾っています。同じ題材でも塗装の種類が違うと、挙がる色も変わります。${colorNote}`,
+	].filter(Boolean).join("\n\n"));
+};
+// ---- 最初にそろえる色。よく挙がる順に色を足していき、平均でキットの色の何割がそろうかを出す
+const starterFeature = (slug, what, pick, tags = ["paint", "beginner"]) => {
+	const kits = rows.filter((r) => !/ディテールアップ|カタログ/.test(r.cat) && !ACC.test(r.n) && pick(r) && acrylSet(r).size >= 3);
+	if (kits.length < 8) throw new Error(`少なすぎる: ${slug} ${kits.length}`);
+	const m = new Map();
+	for (const r of kits) for (const [c, n] of acrylSet(r)) m.set(c, { c, n, k: (m.get(c)?.k ?? 0) + 1 });
+	const top = [...m.values()].sort((a, b) => b.k - a.k || colorSort([a.c], [b.c]));
+	const cover = (k) => {
+		const s = new Set(top.slice(0, k).map((x) => x.c));
+		return Math.round((kits.reduce((a, r) => {
+			const q = [...acrylSet(r).keys()];
+			return a + q.filter((c) => s.has(c)).length / q.length;
+		}, 0) / kits.length) * 100);
+	};
+	const ks = [5, 10, 15, 20].filter((k) => k <= top.length);
+	const avg = (kits.reduce((a, r) => a + acrylSet(r).size, 0) / kits.length).toFixed(1);
+	const line = (x) => `${colorLink(x.c, x.n)}:${x.k}点(${Math.round((x.k / kits.length) * 100)}%)`;
+	return feature(slug, `${what}は、どの色からそろえる?${kits.length}点を数えた順番`, `${what}のキット${kits.length}点で、公式が挙げるアクリルの色を数えました。上から10色そろえると、平均で1点の色の${cover(10)}%がそろいます。`, "guide", tags, [
+		`${what}のキットのうち、公式ページに「使用する主なタミヤカラー」がある${kits.length}点で、アクリル塗料(X・XF)を数えました。1点で挙がる色は平均${avg}色、全部合わせると${top.length}色です。`,
+		"## 何色そろえると、どこまで足りる?",
+		bullets(ks.map((k) => `上から${k}色:平均で1点の色の${cover(k)}%がそろう`)),
+		"割合は、キットごとに「挙がっている色のうち、そろえた色」を計算して平均したものです。",
+		"## 最初の5色",
+		bullets(top.slice(0, 5).map(line)),
+		"## 次の5色",
+		bullets(top.slice(5, 10).map(line)),
+		top.length > 10 ? "## その次の色" : "",
+		top.length > 10 ? bullets(top.slice(10, 20).map(line)) : "",
+		altText(m.keys()) ? "## 代わりに使える色" : "",
+		altText(m.keys()),
+		"## 挙がっている色が少ないキット",
+		"作りたいキットが決まっているなら、そのキットの色だけをそろえれば足ります。挙がっている色が少ない順に並べました。",
+		bullets([...kits].sort((a, b) => acrylSet(a).size - acrylSet(b).size || a.it.localeCompare(b.it)).slice(0, 8).map((r) => `${kitLink(r)}:${acrylSet(r).size}色`)),
+		"## 読むときの注意",
+		`生産休止のキットも数えています。よく挙がる色でも、作りたいキットに要るとは限りません。${colorNote}`,
+	].filter(Boolean).join("\n\n"));
+};
+
 export const features = [
 	feature(
 		"most-used-colors",
@@ -1186,6 +1257,54 @@ ${bullets(usingAny(JP_AIR).map((r) => `${kitLink(r)}:${r.colors.filter((c) => JP
 	chooseFeature("choose-display-case", "ディスプレイケースで選ぶ:公式ページで案内されているキット", "公式の製品ページでタミヤのディスプレイケースが案内されている定番キット{n}点を、ケースごとに分けました。", "公式の製品ページには、完成品を飾るケースが案内されているものがあります。定番のキット{n}点を、案内されているケースごとに分けました。", cases.map((c) => [c, chKits.filter((r) => r.tools.some((t) => t.name === c))]), { note: "ケースの案内がある製品ページだけを数えています。案内がないキットがケースに入らない、という意味ではありません。大きさは公式ページで確かめてください。", seeAlso: ["choose-finishing"] }),
 	chooseFeature("choose-finishing", "仕上げの道具で選ぶ:公式ページで案内されている工具と仕上げ材", "公式の製品ページで案内されている工具・接着剤・仕上げ材ごとに、定番キット{n}点を分けました。", "公式の製品ページには、工具や仕上げ材が案内されているものがあります。定番のキット{n}点を、案内されている道具ごとに分けました。先に道具をそろえたいときの目安になります。", TOOLCUT.map(([h, re]) => [h, chKits.filter((r) => hasTool(r, re))]), { note: "道具の案内がある製品ページだけを数えています。1つのキットが複数の道具に載ります。", seeAlso: ["choose-display-case"] }),
 	chooseFeature("choose-dinosaur", "恐竜キットの選び方:1体のキット・情景セット・クリックロック", "恐竜の定番キット{n}点を、クリックロック、情景セット、そのほかに分けました。", "タミヤの恐竜の定番{n}点を、製品名とシリーズで分けました。", [["クリックロックのシリーズ", chKits.filter((r) => /クリックロック 1\/35 恐竜/.test(r.cat))], ["情景セット", chKits.filter((r) => r.g === "dino" && /情景セット/.test(r.n))], ["そのほかのキット", chKits.filter((r) => r.g === "dino" && !/情景セット/.test(r.n))]], { tags: ["beginner"], seeAlso: ["dinosaurs"] }),
+	// ---- 使う色の見比べ
+	compareFeature("compare-tiger", "タイガーI", "military", /タイガーI(?!I)/),
+	compareFeature("compare-king-tiger", "キングタイガー", "military", /キングタイガー/),
+	compareFeature("compare-panther", "パンサー戦車", "military", /パンサー/, /ヤークト|ベルゲ|ピンク/),
+	compareFeature("compare-panzer4", "IV号戦車", "military", /IV号戦車/),
+	compareFeature("compare-marder", "マーダー", "military", /マーダー/),
+	compareFeature("compare-sherman", "シャーマン戦車", "military", /シャーマン/),
+	compareFeature("compare-us-tank-destroyers", "M10・M18・M36", "military", /M10駆逐|M10 IIC|M18 |M36/),
+	compareFeature("compare-soviet-heavy", "KV・スターリン戦車", "military", /KV-|JS-?[23] |スターリン/),
+	compareFeature("compare-british-ww2", "マチルダ・バレンタイン・チャーチル・コメットなどのイギリス戦車", "military", /クロムウェル|コメット|チャーチル|マチルダ|バレンタイン|クルセーダー/),
+	compareFeature("compare-abrams", "エイブラムス戦車", "military", /エイブラムス/),
+	compareFeature("compare-leopard", "レオパルト戦車", "military", /レオパル/),
+	compareFeature("compare-jgsdf", "陸上自衛隊の車両", "military", /陸上自衛隊/, /隊員|偵察セット/),
+	compareFeature("compare-figures", "歩兵・戦車兵の人形", "military", /歩兵|戦車兵/, /歩兵戦/),
+	compareFeature("compare-bf109", "Bf109", "aircraft", /Bf109/),
+	compareFeature("compare-f14", "F-14 トムキャット", "aircraft", /F-14/),
+	compareFeature("compare-f16", "F-16", "aircraft", /F-16/),
+	compareFeature("compare-f35", "F-35", "aircraft", /F-35/),
+	compareFeature("compare-destroyers", "駆逐艦", "ship", /駆逐艦/),
+	compareFeature("compare-fairlady-z", "フェアレディZ", "car", /フェアレディ/),
+	compareFeature("compare-gtr", "GT-R", "car", /GT-R/),
+	compareFeature("compare-porsche", "ポルシェ", "car", /ポルシェ/),
+	compareFeature("compare-ducati", "ドゥカティ", "bike", /ドゥカティ/),
+	compareFeature("compare-honda-bikes", "Hondaのオートバイ", "bike", /Honda/),
+	compareFeature("compare-yamaha-bikes", "ヤマハのオートバイ", "bike", /ヤマハ/),
+	// ---- 最初にそろえる色
+	starterFeature("starter-german-35", "1/35のドイツの戦車・車両", (r) => r.catId === 103020 && /^ドイツ(?!連邦)/.test(bareName(r)) && !FIG.test(r.n)),
+	starterFeature("starter-us-35", "1/35のアメリカの戦車・車両", (r) => r.catId === 103020 && /^アメリカ/.test(bareName(r)) && !FIG.test(r.n)),
+	starterFeature("starter-british-35", "1/35のイギリスの戦車・車両", (r) => r.catId === 103020 && /^イギリス/.test(bareName(r)) && (!FIG.test(r.n) || /歩兵戦車/.test(r.n))),
+	starterFeature("starter-soviet-35", "1/35のソビエトの戦車・車両", (r) => r.catId === 103020 && /^(旧)?ソビエト/.test(bareName(r)) && !FIG.test(r.n)),
+	starterFeature("starter-military-48", "1/48の戦車・車両", (r) => /^1\/48 ミリタリーミニチュア/.test(r.cat) && (!FIG.test(r.n) || /歩兵戦車/.test(r.n))),
+	starterFeature("starter-figures", "ミリタリーの人形", (r) => r.g === "military" && FIG.test(r.n) && !/歩兵戦/.test(r.n)),
+	starterFeature("starter-aircraft-48", "1/48の飛行機", (r) => /^1\/48 傑作機/.test(r.cat)),
+	starterFeature("starter-ships", "艦船", (r) => r.g === "ship"),
+	starterFeature("starter-cars-24", "1/24のカーモデル", (r) => /^1\/24 スポーツカー/.test(r.cat)),
+	starterFeature("starter-bikes-12", "1/12のオートバイ", (r) => /^1\/12 オートバイ/.test(r.cat)),
+	// ---- スプレー(TS・AS)とラッカー(LP)
+	colorFeature("ts-military", "ダークイエロー・ダークグリーンなど:戦車で多く挙がるタミヤスプレー7色を使うキット", "タミヤスプレーの7色の", ["TS-1", "TS-2", "TS-3", "TS-4", "TS-5", "TS-28", "TS-46"], "ミリタリーのキットで多く挙がっている、缶スプレー(TS)の7色です。"),
+	colorFeature("ts-nato-jgsdf", "NATO色と陸上自衛隊色のタミヤスプレー:6色を使うキット", "タミヤスプレーの6色の", ["TS-61", "TS-62", "TS-63", "TS-70", "TS-90", "TS-91"], "NATO色と陸上自衛隊色の名前がついた、缶スプレー(TS)の6色です。"),
+	colorFeature("ts-black-white", "黒と白のタミヤスプレー:ブラック・ピュアーホワイトなど8色を使うキット", "タミヤスプレーの8色の", ["TS-14", "TS-29", "TS-6", "TS-40", "TS-26", "TS-7", "TS-27", "TS-45"], "缶スプレー(TS)のうち、黒と白の8色です。"),
+	colorFeature("ts-red-yellow", "赤と黄色のタミヤスプレー:イタリアンレッドなど8色を使うキット", "タミヤスプレーの8色の", ["TS-8", "TS-49", "TS-39", "TS-86", "TS-95", "TS-16", "TS-34", "TS-47"], "缶スプレー(TS)のうち、赤と黄色の8色です。"),
+	colorFeature("ts-metallic", "銀・金・ガンメタルのタミヤスプレー:9色を使うキット", "タミヤスプレーの9色の", ["TS-17", "TS-30", "TS-76", "TS-83", "TS-38", "TS-42", "TS-21", "TS-87", "TS-88"], "缶スプレー(TS)のうち、銀・金・ガンメタルなどの9色です。"),
+	colorFeature("ts-blue", "青のタミヤスプレー:名前に「ブルー」がつく8色を使うキット", "タミヤスプレーの8色の", ["TS-15", "TS-50", "TS-51", "TS-55", "TS-64", "TS-89", "TS-19", "TS-23"], "缶スプレー(TS)のうち、名前に「ブルー」がつく主な8色です。"),
+	colorFeature("as-jets", "エアーモデルスプレーのゴーストグレイなど:6色を使うキット", "エアーモデルスプレーの6色の", ["AS-16", "AS-25", "AS-26", "AS-27", "AS-28", "AS-33"], "飛行機用の缶スプレー(AS)のうち、ライトグレイやゴーストグレイなどの6色です。"),
+	colorFeature("as-ww2", "エアーモデルスプレーのグリーン・グレイ・ブルー:11色を使うキット", "エアーモデルスプレーの11色の", ["AS-3", "AS-4", "AS-5", "AS-6", "AS-7", "AS-8", "AS-9", "AS-10", "AS-12", "AS-18", "AS-24"], "飛行機用の缶スプレー(AS)のうち、グリーン・グレイ・ブルー・シルバーなどの11色です。"),
+	colorFeature("lp-basic", "ラッカー塗料LPの黒・白・銀:8色を使うキット", "ラッカー塗料LPの8色の", ["LP-1", "LP-2", "LP-3", "LP-4", "LP-5", "LP-11", "LP-38", "LP-61"], "びん入りのラッカー塗料(LP)のうち、黒・白・銀などの8色です。"),
+	colorFeature("lp-military", "ラッカー塗料LPのミリタリー色:9色を使うキット", "ラッカー塗料LPの9色の", ["LP-27", "LP-28", "LP-29", "LP-30", "LP-54", "LP-55", "LP-56", "LP-57", "LP-65"], "びん入りのラッカー塗料(LP)のうち、ミリタリーのキットで多く挙がる9色です。"),
+	colorFeature("lp-clear", "ラッカー塗料LPのクリヤー色とスモーク:5色を使うキット", "ラッカー塗料LPの5色の", ["LP-52", "LP-53", "LP-67", "LP-68", "LP-69"], "びん入りのラッカー塗料(LP)のうち、クリヤー色とスモークの5色です。"),
 ];
 
 // 特集リンクの題名を入れる
