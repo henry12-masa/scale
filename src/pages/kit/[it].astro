@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import TankBackdrop from "../../components/TankBackdrop.astro";
+import { KIT_ILLUSTS } from "../../lib/kit-illusts";
 import AmazonBox from "../../components/AmazonBox.astro";
 import AdUnit from "../../components/AdUnit.astro";
 import {
@@ -16,6 +17,7 @@ if (!k) return Astro.rewrite("/404");
 Astro.response.headers.set("Cache-Control", "public, max-age=3600");
 
 const st = statusLabel(k.st);
+const illust = KIT_ILLUSTS[k.it];
 // 塗料の種類(公式の見出し)ごとにまとめる
 const groups: Array<{ group: string; list: typeof k.colors }> = [];
 for (const c of k.colors) {
@@ -39,7 +41,15 @@ const amazon = [
 
 <Base title={`${k.n}(タミヤ ${k.it})の使用色と発売日`} description={desc}>
 	<header class="band intro">
-		<div class="tank-wrap tank-wrap--sub" aria-hidden="true"><TankBackdrop /></div>
+		{
+			illust ? (
+				<div class="tank-wrap tank-wrap--illust" aria-hidden="true">
+					<img src={`/img/kits/${k.it}.webp`} alt="" width={illust[0]} height={illust[1]} decoding="async" fetchpriority="low" class="tank-illust" />
+				</div>
+			) : (
+				<div class="tank-wrap tank-wrap--sub" aria-hidden="true"><TankBackdrop /></div>
+			)
+		}
 		<div class="frame">
 			<a href={k.sid ? `/series/${k.sid}` : "/series"} class="arrow-link">← {k.cat || "シリーズ一覧"}</a>
 			<p class="eyebrow">
