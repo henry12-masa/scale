@@ -22,9 +22,12 @@ import { resolveBlogSiteIdentity } from "../../utils/site-identity";
 import "../../styles/prose.css";
 
 const slug = decodeSlug(Astro.params.slug);
-// 見出しの背景の戦車のイラスト(public/img/tanks/tank-1〜5.webp)。記事ごとに slug から決めるので、同じ記事はいつも同じ絵
-const TANK_ILLUSTS = 5;
-const tankIllust = `/img/tanks/tank-${([...(slug ?? "")].reduce((h, c) => (h * 31 + c.codePointAt(0)!) >>> 0, 7) % TANK_ILLUSTS) + 1}.webp`;
+// 見出しの背景のイラスト(public/img/tanks/)。戦車5枚と飛行機5枚。記事の題材で選ぶ候補を決め、slug から1枚に決める(同じ記事はいつも同じ絵)
+//   飛行機の記事 → 飛行機 / 戦車・ミリタリーの記事 → 戦車 / それ以外 → 10枚すべて
+const TANKS = [1, 2, 3, 4, 5].map((n) => `/img/tanks/tank-${n}.webp`);
+const PLANES = [1, 2, 3, 4, 5].map((n) => `/img/tanks/plane-${n}.webp`);
+const illustPool = /aircraft|warbird/.test(slug ?? "") ? PLANES : /military|tank|nato|olive|jgsdf/.test(slug ?? "") ? TANKS : [...TANKS, ...PLANES];
+const tankIllust = illustPool[[...(slug ?? "")].reduce((h, c) => (h * 31 + c.codePointAt(0)!) >>> 0, 7) % illustPool.length];
 
 if (!slug) {
 	return Astro.rewrite("/404");
