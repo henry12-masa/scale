@@ -344,6 +344,67 @@ const retroFeature = (slug, title, what, items) => {
 	].filter(Boolean).join(String.fromCharCode(10, 10)));
 };
 
+// ---- 選び方の特集。いま「定番製品」で価格が分かるものだけを、名簿にある項目(価格・スケール・製品名・使う色)で分ける。作りやすさなど名簿にないことは書かない
+const ACC = /デカールセット|コーティング(シート|ブレード)|エッチング(グリル|パーツ)セット|エッチンググリル|エッチング張線|エッチングパーツ・メタル砲身|エッチングパーツセット|メタル砲身|履帯セット|砲弾セット|キャタピラ|装備品セット|小火器セット|兵装セット|迷彩デカール|アクセサリー|艦載艇セット|搭載機/;
+const chAll = rows.filter((r) => r.status === "定番製品" && r.price);
+const chKits = chAll.filter((r) => !/ディテールアップ|カタログ/.test(r.cat) && !ACC.test(r.n));
+const FIG = /歩兵|戦車兵|人形|将校|元帥|クルー|整備兵|機関銃チーム|迫撃砲チーム|乗馬|動物セット|前線偵察|野戦伝令|オートバイ偵察|自転車行軍|機関銃手|派遣隊員|野戦指揮官|砲兵セット|工兵チーム/;
+const SCENE = /土のう|ジェリカン|バリケード|(?<!ブ)レンガ|ドラムカン|テントセット|アクセサリー|装備品セット|小火器セット|動物セット|道路標識/;
+const byPrice = (a, b) => a.price - b.price || a.it.localeCompare(b.it);
+const chLine = (r, extra = "") => `${kitLink(r)}(${[extra, yen(r.price)].filter(Boolean).join("、")})`;
+// 中央値。偶数個のときは真ん中2つの平均
+const mid = (l) => { const n = l.length; return Math.round((l[(n - 1) >> 1].price + l[n >> 1].price) / 2); };
+const chStat = (l) => l.length > 1 ? `${l.length}点、${l[0].price === l.at(-1).price ? yen(l[0].price) : `${yen(l[0].price)}〜${yen(l.at(-1).price)}${l.length >= 5 ? `、真ん中の値段は${yen(mid(l))}` : ""}`}` : `${l.length}点、${yen(l[0].price)}`;
+// groups: [[見出し, キットの配列]]。line で1行の書き方を変えられる
+const chooseFeature = (slug, title, excerpt, intro, groups, { note = "", tags = [], line = (r) => chLine(r), seeAlso = [] } = {}) => {
+	const gs = groups.map(([h, l]) => [h, [...l].sort(byPrice)]).filter(([, l]) => l.length);
+	const total = new Set(gs.flatMap(([, l]) => l.map((r) => r.it))).size;
+	if (total < 5) throw new Error(`少なすぎる: ${slug} ${total}`);
+	return feature(slug, title, excerpt.replace("{n}", total), "guide", tags, [
+		intro.replace("{n}", total),
+		"## まず早見表",
+		bullets(gs.map(([h, l]) => `${h}:${chStat(l)}`)),
+		...gs.flatMap(([h, l]) => [`## ${h}`, bullets(l.map((r) => line(r)))]),
+		seeAlso.length ? "## あわせて読む" : "",
+		seeAlso.length ? bullets(seeAlso.map((x) => `[[post:${x}]]`)) : "",
+		"## 読むときの注意",
+		`公式の一覧で「定番製品」になっていて、価格が書かれているものから選んでいます。${note}価格は取得した日の公式の一覧のもので、お店での値段や在庫とは違うことがあります。`,
+	].filter(Boolean).join("\n\n"));
+};
+const inCat = (re) => chKits.filter((r) => re.test(r.cat));
+const ch35 = inCat(/^1\/35 ミリタリーミニチュア/);
+const ch48m = inCat(/^1\/48 ミリタリーミニチュア/);
+const ch24 = inCat(/^1\/24 スポーツカー/).filter((r) => !/メカニック|フィギュア/.test(r.n));
+const chB12 = inCat(/^1\/12 オートバイ/).filter((r) => !/ライダー/.test(r.n));
+const chA48 = inCat(/^1\/48 傑作機/);
+const chA72 = inCat(/^1\/72 ウォーバード/);
+const chA32 = inCat(/^1\/32 エアークラフト/);
+const ch700 = inCat(/^1\/700 ウォーターライン/).filter((r) => !/情景/.test(r.n));
+const ch350 = inCat(/^1\/350 艦船/);
+const bands = (l, ...edges) => edges.map((lo, i) => {
+	const hi = edges[i + 1] ?? Infinity;
+	const h = lo === 0 ? `${fmt(hi)}円未満` : hi === Infinity ? `${fmt(lo)}円以上` : `${fmt(lo)}円から${fmt(hi - 1)}円`;
+	return [h, l.filter((r) => r.price >= lo && r.price < hi)];
+});
+const byCat = (l) => countBy(l, (r) => r.cat).map(([c]) => [c, l.filter((r) => r.cat === c)]);
+const priced = (lo, hi) => chKits.filter((r) => r.price >= lo && r.price < hi);
+const isVeh = (r) => !FIG.test(r.n) && !SCENE.test(r.n);
+const TANKRE = /戦車|突撃砲|自走砲|駆逐|臼砲/;
+const isTank = (r) => TANKRE.test(r.n) && isVeh(r) && !/対戦車砲|戦車運搬|戦車回収/.test(r.n);
+// 2つ以上のスケールに定番がある題材だけを残す
+const scalePairs = (subs, pools) => subs.map(([h, re, not]) => [h, pools.flat().filter((r) => re.test(r.n) && !(not && not.test(r.n)))]).filter(([, l]) => new Set(l.map((r) => r.scale)).size > 1);
+// 製品名の書き出しの国名で分ける
+const bareName = (r) => r.n.replace(/^1\/\d+\s*/, "").replace(/^WW(II|I)\s*/, "");
+const chCountry = (l, list) => list.map(([h, re]) => [h, l.filter((r) => re.test(bareName(r)))]);
+const NATION = [["ドイツ", /^ドイツ(?!連邦)/], ["ドイツ連邦軍・西ドイツ", /^(ドイツ連邦|西ドイツ)/], ["アメリカ", /^アメリカ/], ["イギリス", /^イギリス/], ["ソビエト・ロシア", /^(ソビエト|旧ソビエト|ロシア)/], ["日本・陸上自衛隊", /^(日本|陸上自衛隊)/], ["フランス", /^フランス/], ["イタリア", /^イタリア/], ["イスラエル", /^イスラエル/]];
+const twoScales = (list, test) => list.flatMap(([h, ...a]) => [["1/700", ch700], ["1/350", ch350]].map(([sc, l]) => [`${h}(${sc})`, l.filter((r) => test(r, ...a))]));
+const acr = (r) => new Set(r.colors.filter((c) => /^(X|XF)-/.test(c.code)).map((c) => c.code)).size;
+const hasC = (r, ...cs) => r.colors.some((c) => cs.includes(c.code));
+const hasTool = (r, re) => r.tools.some((t) => re.test(t.name));
+const cases = [...new Set(chKits.flatMap((r) => r.tools.map((t) => t.name)).filter((n) => /ディスプレイケース/.test(n)))].sort();
+const TOOLCUT = [["スミ入れ塗料", /スミ入れ/], ["ウェザリングマスター", /ウェザリング ?マスター/], ["ウェザリングスティック", /ウェザリングスティック/], ["精密ピンバイス", /ピンバイス/], ["瞬間接着剤", /瞬間接着剤/], ["多用途接着剤", /多用途接着剤/], ["コンパウンド", /コンパウンド/], ["マークフィット", /マークフィット/]];
+const milPart = (re) => chAll.filter((r) => r.g === "military" && re.test(r.n) && !/砲身付き|エッチングパーツ付き/.test(r.n));
+
 export const features = [
 	feature(
 		"most-used-colors",
@@ -1096,6 +1157,35 @@ ${bullets(usingAny(JP_AIR).map((r) => `${kitLink(r)}:${r.colors.filter((c) => JP
 	subjectFeature("dinosaurs", "恐竜のタミヤキット", "恐竜", /サウルス|ティラノ|トリケラ|プテラ|ラプトル|恐竜/, null, [], ["dino","special"]),
 	subjectFeature("jasdf-aircraft", "航空自衛隊のタミヤキット", "航空自衛隊の飛行機", /航空自衛隊/, null, [], ["aircraft","italeri","special"]),
 	subjectFeature("porsche-911", "ポルシェ911のタミヤキット", "ポルシェ911", /ポルシェ ?911/, null, [], ["car","italeri","special"]),
+	// ---- 選び方の特集
+	chooseFeature("choose-under-1000", "1,000円未満で選ぶタミヤのスケールモデル", "定番製品のうち、1,000円未満のキットと人形{n}点をシリーズで分けました。", "いま公式で「定番製品」になっているもののうち、1,000円未満で買えるキットと人形は{n}点です。砲身やエッチングなど、ほかのキットに足すための部品は入れていません。", byCat(priced(0, 1000)), { tags: ["beginner"], seeAlso: ["choose-1000s", "prices"] }),
+	chooseFeature("choose-1000s", "1,000円台で選ぶタミヤのスケールモデル", "定番製品のうち、1,000円台のキット{n}点をシリーズで分けました。", "いま公式で「定番製品」になっているもののうち、1,000円台のキットは{n}点です。ほかのキットに足すための部品は入れていません。", byCat(priced(1000, 2000)), { tags: ["beginner"], seeAlso: ["choose-under-1000", "choose-2000s"] }),
+	chooseFeature("choose-2000s", "2,000円台で選ぶタミヤのスケールモデル", "定番製品のうち、2,000円台のキット{n}点をシリーズで分けました。", "いま公式で「定番製品」になっているもののうち、2,000円台のキットは{n}点です。ほかのキットに足すための部品は入れていません。", byCat(priced(2000, 3000)), { seeAlso: ["choose-1000s", "prices"] }),
+	chooseFeature("choose-over-10000", "1万円以上で選ぶタミヤのスケールモデル", "定番製品のうち、1万円以上のキット{n}点をシリーズで分けました。", "いま公式で「定番製品」になっているもののうち、1万円以上のキットは{n}点です。どのシリーズに集まっているかが分かるように並べました。", byCat(priced(10000, Infinity)), { seeAlso: ["choose-2000s", "prices"] }),
+	chooseFeature("choose-tank-scale", "1/35と1/48、どちらで作る?同じ戦車や車両を見比べる", "1/35と1/48の両方に定番キットがある戦車や車両を、車種ごとに価格で見比べます。対象は{n}点です。", "1/35と1/48の両方に定番のキットがある戦車や車両を、車種ごとに並べました。対象は{n}点です。同じ車両なら、1/48の模型の長さは1/35の約73%になります(35÷48)。", scalePairs([["タイガーI", /タイガーI(?!I)/], ["キングタイガー", /キングタイガー/], ["パンサー", /パンサー/, /ヤークト|ベルゲ|ピンク/], ["ヤークトパンサー", /ヤークトパンサー/], ["II号戦車", /(?<!I)II号戦車/], ["III号戦車", /III号戦車/], ["III号突撃砲", /III号突撃砲/], ["IV号戦車", /IV号戦車/], ["ヘッツァー", /ヘッツァー/], ["エレファント", /エレファント/], ["シャーマン", /シャーマン/], ["M10", /M10(?!\d)/], ["スチュアート", /スチュアート/], ["T-34", /T-?34/], ["クロムウェル", /クロムウェル/], ["マチルダ", /マチルダ/], ["レオパルト2", /レオパルト2/], ["エイブラムス", /エイブラムス/], ["10式戦車", /10式戦車/], ["16式機動戦闘車", /16式/], ["キューベルワーゲン", /キューベルワーゲン/], ["シュビムワーゲン", /シュビムワーゲン/], ["ケッテンクラート", /ケッテンクラート/]], [ch35.filter(isVeh), ch48m.filter(isVeh)]), { tags: ["military"], note: "車種は製品名で拾っています。型や年式はスケールによって違うことがあります。", seeAlso: ["military-miniature-35", "military-miniature-48"] }),
+	chooseFeature("choose-aircraft-scale", "1/72・1/48・1/32、どれで作る?同じ飛行機を見比べる", "1/72・1/48・1/32のうち2つ以上に定番キットがある飛行機を、機種ごとに価格で見比べます。対象は{n}点です。", "1/72・1/48・1/32のうち、2つ以上のスケールに定番のキットがある飛行機を、機種ごとに並べました。対象は{n}点です。同じ機体なら、1/48の模型の長さは1/72の1.5倍、1/32は1/72の2.25倍です。", scalePairs([["零戦", /零式艦上戦闘機/], ["飛燕", /飛燕/], ["紫電", /紫電/], ["スピットファイア", /スピットファイア/], ["P-51・F-51 マスタング", /マスタング/], ["P-47 サンダーボルト", /サンダーボルト/], ["F4U コルセア", /コルセア/], ["モスキート", /モスキート/], ["Bf109", /Bf109/], ["Fw190", /Fw190/], ["IL-2 シュトルモビク", /シュトルモビク/], ["F-14 トムキャット", /F-14/], ["F-15 イーグル", /F-15/], ["F-16", /F-16/], ["F-4 ファントムII", /ファントム/], ["F-35", /F-35/]], [chA72, chA48, chA32]), { note: "機種は製品名で拾っています。型はスケールによって違うことがあります。", seeAlso: ["warbird-72", "aircraft-48", "aircraft-32"] }),
+	chooseFeature("choose-ship-scale", "1/700と1/350、どちらで作る?同じ艦を見比べる", "1/700と1/350の両方に定番キットがある艦や姉妹艦を見比べます。対象は{n}点です。", "1/700と1/350の両方に定番のキットがある艦や姉妹艦を並べました。対象は{n}点です。同じ艦なら、1/350の模型の長さは1/700の2倍です。", scalePairs([["大和・武蔵", /大和|武蔵/], ["最上", /最上/], ["利根・筑摩", /利根|筑摩/], ["雪風・陽炎", /雪風|陽炎/], ["フレッチャー", /フレッチャー/], ["ビスマルク・テルピッツ", /ビスマルク|テルピッツ/], ["キングジョージ5世・プリンス・オブ・ウェールズ", /キングジョージ|プリンス・オブ/], ["アイオワ・ニュージャージー・ミズーリ", /ニュージャージー|ミズーリ|アイオワ/], ["伊-400・伊-401", /伊-?40\d/]], [ch700, ch350]), { note: "艦の名前は製品名で拾っています。仕様の年もキットによって違います。", seeAlso: ["waterline-700", "ship-350"] }),
+	chooseFeature("choose-35-military-budget", "予算で選ぶ1/35の戦車と車両", "1/35 ミリタリーミニチュアの定番から、戦車・車両など{n}点を価格帯で分けました。", "1/35 ミリタリーミニチュアシリーズの定番から、人形や情景用の小物を除いた{n}点を、価格の安い順に分けました。", bands(ch35.filter(isVeh), 0, 2000, 3000, 4000, 5000, 7000), { tags: ["military"], seeAlso: ["choose-35-tank-country", "military-miniature-35"] }),
+	chooseFeature("choose-48-military-budget", "予算で選ぶ1/48の戦車と車両", "1/48 ミリタリーミニチュアの定番から、戦車・車両など{n}点を価格帯で分けました。", "1/48 ミリタリーミニチュアシリーズの定番から、人形や情景用の小物を除いた{n}点を、価格の安い順に分けました。", bands(ch48m.filter(isVeh), 0, 1500, 2000, 2500, 3000), { tags: ["military"], seeAlso: ["choose-tank-scale", "military-miniature-48"] }),
+	chooseFeature("choose-72-aircraft-budget", "予算で選ぶ1/72の飛行機", "1/72 ウォーバードコレクションの定番{n}点を価格帯で分けました。", "1/72 ウォーバードコレクションの定番{n}点を、価格の安い順に分けました。", bands(chA72, 0, 1500, 1800, 2000, 4000), { seeAlso: ["choose-aircraft-scale", "warbird-72"] }),
+	chooseFeature("choose-48-aircraft-budget", "予算で選ぶ1/48の飛行機", "1/48 傑作機シリーズの定番{n}点を価格帯で分けました。", "1/48 傑作機シリーズの定番{n}点を、価格の安い順に分けました。", bands(chA48, 0, 2500, 3500, 5000, 7000, 9000), { seeAlso: ["choose-aircraft-scale", "aircraft-48"] }),
+	chooseFeature("choose-32-aircraft-budget", "予算で選ぶ1/32の飛行機", "1/32 エアークラフトシリーズの定番{n}点を価格帯で分けました。", "1/32 エアークラフトシリーズの定番{n}点を、価格の安い順に分けました。", bands(chA32, 0, 10000, 12000, 15000, 20000), { seeAlso: ["choose-aircraft-scale", "aircraft-32"] }),
+	chooseFeature("choose-700-ship-budget", "予算で選ぶ1/700の艦船", "1/700 ウォーターラインシリーズの定番{n}点を価格帯で分けました。", "タミヤの1/700 ウォーターラインシリーズの定番{n}点を、価格の安い順に分けました。", bands(ch700, 0, 1000, 1500, 2000, 3000, 4000), { seeAlso: ["choose-ship-type", "waterline-700"] }),
+	chooseFeature("choose-24-car-budget", "予算で選ぶ1/24のカーモデル", "1/24 スポーツカーシリーズの定番{n}点を価格帯で分けました。", "1/24 スポーツカーシリーズの定番{n}点を、価格の安い順に分けました。", bands(ch24, 0, 2500, 3000, 3500, 4000, 5000), { seeAlso: ["choose-24-car-maker", "sports-car-24"] }),
+	chooseFeature("choose-12-bike-budget", "予算で選ぶ1/12のオートバイ", "1/12 オートバイシリーズの定番{n}点を価格帯で分けました。", "1/12 オートバイシリーズの定番{n}点を、価格の安い順に分けました。", bands(chB12, 0, 3000, 3500, 4000, 5000), { seeAlso: ["choose-bike-maker", "motorcycle-12"] }),
+	chooseFeature("choose-35-tank-country", "国で選ぶ1/35の戦車:定番だけを並べる", "1/35 ミリタリーミニチュアの定番の戦車・自走砲など{n}点を、国で分けて価格順に並べました。", "1/35 ミリタリーミニチュアシリーズの定番から、製品名に「戦車」「突撃砲」「自走砲」などが入る{n}点を、製品名の書き出しの国で分けました。", chCountry(ch35.filter(isTank), NATION), { tags: ["military"], note: "製品名が国名で始まらないものは入っていません。", seeAlso: ["choose-35-military-budget", "military-miniature-35-countries"] }),
+	chooseFeature("choose-figures-35", "国で選ぶ1/35の人形:定番の歩兵・戦車兵セット", "1/35 ミリタリーミニチュアの定番の人形{n}点を、国で分けて価格順に並べました。", "戦車や車両といっしょに飾れる、同じ1/35の人形です。定番の{n}点を、製品名の書き出しの国で分けました。", chCountry(ch35.filter((r) => FIG.test(r.n) && !TANKRE.test(r.n.replace(/戦車兵|戦車部隊|戦車搭乗/g, "")) && !/装甲|乗用車|輸送車|トラック|自走榴弾砲/.test(r.n)), NATION), { tags: ["military"], note: "製品名が国名で始まらないものは入っていません。車両に人形が付いているキットも入っていません。", seeAlso: ["choose-scenery", "military-german-infantry"] }),
+	chooseFeature("choose-scenery", "情景づくりで選ぶタミヤの小物:土のう・レンガ・ドラムカンなど", "土のうやレンガ、ジェリカン、装備品など、情景に使える定番の小物{n}点をスケールで分けました。", "情景(ジオラマ)に置く小物のキットです。定番の{n}点をスケールで分けました。模型と小物のスケールをそろえて選べます。", ["1/35", "1/48", "1/700"].map((sc) => [sc, chAll.filter((r) => r.scale === sc && SCENE.test(r.n) && !/ディテールアップ/.test(r.cat))]), { seeAlso: ["choose-figures-35"] }),
+	chooseFeature("choose-tank-parts", "戦車に足す部品の選び方:砲身・グリル・コーティング・履帯", "タミヤの戦車キットに足せる定番の部品{n}点を、種類で分けました。", "戦車のキットに足せる、タミヤの部品です。定番の{n}点を種類で分けました。どの戦車用かは製品名に書かれています。", [["金属の砲身", milPart(/メタル砲身/)], ["エッチンググリル・エッチングパーツ", milPart(/エッチンググリル|エッチングパーツ/)], ["コーティングシート・コーティングブレード", milPart(/コーティング(シート|ブレード)/)], ["履帯", milPart(/履帯セット|キャタピラ/)], ["砲弾", milPart(/砲弾セット/)]], { tags: ["military"], note: "対応するキットは、買う前に公式の製品ページでも確かめてください。", seeAlso: ["detail-up-parts"] }),
+	chooseFeature("choose-24-car-maker", "メーカーで選ぶ1/24のカーモデル:定番だけを並べる", "1/24 スポーツカーシリーズの定番{n}点を、製品名から分かる自動車メーカーで分けました。", "1/24 スポーツカーシリーズの定番から、製品名で自動車メーカーが分かる{n}点を分けました。", [["トヨタ・レクサス", /トヨタ|レクサス|セリカ|スープラ/], ["ニッサン", /ニッサン|NISSAN|ニスモ|スカイライン|フェアレディ/i], ["Honda", /Honda|ホンダ/], ["マツダ", /マツダ|ユーノス|アンフィニ|RX-7/], ["スバル", /スバル|SUBARU/], ["三菱", /三菱|ランサー/], ["ポルシェ", /ポルシェ/], ["メルセデス", /メルセデス/], ["BMW", /BMW/], ["フォルクスワーゲン", /フォルクスワーゲン/], ["フェラーリ", /フェラーリ/], ["ミニ", /ミニ ?クーパー/], ["フォード", /フォード/], ["ロータス", /ロータス/], ["プジョー", /プジョー/], ["アルピーヌ・ルノー", /アルピーヌ|ルノー/], ["アルファロメオ", /アルファ/], ["フィアット", /フィアット/]].map(([h, re]) => [h, ch24.filter((r) => re.test(r.n))]), { note: "メーカーは製品名で拾っています。2つのメーカーの名前が入る車は、両方に載ることがあります。", seeAlso: ["choose-24-car-budget", "sports-car-24"] }),
+	chooseFeature("choose-bike-maker", "メーカーで選ぶタミヤのオートバイ:1/12と1/6", "オートバイの定番{n}点を、メーカーとスケールで分けました。", "1/12と1/6のオートバイの定番から、製品名でメーカーが分かる{n}点を分けました。", [["Honda", /Honda|ホンダ/], ["ヤマハ", /ヤマハ/], ["スズキ", /スズキ|GSX/], ["カワサキ", /カワサキ/], ["ドゥカティ", /ドゥカティ/], ["BMW", /BMW/]].flatMap(([h, re]) => ["1/12", "1/6"].map((sc) => [`${h}(${sc})`, chKits.filter((r) => r.g === "bike" && r.scale === sc && re.test(r.n))])), { seeAlso: ["choose-12-bike-budget", "motorcycle-6"] }),
+	chooseFeature("choose-ship-type", "艦の種類で選ぶタミヤの艦船:戦艦・空母・巡洋艦・駆逐艦・潜水艦", "1/700と1/350の定番から、製品名で艦の種類が分かる{n}点を分けました。", "1/700と1/350の定番から、製品名に艦の種類が入っている{n}点を、種類とスケールで分けました。", twoScales([["戦艦", /(?<!洋)戦艦/], ["巡洋戦艦", /巡洋戦艦/], ["航空母艦", /航空母艦|空母/], ["巡洋艦", /巡洋艦/], ["駆逐艦", /駆逐艦/], ["潜水艦", /潜水艦/], ["護衛艦", /護衛艦/]], (r, re) => re.test(r.n)), { note: "製品名に種類が書かれていない艦は入っていません。2つの種類の艦がセットになったものは、両方に載ります。", seeAlso: ["choose-700-ship-budget", "choose-ship-scale"] }),
+	chooseFeature("choose-ship-country", "国で選ぶタミヤの艦船:1/700と1/350の定番", "1/700と1/350の定番から、製品名で国が分かる{n}点を分けました。", "1/700と1/350の定番から、製品名の書き出しで国が分かる{n}点を分けました。", twoScales([["日本", /^(日本|海上自衛隊)/], ["アメリカ", /^アメリカ/], ["イギリス", /^イギリス/], ["ドイツ", /^ドイツ/], ["オーストラリア", /^オーストラリア/]], (r, re) => re.test(bareName(r))), { note: "製品名が国名で始まらない艦は入っていません。", seeAlso: ["choose-ship-type"] }),
+	chooseFeature("choose-few-colors", "使う色の少なさで選ぶ:アクリルの色が5色以下のキット", "公式の「使用する主なタミヤカラー」で、アクリル(X・XF)が5色以下の定番キット{n}点を集めました。", "公式ページの「使用する主なタミヤカラー」で、アクリル塗料(X・XF)が1〜5色のものを集めました。定番の{n}点です。そろえる塗料の数を先に知りたいときの目安になります。", byCat(chKits.filter((r) => acr(r) >= 1 && acr(r) <= 5)), { tags: ["beginner", "paint"], line: (r) => chLine(r, `アクリル${acr(r)}色`), note: "数えているのはアクリルのX・XFだけです。ラッカー(LP)やスプレーは数えていません。説明書では、ほかの色も使うことがあります。", seeAlso: ["color-count"] }),
+	chooseFeature("choose-tank-color", "使う色で選ぶ1/35の戦車と車両", "オリーブドラブ、ジャーマングレイ、NATOグリーンなど、公式が挙げる色で1/35の定番{n}点を分けました。", "手持ちの塗料から次のキットを選ぶための一覧です。1/35の定番の戦車と車両のうち、公式ページの「使用する主なタミヤカラー」に次の色が入っている{n}点を分けました。", [["XF-62", "XF-62"], ["XF-63", "XF-63"], ["XF-60", "XF-60", "XF-88"], ["XF-67", "XF-67"], ["XF-73", "XF-73"], ["XF-59", "XF-59"]].filter(([c]) => colorCount.get(c)).map(([c, ...cs]) => [`${cs.join("・")} ${colorCount.get(c).name}`, ch35.filter((r) => isVeh(r) && hasC(r, ...cs))]), { tags: ["military", "paint"], note: "挙げられた色が車体の色とは限りません(小物に使う色のこともあります)。1つのキットが複数の色に載ることがあります。", seeAlso: ["olive-drab-german-grey", "german-tank-colors", "nato-colors"] }),
+	chooseFeature("choose-display-case", "ディスプレイケースで選ぶ:公式ページで案内されているキット", "公式の製品ページでタミヤのディスプレイケースが案内されている定番キット{n}点を、ケースごとに分けました。", "公式の製品ページには、完成品を飾るケースが案内されているものがあります。定番のキット{n}点を、案内されているケースごとに分けました。", cases.map((c) => [c, chKits.filter((r) => r.tools.some((t) => t.name === c))]), { note: "ケースの案内がある製品ページだけを数えています。案内がないキットがケースに入らない、という意味ではありません。大きさは公式ページで確かめてください。", seeAlso: ["choose-finishing"] }),
+	chooseFeature("choose-finishing", "仕上げの道具で選ぶ:公式ページで案内されている工具と仕上げ材", "公式の製品ページで案内されている工具・接着剤・仕上げ材ごとに、定番キット{n}点を分けました。", "公式の製品ページには、工具や仕上げ材が案内されているものがあります。定番のキット{n}点を、案内されている道具ごとに分けました。先に道具をそろえたいときの目安になります。", TOOLCUT.map(([h, re]) => [h, chKits.filter((r) => hasTool(r, re))]), { note: "道具の案内がある製品ページだけを数えています。1つのキットが複数の道具に載ります。", seeAlso: ["choose-display-case"] }),
+	chooseFeature("choose-dinosaur", "恐竜キットの選び方:1体のキット・情景セット・クリックロック", "恐竜の定番キット{n}点を、クリックロック、情景セット、そのほかに分けました。", "タミヤの恐竜の定番{n}点を、製品名とシリーズで分けました。", [["クリックロックのシリーズ", chKits.filter((r) => /クリックロック 1\/35 恐竜/.test(r.cat))], ["情景セット", chKits.filter((r) => r.g === "dino" && /情景セット/.test(r.n))], ["そのほかのキット", chKits.filter((r) => r.g === "dino" && !/情景セット/.test(r.n))]], { tags: ["beginner"], seeAlso: ["dinosaurs"] }),
 ];
 
 // 特集リンクの題名を入れる
