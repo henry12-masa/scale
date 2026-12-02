@@ -250,6 +250,44 @@ const JGSDF_COLORS = ["XF-73", "LP-26", "TS-91"];
 const jgsdfKits = rows.filter((r) => /陸上自衛隊/.test(r.n)).sort((a, b) => a.it.localeCompare(b.it));
 const JP_AIR = ["XF-12", "LP-32", "AS-2", "XF-13", "AS-17", "XF-14", "AS-18", "XF-70", "AS-21", "LP-33", "AS-29", "XF-71"];
 
+// ---- 2026-12-02 追加分(5回目)の材料:色の特集をまとめて作る
+const genreOfColor = (code) => {
+	const e = colorCount.get(code);
+	if (!e) return "";
+	return Object.entries(GLABEL_ALL).map(([g, l]) => [l, e.byG[g] ?? 0]).filter(([, n]) => n).sort((a, b) => b[1] - a[1]).map(([l, n]) => `${l}${n}`).join("、");
+};
+const colorFeature = (slug, title, excerptLead, codes, intro) => {
+	const kits = usingAny(codes);
+	return feature(
+		slug,
+		title,
+		`${excerptLead}どれかを「使用する主なタミヤカラー」に挙げているキットは${kits.length}点です。色ごとの点数とジャンル、置き換えられる塗料をまとめました。`,
+		"guide",
+		["paint"],
+		`
+${intro}名簿のなかで、これらの色のどれかを「使用する主なタミヤカラー」に挙げているキットは${kits.length}点でした。
+
+## 色ごとの点数(ジャンル別)
+
+${bullets(codes.filter((c) => colorCount.get(c)).map((c) => `${colorLink(c, colorCount.get(c).name)}:${colorCount.get(c).n}点(${genreOfColor(c)})`))}
+
+点数は、その色を挙げているキットの数です。
+
+## 置き換えられる塗料
+
+姉妹サイト塗り継ぐの対応表のうち、タミヤ公式の互換表にある組み合わせと、他社の「公式の対応」「同じ規格色」だけを載せています。
+
+${colorBlock(codes)}
+
+## ジャンル別(どれかの色を挙げているキット)
+
+${genreSplit(kits)}
+
+色の番号をクリックすると、その色を挙げているキットの一覧に進めます。
+`,
+	);
+};
+
 export const features = [
 	feature(
 		"most-used-colors",
@@ -776,6 +814,42 @@ ${bullets(usingAny(JP_AIR).map((r) => `${kitLink(r)}:${r.colors.filter((c) => JP
 		"history",
 		[],
 		seriesBody(102010, seriesOf(102010), "タミヤの1/6 オートバイシリーズは、オートバイを1/6の大きなサイズで作るシリーズです。"),
+	),
+	...[2016, 2015, 2014, 2013, 2012, 2011, 2010].map((y) => feature(
+		`new-kits-${y}`,
+		`${y}年に発売のタミヤ スケールモデル(${yearKits(y).length}点)`,
+		`タミヤ公式の製品ページで発売日が${y}年のスケールモデル${yearKits(y).length}点を、ジャンル別・発売日順に並べました。再販も含みます。`,
+		"history",
+		[],
+		yearBody(y),
+	)),
+	colorFeature(
+		"khaki-field-grey",
+		"カーキ・フィールドグレイ・カーキドラブ・オリーブグリーン:4色を使うキット",
+		"XF-49 カーキ・XF-65 フィールドグレイ・XF-51 カーキドラブ・XF-58 オリーブグリーンの",
+		["XF-49", "XF-65", "XF-51", "XF-58"],
+		"タミヤカラーのアクリルには、XF-49 カーキ、XF-65 フィールドグレイ、XF-51 カーキドラブ、XF-58 オリーブグリーンがあります。",
+	),
+	colorFeature(
+		"desert-buff-earth",
+		"デザートイエロー・バフ・フラットアース:3色を使うキット",
+		"XF-59 デザートイエロー・XF-57 バフ・XF-52 フラットアースの",
+		["XF-59", "XF-57", "XF-52"],
+		"タミヤカラーのアクリルには、XF-59 デザートイエロー、XF-57 バフ、XF-52 フラットアースがあります。",
+	),
+	colorFeature(
+		"dark-iron-rubber-black",
+		"XF-84 ダークアイアン(履帯色)とXF-85 ラバーブラック:2色を使うキット",
+		"XF-84 ダークアイアン(履帯色)とXF-85 ラバーブラックの",
+		["XF-84", "XF-85"],
+		"タミヤカラーのアクリルには、名前に「履帯色」とついたXF-84 ダークアイアンと、XF-85 ラバーブラックがあります。",
+	),
+	colorFeature(
+		"metallic-colors",
+		"クロームシルバー・フラットアルミ・メタリックグレイ・ガンメタル:メタリック4色を使うキット",
+		"X-11 クロームシルバー・XF-16 フラットアルミ・XF-56 メタリックグレイ・X-10 ガンメタルの",
+		["X-11", "XF-16", "XF-56", "X-10"],
+		"タミヤカラーのアクリルには、X-11 クロームシルバー、XF-16 フラットアルミ、XF-56 メタリックグレイ、X-10 ガンメタルのような、金属の色があります。どれもジャンルを問わず多くのキットで挙がっている色です。",
 	),
 ];
 
