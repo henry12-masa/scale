@@ -564,6 +564,37 @@ const withFeature = (slug, code) => {
 	].filter(Boolean).join("\n\n"));
 };
 
+// ---- 2点を作るときの色。2点の公式の色(アクリル X・XF)を合わせ、共通の色・片方だけの色に分ける
+const pairFeature = (slug, label, a, b) => {
+	const [ra, rb] = [byIt.get(a), byIt.get(b)];
+	if (!ra || !rb) throw new Error(`名簿にない品番: ${slug}`);
+	const [sa, sb] = [acrylSet(ra), acrylSet(rb)];
+	if (sa.size < 5 || sb.size < 5) throw new Error(`色が少ない: ${slug}`);
+	const both = [...sa].filter(([c]) => sb.has(c)).sort(colorSort);
+	const onlyA = [...sa].filter(([c]) => !sb.has(c)).sort(colorSort);
+	const onlyB = [...sb].filter(([c]) => !sa.has(c)).sort(colorSort);
+	const total = both.length + onlyA.length + onlyB.length;
+	const list = (l) => (l.length ? bullets(l.map(([c, n]) => colorLink(c, n))) : "ありません。");
+	const info = (r, s) => `${kitLink(r)}:アクリル${s.size}色(${[STATUS_LABEL[r.status] ?? (r.status || "状態の記載なし").replace(/製品$/, ""), r.price ? yen(r.price) : ""].filter(Boolean).join("、")})`;
+	const alt = altText([...sa.keys(), ...sb.keys()]);
+	return feature(slug, `${label}を作るなら:2点で使う色は合わせて${total}色`, `${label}の2点で、公式が挙げるアクリルの色を合わせました。全部で${total}色、共通は${both.length}色です。`, "guide", ["paint"], [
+		`この2点を作るときに使うアクリル塗料(X・XF)を、公式ページの「使用する主なタミヤカラー」から合わせました。別々に数えると${sa.size + sb.size}色ですが、${both.length}色が共通なので、合わせて${total}色です。`,
+		"## 2点のキット",
+		bullets([info(ra, sa), info(rb, sb)]),
+		...(ra.price && rb.price && ra.status === "定番製品" && rb.status === "定番製品" ? [`キット2点の価格は、合わせて${yen(ra.price + rb.price)}です(塗料は別)。`] : []),
+		`## 両方で使う${both.length}色`,
+		list(both),
+		`## 「${ra.n.replace(/\s+/g, " ")}」だけで使う${onlyA.length}色`,
+		list(onlyA),
+		`## 「${rb.n.replace(/\s+/g, " ")}」だけで使う${onlyB.length}色`,
+		list(onlyB),
+		alt ? "## 代わりに使える色" : "",
+		alt,
+		"## 読むときの注意",
+		"組み合わせはこのサイトで選んだもので、公式のセットではありません。時代や場所が同じとは限りません。公式の欄は「主な」色なので、説明書ではほかの色も使うことがあります。ラッカー(LP)やスプレー(TS・AS)は数えていません。価格は取得した日の公式の一覧のものです。",
+	].filter(Boolean).join("\n\n"));
+};
+
 export const features = [
 	feature(
 		"most-used-colors",
@@ -1495,6 +1526,105 @@ ${bullets(usingAny(JP_AIR).map((r) => `${kitLink(r)}:${r.colors.filter((c) => JP
 	subjectFeature("car-figures", "車とオートバイにそえる人形", "車とオートバイにそえる人形", /フレンズ|モータースポーツチーム|メカニック|ライダー|フィギュアセット/, null, [], ["car", "bike"]),
 	// ---- 一緒に使う色
 	...["XF-60", "XF-61", "XF-64", "XF-62", "XF-63", "XF-59", "XF-52", "XF-49", "XF-57", "XF-65", "XF-58", "XF-51", "XF-84", "XF-85", "XF-56", "XF-16", "XF-15", "XF-19", "XF-24", "XF-53", "XF-55", "XF-67", "XF-88", "X-10", "X-11", "X-12", "X-18", "X-27", "X-31", "X-32"].map((c) => withFeature(`with-${c.toLowerCase()}`, c)),
+	// ---- いま持っている塗料で次に作れるキット(追加)
+	nextFeature("next-tiger-late", "35146"),
+	nextFeature("next-panther-g-late", "35176"),
+	nextFeature("next-panzer4-j", "35181"),
+	nextFeature("next-jagdtiger", "35295"),
+	nextFeature("next-elefant", "35325"),
+	nextFeature("next-nashorn", "35335"),
+	nextFeature("next-hummel", "35367"),
+	nextFeature("next-wespe", "35358"),
+	nextFeature("next-38t", "35369"),
+	nextFeature("next-panzer1", "35388"),
+	nextFeature("next-kv2", "35375"),
+	nextFeature("next-js2", "35289"),
+	nextFeature("next-bt7", "35327"),
+	nextFeature("next-t34-85-48", "32599"),
+	nextFeature("next-pershing", "35254"),
+	nextFeature("next-hellcat-m18", "35376"),
+	nextFeature("next-m36", "35390"),
+	nextFeature("next-sheridan", "35365"),
+	nextFeature("next-bradley", "35264"),
+	nextFeature("next-m113", "35265"),
+	nextFeature("next-challenger2", "35274"),
+	nextFeature("next-valentine", "35352"),
+	nextFeature("next-somua", "35344"),
+	nextFeature("next-leclerc", "35362"),
+	nextFeature("next-type90", "35208"),
+	nextFeature("next-lav", "35368"),
+	nextFeature("next-dragon-wagon", "35230"),
+	nextFeature("next-type10-48", "32588"),
+	nextFeature("next-ks600", "35384"),
+	nextFeature("next-corsair-32", "60327"),
+	nextFeature("next-f15j", "61030"),
+	nextFeature("next-me262", "61087"),
+	nextFeature("next-il2", "61113"),
+	nextFeature("next-p38", "61120"),
+	nextFeature("next-f4b", "61121"),
+	nextFeature("next-wildcat", "61126"),
+	nextFeature("next-hien-72", "60789"),
+	nextFeature("next-kagero", "78032"),
+	nextFeature("next-mini-cooper", "24039"),
+	nextFeature("next-gtr-r32", "24341"),
+	nextFeature("next-roadster", "24342"),
+	nextFeature("next-nsx", "24344"),
+	nextFeature("next-ford-gt", "24346"),
+	nextFeature("next-gr-supra", "24351"),
+	nextFeature("next-lotus-europa", "24358"),
+	nextFeature("next-brz", "24362"),
+	nextFeature("next-s600", "24340"),
+	nextFeature("next-panigale", "14129"),
+	nextFeature("next-rc213v", "14130"),
+	nextFeature("next-gsx-rr", "14139"),
+	nextFeature("next-nsr500", "14121"),
+	nextFeature("next-monkey125", "14134"),
+	nextFeature("next-africa-twin", "16042"),
+	// ---- 2点を作るときの色
+	pairFeature("pair-tiger-panther", "タイガーIとパンサー", "35146", "35176"),
+	pairFeature("pair-tiger-kingtiger", "タイガーIとキングタイガー", "35146", "35252"),
+	pairFeature("pair-panzer4-infantry", "IV号戦車G型とドイツ歩兵", "35378", "35371"),
+	pairFeature("pair-tiger-tankmen", "タイガーIとドイツ戦車兵", "35146", "35354"),
+	pairFeature("pair-panzer4-70-infantry", "IV号駆逐戦車とドイツ歩兵", "35381", "35382"),
+	pairFeature("pair-ks600-mg", "サイドカーKS600とドイツ機関銃チーム", "35384", "35386"),
+	pairFeature("pair-m18-us-tankmen", "M18ヘルキャットとアメリカ戦車兵", "35376", "35347"),
+	pairFeature("pair-m36-us-scouts", "M36とアメリカ歩兵偵察セット", "35390", "35379"),
+	pairFeature("pair-kv2-bt7", "KV-2とBT-7", "35375", "35327"),
+	pairFeature("pair-type10-type16", "10式戦車と16式機動戦闘車", "35329", "35383"),
+	pairFeature("pair-type10-lav", "10式戦車と軽装甲機動車", "35329", "35368"),
+	pairFeature("pair-abrams-leopard2", "エイブラムスとレオパルト2", "35269", "35271"),
+	pairFeature("pair-french-tanks", "ソミュアS35とR35", "35344", "35373"),
+	pairFeature("pair-zero-corsair", "零戦二二型とコルセア", "61108", "60327"),
+	pairFeature("pair-zero-wildcat", "零戦二二型とワイルドキャット", "61108", "61126"),
+	pairFeature("pair-spitfire-bf109", "スピットファイアMk.IとBf109E", "61119", "61050"),
+	pairFeature("pair-f14-f4", "F-14AとF-4B", "61114", "61121"),
+	pairFeature("pair-hien-zero", "飛燕と零戦二二型", "61115", "61108"),
+	pairFeature("pair-f35a-f35b", "F-35AとF-35B", "61124", "61125"),
+	pairFeature("pair-gr86-gr-supra", "GR86とGRスープラ", "24361", "24351"),
+	pairFeature("pair-gr86-brz", "GR86とBRZ", "24361", "24362"),
+	pairFeature("pair-240zg-hakosuka", "240ZGとスカイライン2000GT-R", "24360", "24194"),
+	pairFeature("pair-z-old-new", "240ZGとフェアレディZ(RZ34)", "24360", "24363"),
+	pairFeature("pair-lotus", "スーパー7とロータス ヨーロッパ", "24357", "24358"),
+	pairFeature("pair-ninja-panigale", "Ninja H2 CARBONとパニガーレS", "14136", "14129"),
+	pairFeature("pair-rc213v-gsxrr", "RC213VとGSX-RR", "14130", "14139"),
+	pairFeature("pair-monkey-dax", "モンキー125とダックス125", "14134", "14142"),
+	// ---- 使う色の見比べ(追加)
+	compareFeature("compare-jagdpanther-elefant", "ヤークトパンサー・エレファント・ヤークトタイガー", "military", /エレファント|ヤーク/),
+	compareFeature("compare-soviet-medium", "T-34・BT-7", "military", /T-?34|BT-/),
+	compareFeature("compare-french", "フランスの戦車と車両", "military", /フランス|ソミュア/),
+	compareFeature("compare-german-infantry", "ドイツ歩兵・戦車兵の人形", "military", /ドイツ.*(歩兵|機関銃|戦車兵)/),
+	compareFeature("compare-us-light-tanks", "スチュアート・パーシング", "military", /スチュアート|パーシング/),
+	compareFeature("compare-german-spg", "ナースホルン・フンメル・ヴェスペ", "military", /ナースホルン|フンメル|ヴェスペ/),
+	compareFeature("compare-jp-aircraft", "日本の戦闘機", "aircraft", /飛燕|零式艦上戦闘機|疾風/, /くろがね/),
+	compareFeature("compare-toyota", "トヨタ車", "car", /トヨタ/, /ハイエース/),
+	compareFeature("compare-honda-cars", "Hondaの車", "car", /Honda/),
+	compareFeature("compare-mazda", "マツダ車", "car", /マツダ/),
+	compareFeature("compare-mercedes", "メルセデス", "car", /メルセデス/),
+	compareFeature("compare-ford", "フォード車", "car", /フォード/),
+	compareFeature("compare-lotus", "ロータス", "car", /ロータス/),
+	compareFeature("compare-supra", "スープラ", "car", /スープラ/),
+	// ---- 一緒に使う色(追加)
+	...["XF-1", "XF-2", "XF-7", "XF-10", "XF-3", "XF-5", "XF-22", "XF-6", "XF-8", "XF-69", "XF-89", "XF-90", "XF-50", "X-1", "X-2", "X-5", "X-6", "X-7", "X-8", "X-13", "X-14", "X-23", "X-25", "X-26"].map((c) => withFeature(`with-${c.toLowerCase()}`, c)),
 ];
 
 // 特集リンクの題名を入れる
