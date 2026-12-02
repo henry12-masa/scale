@@ -56,11 +56,11 @@ const mainSeries = [...index.series].sort((a, b) => b.count - a.count).slice(0, 
 
 	<section class="band section" aria-labelledby="how-h">
 		<div class="frame">
-			<h2 id="how-h" class="section-head__title">キットから、他社の塗料の番号まで</h2>
+			<h2 id="how-h" class="section-head__title">キットから、使う色まで</h2>
 			<ol class="how">
 				<li><b>キットを探す</b><span>品番・名前・シリーズ・発売年から。公式の「定番」か「生産休止」かもわかります。</span></li>
 				<li><b>使う色を見る</b><span>タミヤ公式の製品ページに載っている「使用する主なタミヤカラー」をまとめています。</span></li>
-				<li><b>手持ちの塗料に置き換える</b><span>Mr.カラー・水性ホビーカラー・ガイアカラーの対応番号を、姉妹サイト<a href={PAINT_SITE} rel="noopener">塗り継ぐ</a>の対応表から並べています。</span></li>
+				<li><b>ほかの塗料を調べる</b><span>{index.colorCount}色のうち{index.otherCount}色には、名前とつやが同じ他社の色の番号も載せています(姉妹サイト<a href={PAINT_SITE} rel="noopener">塗り継ぐ</a>の対応表より)。メーカー公式の対応ではないので、目安としてお使いください。</span></li>
 			</ol>
 			<AdUnit kind="article" class="list-ad" />
 		</div>

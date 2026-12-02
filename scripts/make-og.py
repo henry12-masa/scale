@@ -34,8 +34,8 @@ sub = font(["YuGothM.ttc", "meiryo.ttc"], 40)
 small = font(["YuGothM.ttc", "meiryo.ttc"], 28)
 
 d.text((88, 240), "彩り継ぐ", font=title, fill=INK)
-d.text((88, 382), "タミヤのキットの色から、塗料の番号まで", font=sub, fill=SUB)
-d.text((88, 452), "タミヤ スケールモデル名簿 / 使用する主なタミヤカラー / 他社塗料の対応番号", font=small, fill=SUB)
+d.text((88, 382), "タミヤのキットと、使う色を探す", font=sub, fill=SUB)
+d.text((88, 452), "タミヤ スケールモデル名簿 / 使用する主なタミヤカラー / 色からの逆引き", font=small, fill=SUB)
 d.rectangle([88, 520, 152, 524], fill=RED)
 
 out = Path(__file__).resolve().parent.parent / "public" / "og.png"

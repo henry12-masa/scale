@@ -29,7 +29,7 @@ const headColors = k.colors.filter((c) => /^(XF|X)-/.test(c.code)).slice(0, 6).m
 const desc = [
 	`タミヤ ${k.cat}${k.sno != null ? ` No.${k.sno}` : ""}「${k.n}」(ITEM ${k.it})`,
 	k.ym ? `発売 ${releaseLabel(k)}` : "",
-	k.nc ? `使用する主なタミヤカラー${k.nc}色${headColors.length ? `(${headColors.join("、")}など)` : ""}と、他社塗料の対応番号` : "",
+	k.nc ? `使用する主なタミヤカラー${k.nc}色${headColors.length ? `(${headColors.join("、")}など)` : ""}` : "",
 ].filter(Boolean).join("。");
 const amazon = [
 	{ label: `「${k.n}」をAmazonで探す`, url: amazonForKit(k) },
@@ -67,7 +67,7 @@ const amazon = [
 					k.colors.length ? (
 						<>
 							<p class="lead">
-								タミヤ公式の製品ページに載っている色です。他社の塗料の番号は、姉妹サイト<a href={PAINT_SITE} rel="noopener">塗り継ぐ</a>の対応表から引いています(公式=メーカーの対応表、規格色=同じ規格の番号、名前=同じ名前とつやの基本色)。
+								タミヤ公式の製品ページに載っている色です。名前とつやが同じ他社の色があるときは、その番号も並べています(姉妹サイト<a href={PAINT_SITE} rel="noopener">塗り継ぐ</a>の対応表より)。「名前」の印はメーカー公式の対応ではなく、目安です。
 							</p>
 							{groups.map((g) => (
 								<div class="cgroup">
@@ -91,7 +91,7 @@ const amazon = [
 															</a>
 														))
 													) : c.paint ? (
-														<a href={paintSiteUrl("tamiya", c.code)} rel="noopener" class="other other--none">他社の対応は未確認 →</a>
+														<a href={paintSiteUrl("tamiya", c.code)} rel="noopener" class="other other--none">他社の番号なし →</a>
 													) : null}
 												</div>
 											</li>

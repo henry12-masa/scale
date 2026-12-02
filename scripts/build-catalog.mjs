@@ -122,7 +122,7 @@ writeFileSync(new URL("index.json", OUT), JSON.stringify({
 	updated: TODAY, total: rows.length,
 	current: rows.filter((r) => r.status === "定番製品").length,
 	withColors: rows.filter((r) => r.colors.length).length,
-	colorCount: colors.size, genres, series, years: yearList, topColors,
+	colorCount: colors.size, otherCount: Object.values(colorOut).filter((c) => c.paint?.other.some((o) => o.b !== "tamiya")).length, genres, series, years: yearList, topColors,
 	paintUpdated: paintData.updated ?? "",
 }));
 console.log(`スケールモデル名簿: ${rows.length}件 / 定番 ${rows.filter((r) => r.status === "定番製品").length} / 色つき ${rows.filter((r) => r.colors.length).length} / 色 ${colors.size} / シリーズ ${series.length} / 年 ${yearList[0]?.[0]}〜${yearList.at(-1)?.[0]}`);

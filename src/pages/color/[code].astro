@@ -27,7 +27,7 @@ const ymOf = (ym: string) => releaseLabel({ ym, day: "" });
 
 <Base
 	title={`タミヤカラー ${c.code} ${c.name}を使うキット(${kits.length}点)`}
-	description={`タミヤカラー ${c.code}「${c.name}」を「使用する主なタミヤカラー」に挙げているタミヤのキット${kits.length}点。${others.length ? `他社では ${others.map((o) => `${BRAND_LABEL[o.b]} ${o.n}`).join("・")}。` : ""}`}
+	description={`タミヤカラー ${c.code}「${c.name}」を「使用する主なタミヤカラー」に挙げているタミヤのキット${kits.length}点。${others.length ? `名前が同じ他社の色は ${others.map((o) => `${BRAND_LABEL[o.b]} ${o.n}`).join("・")}。` : ""}`}
 >
 	<header class="band intro">
 		<div class="tank-wrap tank-wrap--sub" aria-hidden="true"><TankBackdrop /></div>
@@ -42,7 +42,7 @@ const ymOf = (ym: string) => releaseLabel({ ym, day: "" });
 			{
 				(others.length > 0 || sameTamiya.length > 0) && (
 					<div class="others">
-						<p class="others__h">ほかの塗料で置き換えるなら(塗り継ぐの対応表より)</p>
+						<p class="others__h">ほかの塗料の番号(塗り継ぐの対応表より。「名前」は、名前とつやが同じというだけの目安です)</p>
 						<ul>
 							{[...sameTamiya, ...others].map((o) => (
 								<li>

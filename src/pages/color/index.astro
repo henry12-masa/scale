@@ -23,7 +23,7 @@ const lines = LINES.map((l) => ({ ...l, list: all.filter((c) => c.code.split("-"
 
 <Base
 	title="タミヤカラーの番号から、使うキットを探す"
-	description={`タミヤカラー${all.length}色について、その色を「使用する主なタミヤカラー」に挙げているタミヤのキットを番号から逆引きできます。他社塗料の対応は塗り継ぐへ。`}
+	description={`タミヤカラー${all.length}色について、その色を「使用する主なタミヤカラー」に挙げているタミヤのキットを番号から逆引きできます。`}
 >
 	<header class="band intro">
 		<div class="tank-wrap tank-wrap--sub" aria-hidden="true"><TankBackdrop /></div>
@@ -31,7 +31,7 @@ const lines = LINES.map((l) => ({ ...l, list: all.filter((c) => c.code.split("-"
 			<p class="eyebrow">{all.length}色</p>
 			<h1 class="intro__title">色の番号から探す</h1>
 			<p class="intro__lead">
-				タミヤ公式の製品ページの「使用する主なタミヤカラー」を、色の側から集め直しました。手持ちの色で作れるキットを探したり、よく使う色を知ったりするのに使えます。他社の塗料との対応は、姉妹サイト<a href={PAINT_SITE} rel="noopener">塗り継ぐ</a>で確かめられます。
+				タミヤ公式の製品ページの「使用する主なタミヤカラー」を、色の側から集め直しました。手持ちの色で作れるキットを探したり、よく使う色を知ったりするのに使えます。他社の色の番号を載せているのは、このうち{index.otherCount}色です(名前とつやが同じ色。姉妹サイト<a href={PAINT_SITE} rel="noopener">塗り継ぐ</a>の対応表より)。
 			</p>
 		</div>
 	</header>

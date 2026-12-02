@@ -30,7 +30,7 @@ const span = info.from ? (info.from === info.to ? `${info.from}年` : `${info.fr
 			<a href="/series" class="arrow-link">← シリーズ一覧</a>
 			<p class="eyebrow">{GENRE_SHORT[info.g] ?? info.g} · {info.count}点{span && ` · ${span}`}</p>
 			<h1 class="intro__title">{info.label}</h1>
-			<p class="intro__lead">番号順の全{info.count}点。そのうち{info.current}点が、いまタミヤ公式で「定番製品」になっています。製品名から、使う色と他社の塗料の対応番号のページへ進めます。</p>
+			<p class="intro__lead">番号順の全{info.count}点。そのうち{info.current}点が、いまタミヤ公式で「定番製品」になっています。製品名から、使う色のページへ進めます。</p>
 			<ul class="chips tabs">
 				<li><a href={`/series/${id}`} class="chip" aria-current={filter === "all" ? "page" : undefined}>すべて <span class="count">{info.count}</span></a></li>
 				<li><a href={`/series/${id}?st=current`} class="chip" aria-current={filter === "current" ? "page" : undefined}>定番だけ <span class="count">{info.current}</span></a></li>

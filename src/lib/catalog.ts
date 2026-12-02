@@ -75,6 +75,8 @@ export interface CatalogIndex {
 	current: number;
 	withColors: number;
 	colorCount: number;
+	/** 他社の塗料の番号が1つでもある色の数 */
+	otherCount: number;
 	genres: Array<{ slug: string; label: string; count: number }>;
 	series: SeriesInfo[];
 	years: Array<[number, number]>;
