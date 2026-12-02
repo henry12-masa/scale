@@ -595,6 +595,123 @@ const pairFeature = (slug, label, a, b) => {
 	].filter(Boolean).join("\n\n"));
 };
 
+// ---- ラッカー塗料(LP)・スプレー(TS・AS)の特集。数え方はアクリルの特集と同じ
+const PAINT_KIND = { lp: ["ラッカー塗料(LP)", /^LP-/], spray: ["缶スプレー(TS・AS)", /^(TS|AS)-/] };
+const kindSet = (r, kind) => new Map(r.colors.filter((c) => PAINT_KIND[kind][1].test(c.code)).map((c) => [c.code, c.name]));
+const isKit = (r) => !/ディテールアップ|カタログ/.test(r.cat) && !ACC.test(r.n);
+const kindNote = (kind) => `${PAINT_KIND[kind][0]}だけを数えています。公式ページに${PAINT_KIND[kind][0]}が挙がっていないキットは入っていません。公式の欄は「主な」色なので、説明書ではほかの色も使うことがあります。`;
+const stText = (r) => STATUS_LABEL[r.status] ?? (r.status || "状態の記載なし").replace(/製品$/, "");
+const rankKind = (l, kind, skip = "") => {
+	const m = new Map();
+	for (const r of l) for (const [c, n] of kindSet(r, kind)) if (c !== skip) m.set(c, { c, n, k: (m.get(c)?.k ?? 0) + 1 });
+	return [...m.values()].sort((a, b) => b.k - a.k || colorSort([a.c], [b.c]));
+};
+// よく挙がる順
+const kindStarter = (slug, what, kind, pick) => {
+	const kits = rows.filter((r) => isKit(r) && pick(r) && kindSet(r, kind).size >= 1);
+	if (kits.length < 8) throw new Error(`少なすぎる: ${slug} ${kits.length}`);
+	const [label] = PAINT_KIND[kind];
+	const top = rankKind(kits, kind);
+	const line = (x) => `${colorLink(x.c, x.n)}:${x.k}点(${Math.round((x.k / kits.length) * 100)}%)`;
+	const cur = kits.filter((r) => r.status === "定番製品").sort((a, b) => kindSet(b, kind).size - kindSet(a, kind).size || a.it.localeCompare(b.it)).slice(0, 15);
+	return feature(slug, `${what}でよく使う${label}は?${kits.length}点を数えた順番`, `${what}のキット${kits.length}点で、公式が挙げる${label}を数えました。いちばん多いのは${top[0].c} ${top[0].n}(${top[0].k}点)です。`, "guide", ["paint"], [
+		`${what}のキットのうち、公式ページの「使用する主なタミヤカラー」に${label}が挙がっているのは${kits.length}点です。挙がっている色は、全部合わせると${top.length}色です。`,
+		"## 多い順の10色",
+		bullets(top.slice(0, 10).map(line)),
+		top.length > 10 ? "## その次の10色" : "",
+		top.length > 10 ? bullets(top.slice(10, 20).map(line)) : "",
+		cur.length ? `## ${label}の色が多い定番のキット` : "",
+		cur.length ? bullets(cur.map((r) => `${kitLink(r)}:${kindSet(r, kind).size}色`)) : "",
+		"## 読むときの注意",
+		`${kindNote(kind)}生産休止のキットも数えています。`,
+	].filter(Boolean).join("\n\n"));
+};
+// ラッカー塗料で、次に作れるキット
+const lpNextFeature = (slug, it) => {
+	const base = byIt.get(it);
+	const own = kindSet(base, "lp");
+	if (own.size < 8) throw new Error(`色が少ない: ${slug}`);
+	const name = base.n.replace(/\s+/g, " ").replace(/\[/g, "［").replace(/\]/g, "］");
+	const list = chKits.filter((r) => r.it !== it && kindSet(r, "lp").size >= 5).map((r) => {
+		const q = [...kindSet(r, "lp")];
+		const miss = q.filter(([c]) => !own.has(c)).sort(colorSort);
+		return { r, n: q.length, miss, rate: (q.length - miss.length) / q.length };
+	}).sort((a, b) => b.rate - a.rate || b.n - a.n || a.r.it.localeCompare(b.r.it)).slice(0, 15);
+	const line = (x) => `${kitLink(x.r)}:${x.n}色のうち${x.n - x.miss.length}色が共通。${x.miss.length ? `足す色は${x.miss.map(([c, n]) => colorLink(c, n)).join("、")}` : "足す色はなし"}(${yen(x.r.price)})`;
+	return feature(slug, `ラッカー塗料で${name}を作ったら:次に作れるキット15点`, `${name}で使うラッカー塗料(LP)${own.size}色を持っている人向けに、色の重なりが大きい定番キット15点を並べました。`, "guide", ["paint"], [
+		`${kitLink(base)}の公式ページに挙がっているラッカー塗料(LP)は${own.size}色です。この${own.size}色を持っているとして、ほかの定番キットのLPがどれだけそろうかを数えました。`,
+		`## 元になる${own.size}色`,
+		bullets([...own].sort(colorSort).map(([c, n]) => colorLink(c, n))),
+		"## 色の重なりが大きいキット",
+		bullets(list.map(line)),
+		"## 読むときの注意",
+		`いま定番で、LPが5色以上挙がっているキットから選びました。${kindNote("lp")}アクリルで塗る色がほかにあることもあります。価格は取得した日の公式の一覧のものです。`,
+	].join("\n\n"));
+};
+// LPの色と一緒に使う色
+const lpWithFeature = (slug, code) => {
+	const kits = rows.filter((r) => isKit(r) && kindSet(r, "lp").has(code) && kindSet(r, "lp").size >= 3);
+	if (kits.length < 12) throw new Error(`少なすぎる: ${slug} ${kits.length}`);
+	const name = colorCount.get(code).name;
+	const pct = (k, n) => Math.round((k / n) * 100);
+	const top = rankKind(kits, "lp", code).slice(0, 12);
+	const gs = Object.entries(GLABEL).map(([g, x]) => [x, kits.filter((r) => r.g === g)]).filter(([, l]) => l.length >= 5);
+	const cur = kits.filter((r) => r.status === "定番製品").sort((a, b) => kindSet(a, "lp").size - kindSet(b, "lp").size || a.it.localeCompare(b.it)).slice(0, 10);
+	return feature(slug, `${code} ${name}と一緒に使うラッカー塗料:キット${kits.length}点を数えた順番`, `${code} ${name}を使うキット${kits.length}点で、ほかに挙がっているラッカー塗料を数えました。いちばん多いのは${top[0].c} ${top[0].n}(${pct(top[0].k, kits.length)}%)です。`, "guide", ["paint"], [
+		`公式ページの「使用する主なタミヤカラー」に${colorLink(code, name)}が挙がっているキットのうち、ラッカー塗料(LP)が3色以上のものは${kits.length}点です。その${kits.length}点で、ほかにどのLPが挙がっているかを数えました。`,
+		"## 一緒に挙がることが多い色",
+		bullets(top.map((x) => `${colorLink(x.c, x.n)}:${x.k}点(${pct(x.k, kits.length)}%)`)),
+		...gs.flatMap(([x, l]) => [`## ${x}で多い色`, `${x}のキットは${l.length}点です。`, bullets(rankKind(l, "lp", code).slice(0, 6).map((y) => `${colorLink(y.c, y.n)}:${y.k}点(${pct(y.k, l.length)}%)`))]),
+		cur.length ? `## ${code}を使う定番のキット(LPの色が少ない順)` : "",
+		cur.length ? bullets(cur.map((r) => `${kitLink(r)}:LP${kindSet(r, "lp").size}色${r.price ? `(${yen(r.price)})` : ""}`)) : "",
+		"## 読むときの注意",
+		`混ぜて使う色とは限りません。同じキットの別の部分に使う色も数えています。生産休止のキットも入っています。${kindNote("lp")}`,
+	].filter(Boolean).join("\n\n"));
+};
+// 国別の名簿
+const countryFeature = (slug, title, catId, re) => {
+	const l = rows.filter((r) => r.catId === catId && re.test(bareName(r)) && isKit(r));
+	if (l.length < 5) throw new Error(`少なすぎる: ${slug} ${l.length}`);
+	const cur = l.filter((r) => r.status === "定番製品").sort((a, b) => a.it.localeCompare(b.it));
+	const rest = l.filter((r) => r.status !== "定番製品").sort((a, b) => a.it.localeCompare(b.it));
+	const p = cur.filter((r) => r.price).sort((a, b) => a.price - b.price);
+	const line = (r) => `${kitLink(r)}(${[r.status === "定番製品" ? "" : stText(r), r.ym ? ymJa(r) : "", r.price ? yen(r.price) : "", r.colors.length ? "使う色の欄あり" : ""].filter(Boolean).join("、")})`;
+	return feature(slug, `${title}:全${l.length}点の一覧`, `${title}${l.length}点を、いま定番のものとそうでないものに分けました。定番は${cur.length}点です。`, "guide", [], [
+		`タミヤ公式サイトに製品ページがある${title}は${l.length}点です。いま「定番製品」になっているのは${cur.length}点です。${p.length > 1 ? `定番の価格は${yen(p[0].price)}から${yen(p.at(-1).price)}までです。` : ""}`,
+		cur.length ? `## いま定番の${cur.length}点` : "",
+		cur.length ? bullets(cur.map(line)) : "",
+		rest.length ? `## 定番ではない${rest.length}点` : "",
+		rest.length ? bullets(rest.map(line)) : "",
+		"## 読むときの注意",
+		"製品名の書き出しの国名で分けています。国名から始まらない製品名のキットは入っていません。別売りの部品やアクセサリーは外しました。発売日は、再販されたものでは再販の日付のことがあります。価格と状態は、取得した日の公式の一覧のものです。",
+	].filter(Boolean).join("\n\n"));
+};
+// よく挙がる10色だけで、どのキットまで作れるか
+const basicFeature = (slug, what, pick) => {
+	const kits = rows.filter((r) => isKit(r) && pick(r) && acrylSet(r).size >= 3);
+	const m = new Map();
+	for (const r of kits) for (const [c, n] of acrylSet(r)) m.set(c, { c, n, k: (m.get(c)?.k ?? 0) + 1 });
+	const top = [...m.values()].sort((a, b) => b.k - a.k || colorSort([a.c], [b.c])).slice(0, 10);
+	const own = new Set(top.map((x) => x.c));
+	const cur = kits.filter((r) => r.status === "定番製品" && r.price).map((r) => ({ r, n: acrylSet(r).size, miss: [...acrylSet(r)].filter(([c]) => !own.has(c)).sort(colorSort) }))
+		.sort((a, b) => a.miss.length - b.miss.length || b.n - a.n || a.r.it.localeCompare(b.r.it));
+	if (cur.length < 8) throw new Error(`少なすぎる: ${slug} ${cur.length}`);
+	const line = (x) => `${kitLink(x.r)}:${x.n}色のうち${x.n - x.miss.length}色がある。${x.miss.length ? `足す色は${x.miss.map(([c, n]) => colorLink(c, n)).join("、")}` : "足す色はなし"}(${yen(x.r.price)})`;
+	const ok = cur.filter((x) => !x.miss.length).length;
+	return feature(slug, `${what}:よく使う10色でどこまで作れる?`, `${what}でよく挙がるアクリル10色を持っているとき、定番キット${cur.length}点で足りない色を調べました。足す色がないのは${ok}点です。`, "guide", ["paint", "beginner"], [
+		`${what}のキット${kits.length}点で、公式ページに多く挙がっているアクリル塗料(X・XF)の10色を選びました。この10色を持っているとして、いま定番のキット${cur.length}点で足りない色を調べました。足す色がないのは${ok}点です。`,
+		"## よく使う10色",
+		bullets(top.map((x) => `${colorLink(x.c, x.n)}:${x.k}点`)),
+		"## 足す色が少ない順のキット",
+		bullets(cur.slice(0, 25).map(line)),
+		cur.length > 25 ? `足す色が少ない順に25点まで載せています。` : "",
+		altText(m.keys()) ? "## 代わりに使える色" : "",
+		altText(m.keys()),
+		"## 読むときの注意",
+		`「足す色はなし」は、公式ページに挙がっているアクリルの中での話です。10色は生産休止のキットも含めて数えました。${colorNote}価格は取得した日の公式の一覧のものです。`,
+	].filter(Boolean).join("\n\n"));
+};
+
 export const features = [
 	feature(
 		"most-used-colors",
@@ -1625,6 +1742,40 @@ ${bullets(usingAny(JP_AIR).map((r) => `${kitLink(r)}:${r.colors.filter((c) => JP
 	compareFeature("compare-supra", "スープラ", "car", /スープラ/),
 	// ---- 一緒に使う色(追加)
 	...["XF-1", "XF-2", "XF-7", "XF-10", "XF-3", "XF-5", "XF-22", "XF-6", "XF-8", "XF-69", "XF-89", "XF-90", "XF-50", "X-1", "X-2", "X-5", "X-6", "X-7", "X-8", "X-13", "X-14", "X-23", "X-25", "X-26"].map((c) => withFeature(`with-${c.toLowerCase()}`, c)),
+	// ---- よく使うラッカー塗料・スプレー
+	kindStarter("lp-starter-german", "ドイツの戦車と車両", "lp", (r) => r.g === "military" && /^ドイツ(?!連邦)/.test(bareName(r)) && !FIG.test(r.n)),
+	kindStarter("lp-starter-us", "アメリカの戦車と車両", "lp", (r) => r.g === "military" && /^アメリカ/.test(bareName(r)) && !FIG.test(r.n)),
+	kindStarter("lp-starter-aircraft", "飛行機", "lp", (r) => r.g === "aircraft"),
+	kindStarter("lp-starter-cars", "カーモデル", "lp", (r) => r.g === "car"),
+	kindStarter("lp-starter-bikes", "オートバイ", "lp", (r) => r.g === "bike"),
+	kindStarter("spray-starter-military", "ミリタリー", "spray", (r) => r.g === "military"),
+	kindStarter("spray-starter-aircraft", "飛行機", "spray", (r) => r.g === "aircraft"),
+	kindStarter("spray-starter-cars", "カーモデル", "spray", (r) => r.g === "car"),
+	kindStarter("spray-starter-bikes", "オートバイ", "spray", (r) => r.g === "bike"),
+	// ---- よく使う10色
+	basicFeature("basic10-german-35", "1/35のドイツの戦車と車両", (r) => r.catId === 103020 && /^ドイツ(?!連邦)/.test(bareName(r)) && !FIG.test(r.n)),
+	basicFeature("basic10-us-35", "1/35のアメリカの戦車と車両", (r) => r.catId === 103020 && /^アメリカ/.test(bareName(r)) && !FIG.test(r.n)),
+	basicFeature("basic10-military-48", "1/48の戦車と車両", (r) => r.catId === 103040 && (!FIG.test(r.n) || /歩兵戦車/.test(r.n))),
+	basicFeature("basic10-aircraft-48", "1/48の飛行機", (r) => r.catId === 104030),
+	basicFeature("basic10-cars-24", "1/24のカーモデル", (r) => r.catId === 101050),
+	basicFeature("basic10-bikes-12", "1/12のオートバイ", (r) => r.catId === 102030),
+	// ---- 国別の名簿
+	countryFeature("list-german-35", "1/35 ミリタリーミニチュアのドイツのキット", 103020, /^ドイツ/),
+	countryFeature("list-us-35", "1/35 ミリタリーミニチュアのアメリカのキット", 103020, /^アメリカ/),
+	countryFeature("list-british-35", "1/35 ミリタリーミニチュアのイギリスのキット", 103020, /^イギリス/),
+	countryFeature("list-soviet-35", "1/35 ミリタリーミニチュアのソビエト・ロシアのキット", 103020, /^((旧)?ソビエト|ロシア)/),
+	countryFeature("list-japan-35", "1/35 ミリタリーミニチュアの日本のキット", 103020, /^(日本|陸上自衛隊)/),
+	countryFeature("list-german-48", "1/48 ミリタリーミニチュアのドイツのキット", 103040, /^ドイツ/),
+	countryFeature("list-us-48", "1/48 ミリタリーミニチュアのアメリカのキット", 103040, /^アメリカ/),
+	countryFeature("list-british-48", "1/48 ミリタリーミニチュアのイギリスのキット", 103040, /^イギリス/),
+	countryFeature("list-soviet-48", "1/48 ミリタリーミニチュアのソビエト・ロシアのキット", 103040, /^((旧)?ソビエト|ロシア)/),
+	countryFeature("list-us-700", "1/700 ウォーターラインのアメリカの艦", 105030, /^アメリカ/),
+	countryFeature("list-british-700", "1/700 ウォーターラインのイギリスの艦", 105030, /^イギリス/),
+	countryFeature("list-japan-700", "1/700 ウォーターラインの日本の艦", 105030, /^日本/),
+	// ---- ラッカー塗料で次に作れるキット
+	...[["tiger-late", "35146"], ["king-tiger", "35164"], ["panther-g-late", "35176"], ["panzer4-j", "35181"], ["panzer4-f", "35374"], ["marder1", "35370"], ["hummel", "35367"], ["kettenkrad", "35377"], ["sherman", "35190"], ["abrams", "35269"], ["bradley", "35264"], ["leopard2", "35271"], ["challenger2", "35274"], ["leclerc", "35362"], ["type90", "35208"], ["lav", "35368"], ["t55-48", "32598"], ["bf109e", "61063"], ["me262", "61087"], ["f16cj", "61098"], ["f14a", "61114"], ["f14d", "61118"], ["spitfire1", "61119"], ["f4b", "61121"], ["240zg", "24360"], ["gr86", "24361"], ["rz34", "24363"], ["porsche-gt3rs", "24370"], ["prelude", "24373"], ["senna", "24355"], ["lotus-europa", "24358"], ["cbr1000rrr", "14138"], ["superleggera", "14140"], ["cb1000f", "14144"]].map(([s, it]) => lpNextFeature(`lp-next-${s}`, it)),
+	// ---- LPの色と一緒に使う色
+	...["LP-1", "LP-2", "LP-3", "LP-4", "LP-5", "LP-11", "LP-19", "LP-27", "LP-28", "LP-30", "LP-38", "LP-52", "LP-53", "LP-54", "LP-55", "LP-56", "LP-57", "LP-61", "LP-62", "LP-63", "LP-65", "LP-66", "LP-73", "LP-74", "LP-75"].map((c) => lpWithFeature(`with-${c.toLowerCase()}`, c)),
 ];
 
 // 特集リンクの題名を入れる
