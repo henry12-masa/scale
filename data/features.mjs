@@ -219,6 +219,32 @@ const clearByGenre = (code) => {
 	return e ? `${colorLink(code, e.name)}:${e.n}点(カー${e.byG.car ?? 0}点・オートバイ${e.byG.bike ?? 0}点)` : "";
 };
 
+// ---- 2026-12-02 追加分(3回目)の材料
+const yen = (n) => `${fmt(n)}円`;
+const median = (a) => {
+	const s = [...a].sort((x, y) => x - y);
+	return s.length ? s[Math.floor(s.length / 2)] : 0;
+};
+const MAIN_G = ["military", "aircraft", "ship", "car", "bike"];
+const priceRows = MAIN_G.map((g) => {
+	const k = rows.filter((r) => r.g === g && r.price);
+	const cur = k.filter((r) => r.status === "定番製品");
+	return { g, label: GLABEL[g], n: k.length, med: median(k.map((r) => r.price)), curMed: median(cur.map((r) => r.price)), min: Math.min(...k.map((r) => r.price)), max: Math.max(...k.map((r) => r.price)) };
+});
+const BANDS = [[0, 1999, "2,000円未満"], [2000, 2999, "2,000円台"], [3000, 4999, "3,000〜4,000円台"], [5000, 9999, "5,000〜9,000円台"], [10000, 1e9, "1万円以上"]];
+const curKits = rows.filter((r) => r.status === "定番製品" && r.price && MAIN_G.includes(r.g));
+const acrylicCount = (r) => r.colors.filter((c) => /^(X|XF)-/.test(c.code)).length;
+const colorKits = rows.filter((r) => acrylicCount(r) > 0);
+const CBANDS = [[1, 5, "1〜5色"], [6, 10, "6〜10色"], [11, 15, "11〜15色"], [16, 20, "16〜20色"], [21, 99, "21色以上"]];
+const detailKits = rows.filter((r) => /ディテールアップ/.test(r.cat));
+const italeri = rows.filter((r) => r.g === "italeri");
+const limited = rows.filter((r) => r.cat === "スケール限定商品").sort((a, b) => a.it.localeCompare(b.it));
+const countBy = (list, key) => {
+	const m = new Map();
+	for (const r of list) m.set(key(r), (m.get(key(r)) ?? 0) + 1);
+	return [...m].sort((a, b) => b[1] - a[1]);
+};
+
 export const features = [
 	feature(
 		"most-used-colors",
@@ -525,6 +551,141 @@ ${genreSplit(clearKits)}
 ## 他社の塗料に置き換えるなら
 
 色の番号のページから、姉妹サイト塗り継ぐの対応表に進めます。クリヤー色は、塗り重ねる回数や下地の色で見え方が変わるので、名前が同じ色でも同じ仕上がりになるとは限りません。
+`,
+	),
+	...[2024, 2023, 2022].map((y) => feature(
+		`new-kits-${y}`,
+		`${y}年に発売のタミヤ スケールモデル(${yearKits(y).length}点)`,
+		`タミヤ公式の製品ページで発売日が${y}年のスケールモデル${yearKits(y).length}点を、ジャンル別・発売日順に並べました。再販も含みます。`,
+		"history",
+		[],
+		yearBody(y),
+	)),
+	feature(
+		"prices",
+		"価格で見るタミヤ スケールモデル:ジャンル別の真ん中の値段と価格帯",
+		`タミヤ公式の製品一覧に載っている税込価格で、ジャンルごとの真ん中の値段と価格帯を数えました。いま定番のキット${curKits.length}点の価格帯も並べています。`,
+		"guide",
+		["beginner"],
+		`
+タミヤ公式の製品一覧には、キットごとに税込価格が載っています。名簿のキットをジャンルごとに並べ、真ん中の値段(中央値)と、いちばん安いもの・高いものを出しました。
+
+## ジャンル別の真ん中の値段
+
+${bullets(priceRows.map((p) => `${p.label}:${yen(p.med)}(定番だけなら${yen(p.curMed)})、${yen(p.min)}〜${yen(p.max)}`))}
+
+真ん中の値段は、価格を安い順に並べたときにちょうど真ん中に来るキットの価格です。高いキットが少しあっても大きく動きません。
+
+## いま定番のキットの価格帯
+
+公式の状態が「定番製品」のキット${curKits.length}点(ミリタリー・飛行機・艦船・カー・オートバイ)を価格帯で分けました。
+
+${bullets(BANDS.map(([lo, hi, l]) => `${l}:${curKits.filter((r) => r.price >= lo && r.price <= hi).length}点`))}
+
+## いま定番のキットで、価格の安いもの
+
+${bullets([...curKits].sort((a, b) => a.price - b.price).slice(0, 10).map((r) => `${kitLink(r)}:${yen(r.price)}`))}
+
+部品のセットや情景用の小物も入っています。
+
+## 読むときの注意
+
+- 価格は取得した日の公式の一覧のものです。生産休止のキットの価格は、最後の公式の価格で、お店での値段とは別です
+- 名簿にはキットのほか、完成品や部品のセットも入っています。いちばん安いもの・高いものは、キットではないことがあります
+`,
+	),
+	feature(
+		"color-count",
+		"使う色の数で見るタミヤのキット:色数の多いキット・少ないキット",
+		`公式の「使用する主なタミヤカラー」のうちアクリル(X・XF)の数で、キット${colorKits.length}点を分けました。いちばん多いのは${acrylicCount([...colorKits].sort((a, b) => acrylicCount(b) - acrylicCount(a))[0])}色です。`,
+		"guide",
+		["beginner", "paint"],
+		`
+タミヤ公式の製品ページの「使用する主なタミヤカラー」には、同じ色がラッカー・アクリル・スプレーで重ねて書かれていることがあります。ここでは、アクリル(X・XF)の色だけを数えて、キットごとの色の数を比べました。欄があるキットは${colorKits.length}点です。
+
+## 色の数ごとのキットの数
+
+${bullets(CBANDS.map(([lo, hi, l]) => `${l}:${colorKits.filter((r) => acrylicCount(r) >= lo && acrylicCount(r) <= hi).length}点`))}
+
+## 色の数が多いキット
+
+${bullets([...colorKits].sort((a, b) => acrylicCount(b) - acrylicCount(a)).slice(0, 10).map((r) => `${kitLink(r)}:${acrylicCount(r)}色`))}
+
+## 色の数が少ない、いま定番のキット
+
+${bullets([...colorKits].filter((r) => r.status === "定番製品").sort((a, b) => acrylicCount(a) - acrylicCount(b)).slice(0, 10).map((r) => `${kitLink(r)}:${acrylicCount(r)}色`))}
+
+## 読むときの注意
+
+公式の欄は「主な」色なので、組み立て説明図にはこれより多くの色が書かれていることがあります。色の数が少ないからといって、作るのがやさしいとは限りません。
+`,
+	),
+	feature(
+		"detail-up-parts",
+		`ディテールアップパーツの名簿:タミヤの${detailKits.length}点をジャンル別に`,
+		`タミヤのディテールアップパーツ(エッチングパーツ・砲弾セットなど)のうち、公式サイトに製品ページがある${detailKits.length}点をジャンル別に並べました。`,
+		"history",
+		[],
+		`
+タミヤには、キットに足して使う「ディテールアップパーツ」のシリーズがあります。公式の分け方では、カー・オートバイ・ミリタリー・飛行機・艦船のそれぞれにあります。公式サイトに製品ページがあるものは${detailKits.length}点で、そのうち${detailKits.filter((r) => r.status === "定番製品").length}点が定番です。
+
+${countBy(detailKits, (r) => r.cat).map(([cat, n]) => `## ${cat}(${n}点)\n\n${bullets(detailKits.filter((r) => r.cat === cat).map((r) => `${kitLink(r)}(${r.status ? (STATUS_LABEL[r.status] ?? r.status.replace(/製品$/, "")) : "状態の記載なし"})`))}`).join("\n\n")}
+
+## 読むときの注意
+
+どのキットに使えるかは、それぞれの製品ページで確かめてください。製品名に対応するキットが書かれていても、仕様によって使えないことがあります。
+`,
+	),
+	feature(
+		"italeri",
+		`タミヤが扱うイタレリの名簿:${italeri.length}点をシリーズ別に`,
+		`タミヤ公式サイトの「イタレリ」「タミヤイタレリシリーズ」にある${italeri.length}点を、公式のシリーズ名ごとに数えました。`,
+		"history",
+		[],
+		`
+タミヤの公式サイトには、イタリアの模型メーカー、イタレリの製品のページがあります。「イタレリ」と「タミヤイタレリシリーズ」に分かれていて、公式サイトに製品ページがあるものは${italeri.length}点でした。
+
+## シリーズ別
+
+${bullets(countBy(italeri, (r) => r.cat).map(([c, n]) => `${c}:${n}点`))}
+
+## 公式の状態
+
+${bullets(countBy(italeri, (r) => r.status || "状態の記載なし").map(([s, n]) => `${STATUS_LABEL[s] ?? s.replace(/製品$/, "")}:${n}点`))}
+
+いまタミヤ公式で「定番製品」になっているイタレリの製品はありませんでした。
+
+## 発売日について
+
+イタレリの製品は、公式ページに発売日が書かれていないものが${italeri.filter((r) => !r.ym).length}点あります。そのため、当サイトの「発売年から探す」には入っていないものがあります。シリーズのページから番号順にたどってください。
+`,
+	),
+	feature(
+		"big-scale-12",
+		`1/12 ビッグスケールシリーズの名簿:全${seriesOf(101010).length}点`,
+		`タミヤ 1/12 ビッグスケールシリーズのうち、公式サイトに製品ページがある${seriesOf(101010).length}点の内訳と、よく挙がる色。`,
+		"history",
+		[],
+		seriesBody(101010, seriesOf(101010), "タミヤの1/12 ビッグスケールシリーズは、自動車を1/12の大きなサイズで作るシリーズです。"),
+	),
+	feature(
+		"scale-limited",
+		`タミヤ「スケール限定商品」の名簿:${limited.length}点`,
+		`タミヤ公式の「スケール限定商品」にある${limited.length}点。いまの公式の状態は、生産休止が${limited.filter((r) => r.status === "生産休止製品").length}点です。`,
+		"history",
+		[],
+		`
+タミヤ公式サイトには「スケール限定商品」という分類があります。公式サイトに製品ページがあるものは${limited.length}点でした。製品名に「付き」「付」が入っているもの(人形やウェザリングマスターなどを付けた製品)が${limited.filter((r) => /付/.test(r.n)).length}点あります。
+
+## 公式の状態
+
+${bullets(countBy(limited, (r) => r.status || "状態の記載なし").map(([s, n]) => `${STATUS_LABEL[s] ?? s.replace(/製品$/, "")}:${n}点`))}
+
+## 一覧(品番順)
+
+${bullets(limited.map((r) => `${kitLink(r)}(${r.ym ? ymJa(r) : "発売日の記載なし"})`))}
+
+限定の製品は、いま手に入るかどうかがキットごとに違います。公式の状態とあわせて、お店でも確かめてください。
 `,
 	),
 ];
