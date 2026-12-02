@@ -712,6 +712,44 @@ const basicFeature = (slug, what, pick) => {
 	].filter(Boolean).join("\n\n"));
 };
 
+// ---- 缶スプレー1色ごと。その色を挙げているキットの内訳と、一緒に挙がるスプレー
+const sprayFeature = (slug, code) => {
+	const kits = rows.filter((r) => isKit(r) && kindSet(r, "spray").has(code));
+	if (kits.length < 10) throw new Error(`少なすぎる: ${slug} ${kits.length}`);
+	const name = colorCount.get(code).name;
+	const cur = kits.filter((r) => r.status === "定番製品");
+	const top = rankKind(kits, "spray", code).filter((x) => x.k >= 2).slice(0, 8);
+	const ac = new Map();
+	for (const r of kits) for (const [c, n] of acrylSet(r)) ac.set(c, { c, n, k: (ac.get(c)?.k ?? 0) + 1 });
+	const acTop = [...ac.values()].sort((a, b) => b.k - a.k || colorSort([a.c], [b.c])).slice(0, 8);
+	const gs = Object.entries(GLABEL_ALL).map(([g, x]) => [x, kits.filter((r) => r.g === g).length]).filter(([, n]) => n).sort((a, b) => b[1] - a[1]);
+	const line = (r) => `${kitLink(r)}(${[r.price ? yen(r.price) : "", `スプレー${kindSet(r, "spray").size}色`].filter(Boolean).join("、")})`;
+	return feature(slug, `${code} ${name}(缶スプレー)を使うキット${kits.length}点と、一緒に使う色`, `缶スプレーの${code} ${name}を挙げているキットは${kits.length}点で、いま定番は${cur.length}点です。一緒に挙がる色も数えました。`, "guide", ["paint"], [
+		`公式ページの「使用する主なタミヤカラー」に、缶スプレーの${colorLink(code, name)}が挙がっているキットは${kits.length}点です。ジャンル別では${gs.map(([x, n]) => `${x}${n}点`).join("、")}です。`,
+		top.length ? "## 一緒に挙がることが多いスプレー" : "",
+		top.length ? bullets(top.map((x) => `${colorLink(x.c, x.n)}:${x.k}点`)) : "",
+		acTop.length ? "## 同じキットで多いアクリル塗料" : "",
+		acTop.length ? bullets(acTop.map((x) => `${colorLink(x.c, x.n)}:${x.k}点`)) : "",
+		...Object.entries(GLABEL_ALL).map(([g, x]) => [x, cur.filter((r) => r.g === g)]).filter(([, l]) => l.length).flatMap(([x, l]) => [`## ${x}の定番キット(${l.length}点)`, bullets(l.map(line))]),
+		"## 読むときの注意",
+		"1つのキットに複数のスプレーが挙がっているときは、選べる塗装の色が並んでいることもあります。全部を使うとは限りません。公式の欄は「主な」色です。点数には生産休止のキットも入っています。",
+	].filter(Boolean).join("\n\n"));
+};
+// まだ名簿の記事がないシリーズ
+const shelfFeature = (slug, title, pick, note = "") => {
+	const l = rows.filter(pick).sort((a, b) => a.it.localeCompare(b.it));
+	if (l.length < 4) throw new Error(`少なすぎる: ${slug} ${l.length}`);
+	const cur = l.filter((r) => r.status === "定番製品").length;
+	const p = l.filter((r) => r.price).sort((a, b) => a.price - b.price);
+	const gs = [...new Set(l.map(stText))];
+	return feature(slug, `${title}の一覧:全${l.length}点`, `${title}${l.length}点を、公式の状態ごとに並べました。いま定番は${cur}点です。`, "guide", [], [
+		`タミヤ公式サイトに製品ページがある${title}は${l.length}点です。いま「定番製品」になっているのは${cur}点です。${p.length > 1 ? `価格欄の金額は${yen(p[0].price)}から${yen(p.at(-1).price)}までです。` : ""}`,
+		...gs.flatMap((s) => [`## ${s}(${l.filter((r) => stText(r) === s).length}点)`, bullets(l.filter((r) => stText(r) === s).map((r) => `${kitLink(r)}(品番${[r.it, r.ym ? ymJa(r) : "", r.price ? yen(r.price) : "", r.colors.length ? "使う色の欄あり" : ""].filter(Boolean).join("、")})`))]),
+		"## 読むときの注意",
+		`${note}発売日は、再販されたものでは再販の日付のことがあります。価格と状態は、取得した日の公式の一覧のものです。生産休止の価格は公式に残っている金額で、中古品の値段ではありません。`,
+	].join("\n\n"));
+};
+
 export const features = [
 	feature(
 		"most-used-colors",
@@ -1776,6 +1814,80 @@ ${bullets(usingAny(JP_AIR).map((r) => `${kitLink(r)}:${r.colors.filter((c) => JP
 	...[["tiger-late", "35146"], ["king-tiger", "35164"], ["panther-g-late", "35176"], ["panzer4-j", "35181"], ["panzer4-f", "35374"], ["marder1", "35370"], ["hummel", "35367"], ["kettenkrad", "35377"], ["sherman", "35190"], ["abrams", "35269"], ["bradley", "35264"], ["leopard2", "35271"], ["challenger2", "35274"], ["leclerc", "35362"], ["type90", "35208"], ["lav", "35368"], ["t55-48", "32598"], ["bf109e", "61063"], ["me262", "61087"], ["f16cj", "61098"], ["f14a", "61114"], ["f14d", "61118"], ["spitfire1", "61119"], ["f4b", "61121"], ["240zg", "24360"], ["gr86", "24361"], ["rz34", "24363"], ["porsche-gt3rs", "24370"], ["prelude", "24373"], ["senna", "24355"], ["lotus-europa", "24358"], ["cbr1000rrr", "14138"], ["superleggera", "14140"], ["cb1000f", "14144"]].map(([s, it]) => lpNextFeature(`lp-next-${s}`, it)),
 	// ---- LPの色と一緒に使う色
 	...["LP-1", "LP-2", "LP-3", "LP-4", "LP-5", "LP-11", "LP-19", "LP-27", "LP-28", "LP-30", "LP-38", "LP-52", "LP-53", "LP-54", "LP-55", "LP-56", "LP-57", "LP-61", "LP-62", "LP-63", "LP-65", "LP-66", "LP-73", "LP-74", "LP-75"].map((c) => lpWithFeature(`with-${c.toLowerCase()}`, c)),
+	// ---- 缶スプレー1色ごと
+	...["TS-1", "TS-2", "TS-3", "TS-4", "TS-5", "TS-6", "TS-8", "TS-14", "TS-17", "TS-21", "TS-26", "TS-28", "TS-29", "TS-30", "TS-38", "TS-40", "TS-45", "TS-46", "TS-47", "TS-61", "TS-63", "TS-76", "AS-12", "AS-26"].map((c) => sprayFeature(`can-${c.toLowerCase()}`, c)),
+	// ---- 名簿の記事がなかったシリーズ
+	shelfFeature("shelf-mm48-finished", "1/48 MMコレクション(完成品)", (r) => r.catId === 103045, "完成品のシリーズです。"),
+	shelfFeature("shelf-mm35-figure-finished", "1/35 MM フィギュアコレクション(完成品)", (r) => r.catId === 103025, "完成品のシリーズです。"),
+	shelfFeature("shelf-masterwork-cars", "マスターワークコレクションのカーモデル(完成品)", (r) => /マスターワーク/.test(r.cat) && r.g === "car", "完成品のシリーズです。"),
+	shelfFeature("shelf-masterwork-bikes", "マスターワークコレクションのオートバイ(完成品)", (r) => /マスターワーク/.test(r.cat) && r.g === "bike", "完成品のシリーズです。"),
+	shelfFeature("shelf-masterwork-aircraft", "マスターワークコレクションの飛行機", (r) => /マスターワーク/.test(r.cat) && r.g === "aircraft", "完成品と半完成品のシリーズです。"),
+	shelfFeature("shelf-military-collection", "ミリタリーコレクション", (r) => r.catId === 103060),
+	shelfFeature("shelf-big-tank-16", "1/16 ビッグタンクシリーズ", (r) => r.cat === "1/16 ビッグタンクシリーズ"),
+	shelfFeature("shelf-figure-16", "1/16 ワールドフィギュアシリーズ", (r) => r.cat === "1/16 ワールドフィギュアシリーズ"),
+	shelfFeature("shelf-tank-25", "1/25 戦車シリーズ", (r) => r.catId === 103090),
+	shelfFeature("shelf-propeller-action", "1/48 プロペラアクションシリーズ", (r) => r.catId === 104035),
+	shelfFeature("shelf-combat-plane-100", "1/100 コンバットプレーンシリーズ", (r) => r.catId === 104050),
+	shelfFeature("shelf-special-project", "スケール特別企画", (r) => r.cat === "スケール特別企画"),
+	shelfFeature("shelf-parts-panel", "パーツパネルコレクション", (r) => r.cat === "パーツパネルコレクション"),
+	shelfFeature("shelf-tank-35-single", "1/35 戦車シリーズ(シングル)", (r) => r.catId === 103010),
+	shelfFeature("shelf-mini-tank-48", "1/48 走るミニタンクシリーズ", (r) => r.catId === 103080),
+	shelfFeature("shelf-italeri-35", "イタレリの1/35ミリタリー", (r) => r.cat === "イタレリ 1/35ミリタリー", "タミヤが扱うイタレリのキットです。"),
+	shelfFeature("shelf-italeri-72-aircraft", "イタレリの1/72飛行機", (r) => /イタレリ 1\/72(飛行機|航空機)/.test(r.cat), "タミヤが扱うイタレリのキットです。"),
+	shelfFeature("shelf-italeri-48-aircraft", "イタレリの1/48飛行機", (r) => r.cat === "イタレリ 1/48飛行機", "タミヤが扱うイタレリのキットです。"),
+	shelfFeature("shelf-tamiya-italeri", "タミヤイタレリシリーズ", (r) => r.cat === "タミヤイタレリシリーズ"),
+	shelfFeature("shelf-parts-car", "カーモデル用のディテールアップパーツ", (r) => r.catId === 101060),
+	shelfFeature("shelf-parts-bike", "オートバイ用のディテールアップパーツ", (r) => r.catId === 102050),
+	shelfFeature("shelf-parts-military", "ミリタリー用のディテールアップパーツ", (r) => r.catId === 103070),
+	shelfFeature("shelf-parts-aircraft", "飛行機用のディテールアップパーツ", (r) => /ディテールアップパーツ\(飛行機/.test(r.cat)),
+	shelfFeature("shelf-parts-ship", "艦船用のディテールアップパーツ", (r) => r.catId === 105040),
+	// ---- 2点を作るときの色(追加)
+	pairFeature("pair-tiger-early-late", "タイガーIの初期型と後期型", "35216", "35146"),
+	pairFeature("pair-panther-d-g", "パンサーD型とG後期型", "35345", "35176"),
+	pairFeature("pair-panzer4-f-g", "IV号戦車F型とG型", "35374", "35378"),
+	pairFeature("pair-panzer4-h-j", "IV号戦車H型とJ型", "35209", "35181"),
+	pairFeature("pair-70v-70a", "IV号駆逐戦車の(V)と(A)", "35340", "35381"),
+	pairFeature("pair-marder1-3m", "マーダーIとマーダーIIIM", "35370", "35364"),
+	pairFeature("pair-hummel-nashorn", "フンメルとナースホルン", "35367", "35335"),
+	pairFeature("pair-wespe-hummel", "ヴェスペとフンメル", "35358", "35367"),
+	pairFeature("pair-elefant-jagdtiger", "エレファントとヤークトタイガー", "35325", "35295"),
+	pairFeature("pair-38t-panzer1", "38(t)戦車とI号戦車", "35369", "35388"),
+	pairFeature("pair-kettenkrad-infantry", "ケッテンクラートとドイツ歩兵", "35377", "35382"),
+	pairFeature("pair-pak38-infantry", "Pak38とドイツ歩兵", "35392", "35371"),
+	pairFeature("pair-schwimmwagen-ks600", "シュビムワーゲンとサイドカーKS600", "35393", "35384"),
+	pairFeature("pair-kv1-kv2", "KV-1とKV-2", "35372", "35375"),
+	pairFeature("pair-su76-kv1", "SU-76MとKV-1", "35348", "35372"),
+	pairFeature("pair-sherman-m10", "イージーエイトとM10", "35346", "35350"),
+	pairFeature("pair-m10-achilles", "M10とアキリーズ", "35350", "35366"),
+	pairFeature("pair-m18-m36", "M18とM36", "35376", "35390"),
+	pairFeature("pair-stuart-scoutcar", "スチュアートとM3A1スカウトカー", "35360", "35363"),
+	pairFeature("pair-sheridan-m151", "シェリダンとM151A1", "35365", "35334"),
+	pairFeature("pair-bradley-m113", "ブラッドレーとM113", "35264", "35265"),
+	pairFeature("pair-abrams-bradley", "エイブラムスとブラッドレー", "35269", "35264"),
+	pairFeature("pair-archer-valentine", "アーチャーとバレンタイン", "35356", "35352"),
+	pairFeature("pair-comet-achilles", "コメットとアキリーズ", "35380", "35366"),
+	pairFeature("pair-type90-type10", "90式戦車と10式戦車", "35208", "35329"),
+	pairFeature("pair-leopard2-leclerc", "レオパルト2とルクレール", "35271", "35362"),
+	pairFeature("pair-challenger2-abrams", "チャレンジャー2とエイブラムス", "35274", "35269"),
+	pairFeature("pair-t55-t3485-48", "1/48のT-55とT-34-85", "32598", "32599"),
+	pairFeature("pair-f14a-f14d", "F-14AとF-14D", "61114", "61118"),
+	pairFeature("pair-f16cj-f16n", "F-16CJとF-16C/N", "61098", "61106"),
+	pairFeature("pair-f35b-f35c", "F-35BとF-35C", "61125", "61127"),
+	pairFeature("pair-bf109e-g", "Bf109EとBf109G-6", "61063", "61117"),
+	pairFeature("pair-bf109g-p38", "Bf109G-6とP-38", "61117", "61120"),
+	pairFeature("pair-me262-bf109g", "Me262とBf109G-6", "61087", "61117"),
+	pairFeature("pair-zero-22-52", "零戦二二型と五二型", "61108", "61103"),
+	pairFeature("pair-il2-bf109g", "IL-2とBf109G-6", "61113", "61117"),
+	pairFeature("pair-hakosuka-r32", "スカイライン2000GT-RとR32", "24194", "24341"),
+	pairFeature("pair-roadster-s2000", "ロードスターとS2000", "24342", "24245"),
+	pairFeature("pair-nsx-supra", "NSXとGRスープラ", "24344", "24351"),
+	pairFeature("pair-fordgt-senna", "フォードGTとマクラーレン セナ", "24346", "24355"),
+	pairFeature("pair-mustang-amg", "マスタングGT4とAMG GT3", "24354", "24345"),
+	pairFeature("pair-porsche-934-gt3rs", "ポルシェ934と911 GT3 RS", "24328", "24370"),
+	pairFeature("pair-s600-toyoda", "S600とトヨダAA型", "24340", "24339"),
+	pairFeature("pair-cbr-r1m", "CBR1000RR-RとYZF-R1M", "14138", "14133"),
+	pairFeature("pair-h2r-h2carbon", "Ninja H2RとH2 CARBON", "14131", "14136"),
+	pairFeature("pair-nsr500-rc213v", "NSR500とRC213V", "14121", "14130"),
 ];
 
 // 特集リンクの題名を入れる
