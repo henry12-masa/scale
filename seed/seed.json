@@ -2446,15 +2446,14 @@
 						"military"
 					]
 				}
-			}
-		],
-		"pages": [
+			},
 			{
-				"id": "about",
-				"slug": "about",
+				"id": "post-current-or-discontinued",
+				"slug": "current-or-discontinued",
 				"status": "published",
 				"data": {
-					"title": "このサイトについて",
+					"title": "いま作られているキットはどれだけ?「定番」と「生産休止」をジャンル別に数えた",
+					"excerpt": "タミヤ公式の製品の状態の一覧で、名簿1,662点のうち「定番製品」は710点、「生産休止製品」は891点。ジャンルごとの割合を並べました。",
 					"content": [
 						{
 							"_type": "block",
@@ -2465,7 +2464,7 @@
 								{
 									"_type": "span",
 									"_key": "k83",
-									"text": "「彩り継ぐ」は、タミヤのスケールモデルを、公式の製品ページで確かめた発売日・状態・使う色とあわせて探せる名簿サイトです。キットで使う色から、他社の塗料の番号までたどれるようにしています。",
+									"text": "タミヤは公式サイトで、製品ごとの状態を「定番製品」「生産休止製品」などに分けて公開しています。当サイトの名簿1,662点をこの状態で数えると、「定番製品」が710点、「生産休止製品」が891点でした。",
 									"marks": []
 								}
 							]
@@ -2479,7 +2478,7 @@
 								{
 									"_type": "span",
 									"_key": "k85",
-									"text": "名簿の出典",
+									"text": "ジャンル別",
 									"marks": []
 								}
 							]
@@ -2493,10 +2492,12 @@
 								{
 									"_type": "span",
 									"_key": "k87",
-									"text": "名簿は、タミヤ公式サイト(tamiya.com)の次の情報から作っています。",
+									"text": "ミリタリー:602点のうち定番326点(54%)、生産休止266点、そのほか10点",
 									"marks": []
 								}
-							]
+							],
+							"listItem": "bullet",
+							"level": 1
 						},
 						{
 							"_type": "block",
@@ -2507,7 +2508,7 @@
 								{
 									"_type": "span",
 									"_key": "k89",
-									"text": "ジャンル別の製品一覧:品番・製品名・シリーズ・税込価格",
+									"text": "飛行機:275点のうち定番114点(41%)、生産休止160点、そのほか1点",
 									"marks": []
 								}
 							],
@@ -2523,7 +2524,7 @@
 								{
 									"_type": "span",
 									"_key": "k8b",
-									"text": "各キットの製品ページ:シリーズの番号・英語名・発売日・「使用する主なタミヤカラー」",
+									"text": "艦船:118点のうち定番100点(85%)、生産休止18点",
 									"marks": []
 								}
 							],
@@ -2539,7 +2540,7 @@
 								{
 									"_type": "span",
 									"_key": "k8d",
-									"text": "公式の製品の状態の一覧:「定番製品」「生産休止製品」などの区別",
+									"text": "カー:302点のうち定番98点(32%)、生産休止187点、そのほか17点",
 									"marks": []
 								}
 							],
@@ -2555,21 +2556,23 @@
 								{
 									"_type": "span",
 									"_key": "k8f",
-									"text": "いま1,662点を載せています。2026-12-02時点の情報です。",
+									"text": "オートバイ:137点のうち定番54点(39%)、生産休止81点、そのほか2点",
 									"marks": []
 								}
-							]
+							],
+							"listItem": "bullet",
+							"level": 1
 						},
 						{
 							"_type": "block",
 							"_key": "k8i",
-							"style": "h2",
+							"style": "normal",
 							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
 									"_key": "k8h",
-									"text": "他社の塗料の番号",
+									"text": "艦船は定番の割合がいちばん高く、飛行機・カー・オートバイは生産休止のほうが多くなっています。",
 									"marks": []
 								}
 							]
@@ -2577,13 +2580,13 @@
 						{
 							"_type": "block",
 							"_key": "k8k",
-							"style": "normal",
+							"style": "h2",
 							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
 									"_key": "k8j",
-									"text": "キットや色のページにある Mr.カラー・水性ホビーカラー・ガイアカラーの番号は、姉妹サイト「塗り継ぐ」(paint.napoblog.com)の対応表から引いています。メーカーが示している対応、同じ規格の番号を名乗る色、同じ名前とつやの基本色を分けて書いています。",
+									"text": "そのほかの状態",
 									"marks": []
 								}
 							]
@@ -2591,13 +2594,13 @@
 						{
 							"_type": "block",
 							"_key": "k8m",
-							"style": "h2",
+							"style": "normal",
 							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
 									"_key": "k8l",
-									"text": "載せていないもの",
+									"text": "定番・生産休止のほかに、公式の一覧には次の状態があります。特別販売製品、スケール限定製品、スケール特別企画製品、スケール特別企画。",
 									"marks": []
 								}
 							]
@@ -2605,13 +2608,13 @@
 						{
 							"_type": "block",
 							"_key": "k8o",
-							"style": "normal",
+							"style": "h2",
 							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
 									"_key": "k8n",
-									"text": "製品の写真と説明文は載せていません。公式サイトに製品ページのないキットは名簿に入っていません。再販されたキットは、公式ページに再販の日付が書かれていることがあり、最初の発売年とは限りません。「生産休止」は公式の状態の表記で、店頭の在庫とは別です。",
+									"text": "読むときの注意",
 									"marks": []
 								}
 							]
@@ -2619,16 +2622,18 @@
 						{
 							"_type": "block",
 							"_key": "k8q",
-							"style": "h2",
+							"style": "normal",
 							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
 									"_key": "k8p",
-									"text": "情報について",
+									"text": "「生産休止製品」は、タミヤの公式の状態の表記です。お店の在庫や中古の流通とは別です",
 									"marks": []
 								}
-							]
+							],
+							"listItem": "bullet",
+							"level": 1
 						},
 						{
 							"_type": "block",
@@ -2639,6 +2644,4787 @@
 								{
 									"_type": "span",
 									"_key": "k8r",
+									"text": "生産休止のキットが、のちに再販されることがあります。そのときは公式ページの発売日が再販の日付に変わります",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k8u",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k8t",
+									"text": "状態は取得した日の時点のものです。キットのページの「状態(公式)」の欄で、キットごとに確かめられます",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k8z",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k8w",
+									"href": "/series"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k8v",
+									"text": "シリーズごとの定番の数は、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k8x",
+									"text": "シリーズ一覧",
+									"marks": [
+										"k8w"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k8y",
+									"text": "の「( )の中の数字」で見られます。シリーズのページでは「定番だけ」に絞り込めます。",
+									"marks": []
+								}
+							]
+						}
+					]
+				},
+				"bylines": [
+					{
+						"byline": "byline-editorial"
+					}
+				],
+				"taxonomies": {
+					"category": [
+						"guide"
+					],
+					"tag": [
+						"beginner"
+					]
+				}
+			},
+			{
+				"id": "post-military-miniature-48",
+				"slug": "military-miniature-48",
+				"status": "published",
+				"data": {
+					"title": "1/48 ミリタリーミニチュアシリーズの名簿:全106点を番号順に",
+					"excerpt": "タミヤ 1/48 ミリタリーミニチュアシリーズのうち、公式サイトに製品ページがある106点の内訳と、よく挙がる色。",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "k94",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k91",
+									"href": "/series/103040"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k90",
+									"text": "タミヤの1/48 ミリタリーミニチュアシリーズは、戦車や車両を1/35より小さい1/48で作るシリーズです。タミヤ公式サイトに製品ページがあるものは106点で、そのうち67点が公式の一覧で「定番製品」になっています。全点は",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k92",
+									"text": "シリーズの一覧",
+									"marks": [
+										"k91"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k93",
+									"text": "で番号順に見られます。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k96",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k95",
+									"text": "公式ページの発売日を年代で分けると",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k98",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k97",
+									"text": "2000年代:61点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k9a",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k99",
+									"text": "2010年代:35点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k9c",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k9b",
+									"text": "2020年代:10点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k9e",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k9d",
+									"text": "公式ページの発売日は、再販されたキットでは再販の日付になっていることがあります。この年代分けは「いま公式ページに載っている日付」で数えたものです。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k9g",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k9f",
+									"text": "最近の発売",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k9k",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k9h",
+									"href": "/kit/32607"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k9i",
+									"text": "1/48 ドイツ連邦軍主力戦車 レオパルト2 A7V",
+									"marks": [
+										"k9h"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k9j",
+									"text": "(No.107、2026年1月24日)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k9o",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k9l",
+									"href": "/kit/32606"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k9m",
+									"text": "1/48 アメリカ軽戦車 M5A1 スチュアート",
+									"marks": [
+										"k9l"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k9n",
+									"text": "(No.106、2025年1月25日)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k9s",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k9p",
+									"href": "/kit/32605"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k9q",
+									"text": "1/48 イギリス 2トン 4×2 野戦救急車",
+									"marks": [
+										"k9p"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k9r",
+									"text": "(No.105、2023年12月16日)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k9w",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k9t",
+									"href": "/kit/32604"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k9u",
+									"text": "1/48 アメリカ M8 自走榴弾砲",
+									"marks": [
+										"k9t"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k9v",
+									"text": "(No.104、2023年2月11日)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "ka0",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k9x",
+									"href": "/kit/32601"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k9y",
+									"text": "1/48 イギリス主力戦車 チャレンジャー2 イラク戦仕様",
+									"marks": [
+										"k9x"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k9z",
+									"text": "(No.101、2022年6月11日)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "ka4",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "ka1",
+									"href": "/kit/32603"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "ka2",
+									"text": "1/48 ドイツ重戦車 タイガー I 初期生産型 (東部戦線)",
+									"marks": [
+										"ka1"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "ka3",
+									"text": "(No.103、2022年5月21日)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "ka8",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "ka5",
+									"href": "/kit/32600"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "ka6",
+									"text": "1/48 ドイツ 重対戦車自走砲 ナースホルン",
+									"marks": [
+										"ka5"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "ka7",
+									"text": "(No.100、2021年11月13日)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kac",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "ka9",
+									"href": "/kit/32602"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kaa",
+									"text": "1/48 WWII ドイツ歩兵セット",
+									"marks": [
+										"ka9"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kab",
+									"text": "(No.102、2021年11月13日)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kae",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kad",
+									"text": "このシリーズでよく挙がる色(アクリル X・XF)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kag",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kaf",
+									"text": "公式ページに「使用する主なタミヤカラー」があるのは56点です。そのなかで多く挙がっている色です。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kak",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kah",
+									"href": "/color/XF-64"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kai",
+									"text": "XF-64 レッドブラウン",
+									"marks": [
+										"kah"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kaj",
+									"text": ":27点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kao",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kal",
+									"href": "/color/XF-61"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kam",
+									"text": "XF-61 ダークグリーン",
+									"marks": [
+										"kal"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kan",
+									"text": ":24点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kas",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kap",
+									"href": "/color/XF-15"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kaq",
+									"text": "XF-15 フラットフレッシュ",
+									"marks": [
+										"kap"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kar",
+									"text": ":21点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kaw",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kat",
+									"href": "/color/XF-60"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kau",
+									"text": "XF-60 ダークイエロー",
+									"marks": [
+										"kat"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kav",
+									"text": ":20点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kb0",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kax",
+									"href": "/color/XF-56"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kay",
+									"text": "XF-56 メタリックグレイ",
+									"marks": [
+										"kax"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kaz",
+									"text": ":20点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kb4",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kb1",
+									"href": "/color/XF-1"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kb2",
+									"text": "XF-1 フラットブラック",
+									"marks": [
+										"kb1"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kb3",
+									"text": ":17点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kb8",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kb5",
+									"href": "/color/XF-85"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kb6",
+									"text": "XF-85 ラバーブラック",
+									"marks": [
+										"kb5"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kb7",
+									"text": ":17点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kbc",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kb9",
+									"href": "/color/X-10"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kba",
+									"text": "X-10 ガンメタル",
+									"marks": [
+										"kb9"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kbb",
+									"text": ":16点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kbe",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kbd",
+									"text": "読み方",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kbg",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kbf",
+									"text": "キットのページでは、公式の「使用する主なタミヤカラー」と、その色の他社の塗料の番号(姉妹サイト塗り継ぐの対応表)を並べています。「使用する主なタミヤカラー」がないキットもあります。",
+									"marks": []
+								}
+							]
+						}
+					]
+				},
+				"bylines": [
+					{
+						"byline": "byline-editorial"
+					}
+				],
+				"taxonomies": {
+					"category": [
+						"history"
+					],
+					"tag": [
+						"military"
+					]
+				}
+			},
+			{
+				"id": "post-sports-car-24",
+				"slug": "sports-car-24",
+				"status": "published",
+				"data": {
+					"title": "1/24 スポーツカーシリーズの名簿:全202点を番号順に",
+					"excerpt": "タミヤ 1/24 スポーツカーシリーズのうち、公式サイトに製品ページがある202点の内訳と、よく挙がる色。",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "kbl",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kbi",
+									"href": "/series/101050"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kbh",
+									"text": "タミヤの1/24 スポーツカーシリーズは、国産車や外国車の市販車・レースカーを1/24で作るシリーズです。タミヤ公式サイトに製品ページがあるものは202点で、そのうち74点が公式の一覧で「定番製品」になっています。全点は",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kbj",
+									"text": "シリーズの一覧",
+									"marks": [
+										"kbi"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kbk",
+									"text": "で番号順に見られます。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kbn",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kbm",
+									"text": "公式ページの発売日を年代で分けると",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kbp",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kbo",
+									"text": "1970年代:1点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kbr",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kbq",
+									"text": "1980年代:7点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kbt",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kbs",
+									"text": "1990年代:57点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kbv",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kbu",
+									"text": "2000年代:51点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kbx",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kbw",
+									"text": "2010年代:39点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kbz",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kby",
+									"text": "2020年代:47点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kc1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kc0",
+									"text": "公式ページの発売日は、再販されたキットでは再販の日付になっていることがあります。この年代分けは「いま公式ページに載っている日付」で数えたものです。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kc3",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kc2",
+									"text": "最近の発売",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kc7",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kc4",
+									"href": "/kit/24379"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kc5",
+									"text": "1/24 BMW 320i レーシング",
+									"marks": [
+										"kc4"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kc6",
+									"text": "(No.379、2026年11月21日)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kcb",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kc8",
+									"href": "/kit/24378"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kc9",
+									"text": "1/24 NISSAN レパード2ドア ハードトップ280X・SF-L",
+									"marks": [
+										"kc8"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kca",
+									"text": "(No.378、2026年9月12日)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kcf",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kcc",
+									"href": "/kit/24039"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kcd",
+									"text": "1/24 モーリス ミニクーパー 1275S Mk.I",
+									"marks": [
+										"kcc"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kce",
+									"text": "(No.39、2026年8月29日)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kcj",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kcg",
+									"href": "/kit/24130"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kch",
+									"text": "1/24 モーリス ミニクーパー レーシング",
+									"marks": [
+										"kcg"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kci",
+									"text": "(No.130、2026年8月29日)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kcn",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kck",
+									"href": "/kit/24352"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kcl",
+									"text": "1/24 マツダ 787B",
+									"marks": [
+										"kck"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kcm",
+									"text": "(No.352、2026年8月29日)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kcr",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kco",
+									"href": "/kit/24235"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kcp",
+									"text": "1/24 オースチン ミニクーパー 1275S Mk.I",
+									"marks": [
+										"kco"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kcq",
+									"text": "(No.235、2026年7月18日)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kcv",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kcs",
+									"href": "/kit/24377"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kct",
+									"text": "1/24 トヨタ セリカ LB ターボ Gr.5",
+									"marks": [
+										"kcs"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kcu",
+									"text": "(No.377、2026年7月18日)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kcz",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kcw",
+									"href": "/kit/24334"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kcx",
+									"text": "1/24 ポルシェ 934 ターボ RSR ヴァイラント",
+									"marks": [
+										"kcw"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kcy",
+									"text": "(No.334、2026年3月21日)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kd1",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kd0",
+									"text": "このシリーズでよく挙がる色(アクリル X・XF)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kd3",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kd2",
+									"text": "公式ページに「使用する主なタミヤカラー」があるのは71点です。そのなかで多く挙がっている色です。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kd7",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kd4",
+									"href": "/color/X-18"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kd5",
+									"text": "X-18 セミグロスブラック",
+									"marks": [
+										"kd4"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kd6",
+									"text": ":63点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kdb",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kd8",
+									"href": "/color/X-11"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kd9",
+									"text": "X-11 クロームシルバー",
+									"marks": [
+										"kd8"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kda",
+									"text": ":62点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kdf",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kdc",
+									"href": "/color/XF-16"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kdd",
+									"text": "XF-16 フラットアルミ",
+									"marks": [
+										"kdc"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kde",
+									"text": ":55点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kdj",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kdg",
+									"href": "/color/X-27"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kdh",
+									"text": "X-27 クリヤーレッド",
+									"marks": [
+										"kdg"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kdi",
+									"text": ":54点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kdn",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kdk",
+									"href": "/color/XF-1"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kdl",
+									"text": "XF-1 フラットブラック",
+									"marks": [
+										"kdk"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kdm",
+									"text": ":53点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kdr",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kdo",
+									"href": "/color/X-26"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kdp",
+									"text": "X-26 クリヤーオレンジ",
+									"marks": [
+										"kdo"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kdq",
+									"text": ":45点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kdv",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kds",
+									"href": "/color/X-1"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kdt",
+									"text": "X-1 ブラック",
+									"marks": [
+										"kds"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kdu",
+									"text": ":42点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kdz",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kdw",
+									"href": "/color/X-7"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kdx",
+									"text": "X-7 レッド",
+									"marks": [
+										"kdw"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kdy",
+									"text": ":40点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "ke1",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "ke0",
+									"text": "読み方",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "ke3",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "ke2",
+									"text": "キットのページでは、公式の「使用する主なタミヤカラー」と、その色の他社の塗料の番号(姉妹サイト塗り継ぐの対応表)を並べています。「使用する主なタミヤカラー」がないキットもあります。",
+									"marks": []
+								}
+							]
+						}
+					]
+				},
+				"bylines": [
+					{
+						"byline": "byline-editorial"
+					}
+				],
+				"taxonomies": {
+					"category": [
+						"history"
+					],
+					"tag": []
+				}
+			},
+			{
+				"id": "post-aircraft-48",
+				"slug": "aircraft-48",
+				"status": "published",
+				"data": {
+					"title": "1/48 傑作機シリーズの名簿:全109点を番号順に",
+					"excerpt": "タミヤ 1/48 傑作機シリーズのうち、公式サイトに製品ページがある109点の内訳と、よく挙がる色。",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "ke8",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "ke5",
+									"href": "/series/104030"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "ke4",
+									"text": "タミヤの1/48 傑作機シリーズは、飛行機を1/48で作るシリーズです。タミヤ公式サイトに製品ページがあるものは109点で、そのうち62点が公式の一覧で「定番製品」になっています。全点は",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "ke6",
+									"text": "シリーズの一覧",
+									"marks": [
+										"ke5"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "ke7",
+									"text": "で番号順に見られます。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kea",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "ke9",
+									"text": "公式ページの発売日を年代で分けると",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kec",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "keb",
+									"text": "1970年代:5点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kee",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "ked",
+									"text": "1980年代:3点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "keg",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kef",
+									"text": "1990年代:41点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kei",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "keh",
+									"text": "2000年代:35点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kek",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kej",
+									"text": "2010年代:16点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kem",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kel",
+									"text": "2020年代:9点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "keo",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "ken",
+									"text": "公式ページの発売日は、再販されたキットでは再販の日付になっていることがあります。この年代分けは「いま公式ページに載っている日付」で数えたものです。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "keq",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kep",
+									"text": "最近の発売",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "keu",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "ker",
+									"href": "/kit/61129"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kes",
+									"text": "1/48 グラマン F-14B トムキャット トラクター牽引セット",
+									"marks": [
+										"ker"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "ket",
+									"text": "(No.129、2027年1月30日)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "key",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kev",
+									"href": "/kit/61128"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kew",
+									"text": "1/48 メッサーシュミット Bf109 G-6 後期生産型",
+									"marks": [
+										"kev"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kex",
+									"text": "(No.128、2026年7月11日)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kf2",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kez",
+									"href": "/kit/61127"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kf0",
+									"text": "1/48 ロッキード マーチン F-35C ライトニングII",
+									"marks": [
+										"kez"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kf1",
+									"text": "(No.127、2024年12月14日)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kf6",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kf3",
+									"href": "/kit/61126"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kf4",
+									"text": "1/48 グラマン FM-1 ワイルドキャット/マートレット Mk.V",
+									"marks": [
+										"kf3"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kf5",
+									"text": "(No.126、2023年12月16日)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kfa",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kf7",
+									"href": "/kit/61125"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kf8",
+									"text": "1/48 ロッキード マーチンF-35B ライトニングII",
+									"marks": [
+										"kf7"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kf9",
+									"text": "(No.125、2023年12月9日)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kfe",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kfb",
+									"href": "/kit/61124"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kfc",
+									"text": "1/48 ロッキード マーチン F-35A ライトニングII",
+									"marks": [
+										"kfb"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kfd",
+									"text": "(No.124、2022年12月17日)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kfi",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kff",
+									"href": "/kit/61123"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kfg",
+									"text": "1/48 ロッキード P-38J ライトニング",
+									"marks": [
+										"kff"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kfh",
+									"text": "(No.123、2022年7月9日)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kfm",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kfj",
+									"href": "/kit/61122"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kfk",
+									"text": "1/48 グラマン F-14A トムキャット (後期型) 発艦セット",
+									"marks": [
+										"kfj"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kfl",
+									"text": "(No.122、2021年11月20日)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kfo",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kfn",
+									"text": "このシリーズでよく挙がる色(アクリル X・XF)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kfq",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kfp",
+									"text": "公式ページに「使用する主なタミヤカラー」があるのは29点です。そのなかで多く挙がっている色です。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kfu",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kfr",
+									"href": "/color/XF-1"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kfs",
+									"text": "XF-1 フラットブラック",
+									"marks": [
+										"kfr"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kft",
+									"text": ":25点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kfy",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kfv",
+									"href": "/color/X-10"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kfw",
+									"text": "X-10 ガンメタル",
+									"marks": [
+										"kfv"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kfx",
+									"text": ":24点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kg2",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kfz",
+									"href": "/color/X-11"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kg0",
+									"text": "X-11 クロームシルバー",
+									"marks": [
+										"kfz"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kg1",
+									"text": ":24点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kg6",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kg3",
+									"href": "/color/X-18"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kg4",
+									"text": "X-18 セミグロスブラック",
+									"marks": [
+										"kg3"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kg5",
+									"text": ":24点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kga",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kg7",
+									"href": "/color/XF-2"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kg8",
+									"text": "XF-2 フラットホワイト",
+									"marks": [
+										"kg7"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kg9",
+									"text": ":24点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kge",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kgb",
+									"href": "/color/XF-7"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kgc",
+									"text": "XF-7 フラットレッド",
+									"marks": [
+										"kgb"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kgd",
+									"text": ":24点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kgi",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kgf",
+									"href": "/color/X-1"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kgg",
+									"text": "X-1 ブラック",
+									"marks": [
+										"kgf"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kgh",
+									"text": ":23点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kgm",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kgj",
+									"href": "/color/XF-16"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kgk",
+									"text": "XF-16 フラットアルミ",
+									"marks": [
+										"kgj"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kgl",
+									"text": ":23点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kgo",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kgn",
+									"text": "読み方",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kgq",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kgp",
+									"text": "キットのページでは、公式の「使用する主なタミヤカラー」と、その色の他社の塗料の番号(姉妹サイト塗り継ぐの対応表)を並べています。「使用する主なタミヤカラー」がないキットもあります。",
+									"marks": []
+								}
+							]
+						}
+					]
+				},
+				"bylines": [
+					{
+						"byline": "byline-editorial"
+					}
+				],
+				"taxonomies": {
+					"category": [
+						"history"
+					],
+					"tag": []
+				}
+			},
+			{
+				"id": "post-waterline-700",
+				"slug": "waterline-700",
+				"status": "published",
+				"data": {
+					"title": "1/700 ウォーターラインシリーズの名簿:全79点を番号順に",
+					"excerpt": "タミヤ 1/700 ウォーターラインシリーズのうち、公式サイトに製品ページがある79点の内訳。そのうち76点が定番です。",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "kgv",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kgs",
+									"href": "/series/105030"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kgr",
+									"text": "タミヤの1/700 ウォーターラインシリーズは、艦船を1/700で、喫水線から上だけを作るシリーズです。タミヤ公式サイトに製品ページがあるものは79点で、そのうち76点が公式の一覧で「定番製品」になっています。全点は",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kgt",
+									"text": "シリーズの一覧",
+									"marks": [
+										"kgs"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kgu",
+									"text": "で番号順に見られます。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kgx",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kgw",
+									"text": "公式ページの発売日を年代で分けると",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kgz",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kgy",
+									"text": "1970年代:25点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kh1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kh0",
+									"text": "1980年代:4点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kh3",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kh2",
+									"text": "1990年代:18点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kh5",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kh4",
+									"text": "2000年代:24点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kh7",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kh6",
+									"text": "2010年代:7点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kh9",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kh8",
+									"text": "2020年代:1点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "khb",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kha",
+									"text": "公式ページの発売日は、再販されたキットでは再販の日付になっていることがあります。この年代分けは「いま公式ページに載っている日付」で数えたものです。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "khd",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "khc",
+									"text": "最近の発売",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "khh",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "khe",
+									"href": "/kit/31037"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "khf",
+									"text": "1/700 海上自衛隊 護衛艦 FFM-1 もがみ",
+									"marks": [
+										"khe"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "khg",
+									"text": "(2023年12月2日)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "khl",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "khi",
+									"href": "/kit/31460"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "khj",
+									"text": "1/700 日本海軍駆逐艦 島風(しまかぜ)",
+									"marks": [
+										"khi"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "khk",
+									"text": "(2017年7月15日)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "khp",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "khm",
+									"href": "/kit/31359"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "khn",
+									"text": "1/700 日本軽巡洋艦 最上(もがみ)",
+									"marks": [
+										"khm"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kho",
+									"text": "(2015年7月18日)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kht",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "khq",
+									"href": "/kit/31911"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "khr",
+									"text": "1/700 アメリカ海軍 駆逐艦 DD412 ハムマン",
+									"marks": [
+										"khq"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "khs",
+									"text": "(2013年7月20日)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "khx",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "khu",
+									"href": "/kit/31712"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "khv",
+									"text": "1/700 アメリカ海軍 航空母艦 ヨークタウン",
+									"marks": [
+										"khu"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "khw",
+									"text": "(2012年6月23日)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "ki1",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "khy",
+									"href": "/kit/31223"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "khz",
+									"text": "1/700 日本航空母艦 瑞鶴(ずいかく)真珠湾攻撃",
+									"marks": [
+										"khy"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "ki0",
+									"text": "(2011年9月17日)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "ki5",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "ki2",
+									"href": "/kit/31540"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "ki3",
+									"text": "1/700 軍港情景ドックヤードセット",
+									"marks": [
+										"ki2"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "ki4",
+									"text": "(2010年7月14日)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "ki9",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "ki6",
+									"href": "/kit/31539"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "ki7",
+									"text": "1/700 軍港情景基本セット",
+									"marks": [
+										"ki6"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "ki8",
+									"text": "(2009年11月)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kib",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kia",
+									"text": "このシリーズでよく挙がる色(アクリル X・XF)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kid",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kic",
+									"text": "公式ページに「使用する主なタミヤカラー」があるのは10点です。そのなかで多く挙がっている色です。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kih",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kie",
+									"href": "/color/XF-1"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kif",
+									"text": "XF-1 フラットブラック",
+									"marks": [
+										"kie"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kig",
+									"text": ":8点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kil",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kii",
+									"href": "/color/XF-2"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kij",
+									"text": "XF-2 フラットホワイト",
+									"marks": [
+										"kii"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kik",
+									"text": ":5点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kip",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kim",
+									"href": "/color/XF-50"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kin",
+									"text": "XF-50 フィールドブルー",
+									"marks": [
+										"kim"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kio",
+									"text": ":4点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kit",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kiq",
+									"href": "/color/X-10"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kir",
+									"text": "X-10 ガンメタル",
+									"marks": [
+										"kiq"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kis",
+									"text": ":3点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kix",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kiu",
+									"href": "/color/XF-53"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kiv",
+									"text": "XF-53 ニュートラルグレイ",
+									"marks": [
+										"kiu"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kiw",
+									"text": ":3点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kj1",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kiy",
+									"href": "/color/X-1"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kiz",
+									"text": "X-1 ブラック",
+									"marks": [
+										"kiy"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kj0",
+									"text": ":2点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kj5",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kj2",
+									"href": "/color/XF-55"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kj3",
+									"text": "XF-55 デッキタン",
+									"marks": [
+										"kj2"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kj4",
+									"text": ":2点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kj9",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kj6",
+									"href": "/color/XF-25"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kj7",
+									"text": "XF-25 ライトシーグレイ",
+									"marks": [
+										"kj6"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kj8",
+									"text": ":2点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kjb",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kja",
+									"text": "読み方",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kjd",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kjc",
+									"text": "キットのページでは、公式の「使用する主なタミヤカラー」と、その色の他社の塗料の番号(姉妹サイト塗り継ぐの対応表)を並べています。「使用する主なタミヤカラー」がないキットもあります。",
+									"marks": []
+								}
+							]
+						}
+					]
+				},
+				"bylines": [
+					{
+						"byline": "byline-editorial"
+					}
+				],
+				"taxonomies": {
+					"category": [
+						"history"
+					],
+					"tag": []
+				}
+			},
+			{
+				"id": "post-nato-colors",
+				"slug": "nato-colors",
+				"status": "published",
+				"data": {
+					"title": "NATOグリーン・ブラウン・ブラック:NATOの色を使うキットと、塗料の置き換え",
+					"excerpt": "タミヤカラーの「NATO」の名前がつく色を挙げているキットは34点。色ごとの点数と、タミヤ公式の互換表にある置き換えをまとめました。",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "kjf",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kje",
+									"text": "タミヤカラーには、名前に「NATO」がつく色があります。アクリルのXF-67 NATOグリーン、XF-68 NATOブラウン、XF-69 NATOブラックなどです。名簿のなかで、NATOの名前がつく色を「使用する主なタミヤカラー」に挙げているキットは34点でした。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kjh",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kjg",
+									"text": "色ごとの点数と、置き換えられる塗料",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kjj",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kji",
+									"text": "点数はその色を挙げているキットの数です。置き換えは、姉妹サイト塗り継ぐの対応表のうち、タミヤ公式の互換表にある組み合わせと、他社の「公式の対応」「同じ規格色」だけを載せています(名前だけが同じ色は載せていません)。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kjl",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kjk",
+									"text": "XF-67 NATOグリーン(18点)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kjn",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kjm",
+									"text": "タミヤ LP-58 NATOグリーン(タミヤ公式の互換表)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kjp",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kjo",
+									"text": "タミヤ TS-61 NATOグリーン(タミヤ公式の互換表)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kju",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kjr",
+									"href": "/color/XF-67"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kjq",
+									"text": "他社の塗料では、公式の対応も同じ規格色も見つかっていません。名前やつやの近い色は",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kjs",
+									"text": "XF-67のページ",
+									"marks": [
+										"kjr"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kjt",
+									"text": "から塗り継ぐで確かめられます。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kjw",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kjv",
+									"text": "XF-68 NATOブラウン(15点)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kjy",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kjx",
+									"text": "タミヤ LP-59 NATOブラウン(タミヤ公式の互換表)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kk0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kjz",
+									"text": "タミヤ TS-62 NATOブラウン(タミヤ公式の互換表)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kk5",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kk2",
+									"href": "/color/XF-68"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kk1",
+									"text": "他社の塗料では、公式の対応も同じ規格色も見つかっていません。名前やつやの近い色は",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kk3",
+									"text": "XF-68のページ",
+									"marks": [
+										"kk2"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kk4",
+									"text": "から塗り継ぐで確かめられます。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kk7",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kk6",
+									"text": "XF-69 NATOブラック(17点)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kk9",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kk8",
+									"text": "タミヤ LP-60 NATOブラック(タミヤ公式の互換表)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kkb",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kka",
+									"text": "タミヤ TS-63 NATOブラック(タミヤ公式の互換表)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kkg",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kkd",
+									"href": "/color/XF-69"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kkc",
+									"text": "他社の塗料では、公式の対応も同じ規格色も見つかっていません。名前やつやの近い色は",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kke",
+									"text": "XF-69のページ",
+									"marks": [
+										"kkd"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kkf",
+									"text": "から塗り継ぐで確かめられます。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kki",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kkh",
+									"text": "LP-58 NATOグリーン(10点)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kkk",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kkj",
+									"text": "タミヤ TS-61 NATOグリーン(タミヤ公式の互換表)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kkm",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kkl",
+									"text": "タミヤ XF-67 NATOグリーン(タミヤ公式の互換表)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kkr",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kko",
+									"href": "/color/LP-58"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kkn",
+									"text": "他社の塗料では、公式の対応も同じ規格色も見つかっていません。名前やつやの近い色は",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kkp",
+									"text": "LP-58のページ",
+									"marks": [
+										"kko"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kkq",
+									"text": "から塗り継ぐで確かめられます。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kkt",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kks",
+									"text": "LP-59 NATOブラウン(14点)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kkv",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kku",
+									"text": "タミヤ TS-62 NATOブラウン(タミヤ公式の互換表)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kkx",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kkw",
+									"text": "タミヤ XF-68 NATOブラウン(タミヤ公式の互換表)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kl2",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kkz",
+									"href": "/color/LP-59"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kky",
+									"text": "他社の塗料では、公式の対応も同じ規格色も見つかっていません。名前やつやの近い色は",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kl0",
+									"text": "LP-59のページ",
+									"marks": [
+										"kkz"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kl1",
+									"text": "から塗り継ぐで確かめられます。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kl4",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kl3",
+									"text": "LP-60 NATOブラック(11点)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kl6",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kl5",
+									"text": "タミヤ TS-63 NATOブラック(タミヤ公式の互換表)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kl8",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kl7",
+									"text": "タミヤ XF-69 NATOブラック(タミヤ公式の互換表)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kld",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kla",
+									"href": "/color/LP-60"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kl9",
+									"text": "他社の塗料では、公式の対応も同じ規格色も見つかっていません。名前やつやの近い色は",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "klb",
+									"text": "LP-60のページ",
+									"marks": [
+										"kla"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "klc",
+									"text": "から塗り継ぐで確かめられます。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "klf",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kle",
+									"text": "TS-61 NATOグリーン(12点)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "klh",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "klg",
+									"text": "タミヤ LP-58 NATOグリーン(タミヤ公式の互換表)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "klj",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kli",
+									"text": "タミヤ XF-67 NATOグリーン(タミヤ公式の互換表)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "klo",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kll",
+									"href": "/color/TS-61"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "klk",
+									"text": "他社の塗料では、公式の対応も同じ規格色も見つかっていません。名前やつやの近い色は",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "klm",
+									"text": "TS-61のページ",
+									"marks": [
+										"kll"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kln",
+									"text": "から塗り継ぐで確かめられます。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "klq",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "klp",
+									"text": "TS-62 NATOブラウン(9点)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kls",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "klr",
+									"text": "タミヤ LP-59 NATOブラウン(タミヤ公式の互換表)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "klu",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "klt",
+									"text": "タミヤ XF-68 NATOブラウン(タミヤ公式の互換表)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "klz",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "klw",
+									"href": "/color/TS-62"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "klv",
+									"text": "他社の塗料では、公式の対応も同じ規格色も見つかっていません。名前やつやの近い色は",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "klx",
+									"text": "TS-62のページ",
+									"marks": [
+										"klw"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kly",
+									"text": "から塗り継ぐで確かめられます。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "km1",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "km0",
+									"text": "TS-63 NATOブラック(13点)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "km3",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "km2",
+									"text": "タミヤ LP-60 NATOブラック(タミヤ公式の互換表)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "km5",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "km4",
+									"text": "タミヤ XF-69 NATOブラック(タミヤ公式の互換表)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kma",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "km7",
+									"href": "/color/TS-63"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "km6",
+									"text": "他社の塗料では、公式の対応も同じ規格色も見つかっていません。名前やつやの近い色は",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "km8",
+									"text": "TS-63のページ",
+									"marks": [
+										"km7"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "km9",
+									"text": "から塗り継ぐで確かめられます。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kmc",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kmb",
+									"text": "ジャンル別",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kme",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kmd",
+									"text": "ミリタリー:18点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kmg",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kmf",
+									"text": "飛行機:6点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kmi",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kmh",
+									"text": "カー:1点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kmk",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kmj",
+									"text": "オートバイ:4点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kmm",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kml",
+									"text": "色の番号をクリックすると、その色を挙げているキットの一覧に進めます。",
+									"marks": []
+								}
+							]
+						}
+					]
+				},
+				"bylines": [
+					{
+						"byline": "byline-editorial"
+					}
+				],
+				"taxonomies": {
+					"category": [
+						"guide"
+					],
+					"tag": [
+						"paint",
+						"military"
+					]
+				}
+			},
+			{
+				"id": "post-olive-drab-german-grey",
+				"slug": "olive-drab-german-grey",
+				"status": "published",
+				"data": {
+					"title": "オリーブドラブとジャーマングレイ:よく挙がる2つの車体色",
+					"excerpt": "XF-62 オリーブドラブは66点、XF-63 ジャーマングレイは82点のキットで「使用する主なタミヤカラー」に挙がっています。アクリル・ラッカー・スプレーの同じ名前の色の、タミヤ公式の互換表もまとめました。",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "kmo",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kmn",
+									"text": "ミリタリーのキットで多く挙がる色に、オリーブドラブとジャーマングレイがあります。タミヤカラーでは、アクリル(XF)・ラッカー(LP)・スプレー(TS)のそれぞれに、同じ名前の色があります。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kmq",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kmp",
+									"text": "オリーブドラブ",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kms",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kmr",
+									"text": "XF-62 オリーブドラブ(66点)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kmu",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kmt",
+									"text": "タミヤ TS-5 オリーブドラブ(タミヤ公式の互換表)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kmw",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kmv",
+									"text": "タミヤ LP-28 オリーブドラブ(タミヤ公式の互換表)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kn1",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kmy",
+									"href": "/color/XF-62"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kmx",
+									"text": "他社の塗料では、公式の対応も同じ規格色も見つかっていません。名前やつやの近い色は",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kmz",
+									"text": "XF-62のページ",
+									"marks": [
+										"kmy"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kn0",
+									"text": "から塗り継ぐで確かめられます。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kn3",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kn2",
+									"text": "LP-28 オリーブドラブ(30点)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kn5",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kn4",
+									"text": "タミヤ TS-5 オリーブドラブ(タミヤ公式の互換表)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kn7",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kn6",
+									"text": "タミヤ XF-62 オリーブドラブ(タミヤ公式の互換表)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "knc",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kn9",
+									"href": "/color/LP-28"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kn8",
+									"text": "他社の塗料では、公式の対応も同じ規格色も見つかっていません。名前やつやの近い色は",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kna",
+									"text": "LP-28のページ",
+									"marks": [
+										"kn9"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "knb",
+									"text": "から塗り継ぐで確かめられます。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kne",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "knd",
+									"text": "TS-5 オリーブドラブ(29点)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kng",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "knf",
+									"text": "タミヤ LP-28 オリーブドラブ(タミヤ公式の互換表)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kni",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "knh",
+									"text": "タミヤ XF-62 オリーブドラブ(タミヤ公式の互換表)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "knn",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "knk",
+									"href": "/color/TS-5"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "knj",
+									"text": "他社の塗料では、公式の対応も同じ規格色も見つかっていません。名前やつやの近い色は",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "knl",
+									"text": "TS-5のページ",
+									"marks": [
+										"knk"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "knm",
+									"text": "から塗り継ぐで確かめられます。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "knp",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kno",
+									"text": "TS-28 オリーブドラブ2(19点)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "knr",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "knq",
+									"text": "タミヤ LP-29 オリーブドラブ2(タミヤ公式の互換表)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "knw",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "knt",
+									"href": "/color/TS-28"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kns",
+									"text": "他社の塗料では、公式の対応も同じ規格色も見つかっていません。名前やつやの近い色は",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "knu",
+									"text": "TS-28のページ",
+									"marks": [
+										"knt"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "knv",
+									"text": "から塗り継ぐで確かめられます。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kny",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "knx",
+									"text": "ジャーマングレイ",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "ko0",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "knz",
+									"text": "XF-63 ジャーマングレイ(82点)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "ko2",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "ko1",
+									"text": "タミヤ TS-4 ジャーマングレイ(タミヤ公式の互換表)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "ko4",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "ko3",
+									"text": "タミヤ LP-27 ジャーマングレイ(タミヤ公式の互換表)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "ko9",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "ko6",
+									"href": "/color/XF-63"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "ko5",
+									"text": "他社の塗料では、公式の対応も同じ規格色も見つかっていません。名前やつやの近い色は",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "ko7",
+									"text": "XF-63のページ",
+									"marks": [
+										"ko6"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "ko8",
+									"text": "から塗り継ぐで確かめられます。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kob",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "koa",
+									"text": "LP-27 ジャーマングレイ(41点)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kod",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "koc",
+									"text": "タミヤ TS-4 ジャーマングレイ(タミヤ公式の互換表)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kof",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "koe",
+									"text": "タミヤ XF-63 ジャーマングレイ(タミヤ公式の互換表)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kok",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "koh",
+									"href": "/color/LP-27"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kog",
+									"text": "他社の塗料では、公式の対応も同じ規格色も見つかっていません。名前やつやの近い色は",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "koi",
+									"text": "LP-27のページ",
+									"marks": [
+										"koh"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "koj",
+									"text": "から塗り継ぐで確かめられます。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kom",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kol",
+									"text": "TS-4 ジャーマングレイ(26点)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "koo",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kon",
+									"text": "タミヤ LP-27 ジャーマングレイ(タミヤ公式の互換表)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "koq",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kop",
+									"text": "タミヤ XF-63 ジャーマングレイ(タミヤ公式の互換表)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kov",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kos",
+									"href": "/color/TS-4"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kor",
+									"text": "他社の塗料では、公式の対応も同じ規格色も見つかっていません。名前やつやの近い色は",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kot",
+									"text": "TS-4のページ",
+									"marks": [
+										"kos"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kou",
+									"text": "から塗り継ぐで確かめられます。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kox",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kow",
+									"text": "点数は、その色を「使用する主なタミヤカラー」に挙げているキットの数です。置き換えは、塗り継ぐの対応表のうち、タミヤ公式の互換表と、他社の「公式の対応」「同じ規格色」のものだけです。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "koz",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "koy",
+									"text": "ジャンル別",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kp1",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kp0",
+									"text": "オリーブドラブ(4色のどれか)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kp3",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kp2",
+									"text": "ミリタリー:64点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kp5",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kp4",
+									"text": "飛行機:11点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kp7",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kp6",
+									"text": "ジャーマングレイ(3色のどれか)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kp9",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kp8",
+									"text": "ミリタリー:48点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kpb",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kpa",
+									"text": "飛行機:19点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kpd",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kpc",
+									"text": "カー:20点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kpf",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kpe",
+									"text": "オートバイ:2点",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						}
+					]
+				},
+				"bylines": [
+					{
+						"byline": "byline-editorial"
+					}
+				],
+				"taxonomies": {
+					"category": [
+						"guide"
+					],
+					"tag": [
+						"paint",
+						"military"
+					]
+				}
+			}
+		],
+		"pages": [
+			{
+				"id": "about",
+				"slug": "about",
+				"status": "published",
+				"data": {
+					"title": "このサイトについて",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "kph",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kpg",
+									"text": "「彩り継ぐ」は、タミヤのスケールモデルを、公式の製品ページで確かめた発売日・状態・使う色とあわせて探せる名簿サイトです。キットで使う色から、他社の塗料の番号までたどれるようにしています。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kpj",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kpi",
+									"text": "名簿の出典",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kpl",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kpk",
+									"text": "名簿は、タミヤ公式サイト(tamiya.com)の次の情報から作っています。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kpn",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kpm",
+									"text": "ジャンル別の製品一覧:品番・製品名・シリーズ・税込価格",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kpp",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kpo",
+									"text": "各キットの製品ページ:シリーズの番号・英語名・発売日・「使用する主なタミヤカラー」",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kpr",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kpq",
+									"text": "公式の製品の状態の一覧:「定番製品」「生産休止製品」などの区別",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kpt",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kps",
+									"text": "いま1,662点を載せています。2026-12-02時点の情報です。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kpv",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kpu",
+									"text": "他社の塗料の番号",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kpx",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kpw",
+									"text": "キットや色のページにある Mr.カラー・水性ホビーカラー・ガイアカラーの番号は、姉妹サイト「塗り継ぐ」(paint.napoblog.com)の対応表から引いています。メーカーが示している対応、同じ規格の番号を名乗る色、同じ名前とつやの基本色を分けて書いています。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kpz",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kpy",
+									"text": "載せていないもの",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kq1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kq0",
+									"text": "製品の写真と説明文は載せていません。公式サイトに製品ページのないキットは名簿に入っていません。再販されたキットは、公式ページに再販の日付が書かれていることがあり、最初の発売年とは限りません。「生産休止」は公式の状態の表記で、店頭の在庫とは別です。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kq3",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kq2",
+									"text": "情報について",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kq5",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kq4",
 									"text": "誤りに気づいたら、ぜひ教えてください。当サイトはファンによる非公式のサイトで、株式会社タミヤとは関係ありません。「タミヤ」「TAMIYA」は株式会社タミヤの商標です。",
 									"marks": []
 								}

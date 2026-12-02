@@ -4,6 +4,7 @@
 //   [[post:slug]]          特集へのリンク(題名が入る)
 //   [[/path|表示する文字]]  サイト内のページへのリンク(/kit/35146、/color/XF-60 など)
 // 数字は名簿(data/catalog/roster.mjs)から計算して入れる。名簿で確かめられないことは書かない。
+import { readFileSync, existsSync } from "node:fs";
 import { loadRoster } from "./catalog/roster.mjs";
 
 let keyCounter = 0;
@@ -91,6 +92,97 @@ const germanKits = rows.filter((r) => usesAny(r, ["XF-60", "XF-61", "XF-64", "XF
 const altNotes = new Map();
 for (const r of rows) for (const c of r.colors) if (c.note && /代わりに使えます/.test(c.note)) altNotes.set(c.code, c.note);
 
+// ---- 2026-12-02 追加分の材料
+const STATUS_LABEL = { 定番製品: "定番", 生産休止製品: "生産休止" };
+const statusRows = Object.entries(GLABEL).map(([g, label]) => {
+	const k = rows.filter((r) => r.g === g);
+	const cur = k.filter((r) => r.status === "定番製品").length;
+	const stop = k.filter((r) => r.status === "生産休止製品").length;
+	return { g, label, n: k.length, cur, stop, other: k.length - cur - stop, rate: Math.round((cur / k.length) * 100) };
+});
+const allCur = rows.filter((r) => r.status === "定番製品").length;
+const allStop = rows.filter((r) => r.status === "生産休止製品").length;
+const statusKinds = [...new Set(rows.map((r) => r.status).filter((s) => s && !STATUS_LABEL[s]))];
+
+// シリーズの名簿の特集(数字はすべて名簿から)
+const seriesOf = (catId) => rows.filter((r) => r.catId === catId).sort((a, b) => (a.sno ?? 1e9) - (b.sno ?? 1e9) || a.it.localeCompare(b.it));
+const decadeLines = (list) => {
+	const m = new Map();
+	for (const r of list) if (r.ym) {
+		const d = `${Math.floor(Number(r.ym.slice(0, 4)) / 10) * 10}年代`;
+		m.set(d, (m.get(d) ?? 0) + 1);
+	}
+	return bullets([...m].sort().map(([d, n]) => `${d}:${n}点`));
+};
+const newest = (list, k = 8) => [...list].filter((r) => r.day || r.ym.length === 7).sort((a, b) => (b.day || b.ym).localeCompare(a.day || a.ym)).slice(0, k);
+const topColorsIn = (list, k = 8) => {
+	const m = new Map();
+	for (const r of list) for (const c of r.colors) if (/^(X|XF)-/.test(c.code)) {
+		const e = m.get(c.code) ?? { code: c.code, name: c.name, n: 0 };
+		e.n++;
+		m.set(c.code, e);
+	}
+	return [...m.values()].sort((a, b) => b.n - a.n).slice(0, k);
+};
+const seriesBody = (id, list, intro) => {
+	const cur = list.filter((r) => r.status === "定番製品");
+	const withC = list.filter((r) => r.colors.length);
+	const tops = topColorsIn(list);
+	return `
+${intro}タミヤ公式サイトに製品ページがあるものは${list.length}点で、そのうち${cur.length}点が公式の一覧で「定番製品」になっています。全点は[[/series/${id}|シリーズの一覧]]で番号順に見られます。
+
+## 公式ページの発売日を年代で分けると
+
+${decadeLines(list)}
+
+公式ページの発売日は、再販されたキットでは再販の日付になっていることがあります。この年代分けは「いま公式ページに載っている日付」で数えたものです。
+
+## 最近の発売
+
+${bullets(newest(list).map((r) => `${kitLink(r)}(${r.sno != null ? `No.${r.sno}、` : ""}${ymJa(r)})`))}
+${tops.length ? `
+## このシリーズでよく挙がる色(アクリル X・XF)
+
+公式ページに「使用する主なタミヤカラー」があるのは${withC.length}点です。そのなかで多く挙がっている色です。
+
+${bullets(tops.map((c) => `${colorLink(c.code, c.name)}:${c.n}点`))}
+` : ""}
+## 読み方
+
+キットのページでは、公式の「使用する主なタミヤカラー」と、その色の他社の塗料の番号(姉妹サイト塗り継ぐの対応表)を並べています。「使用する主なタミヤカラー」がないキットもあります。
+`;
+};
+
+// 色の特集:塗り継ぐの対応表から他社の番号を引く(公式・規格色だけ。名前だけの一致は出さない)
+const PAINTS = new URL("../../paint-curation/public/data/paints.json", import.meta.url);
+const paintList = existsSync(PAINTS) ? JSON.parse(readFileSync(PAINTS, "utf8")).paints : [];
+const BRAND = { mrcolor: "Mr.カラー", hobby: "水性ホビーカラー", gaia: "ガイアカラー", tamiya: "タミヤ" };
+const WHY = { official: "公式の対応", standard: "同じ規格色" };
+function strongMatches(code) {
+	const out = [];
+	const self = paintList.find((p) => p.b === "tamiya" && p.n === code);
+	for (const m of self?.match ?? []) if (WHY[m.why]) out.push({ b: m.b, n: m.n, why: m.why });
+	for (const p of paintList) for (const m of p.match ?? []) if (m.b === "tamiya" && m.n === code && WHY[m.why]) out.push({ b: p.b, n: p.n, why: m.why });
+	const seen = new Set();
+	return out.filter((x) => !(x.b === "tamiya" && x.n === code) && !seen.has(`${x.b}:${x.n}`) && seen.add(`${x.b}:${x.n}`))
+		.map((x) => ({ ...x, name: paintList.find((p) => p.b === x.b && p.n === x.n)?.name ?? "" }));
+}
+const colorBlock = (codes) => codes.map((code) => {
+	const e = colorCount.get(code);
+	if (!e) return "";
+	const ms = strongMatches(code);
+	const own = ms.filter((m) => m.b === "tamiya");
+	const other = ms.filter((m) => m.b !== "tamiya");
+	const lines = [
+		...own.map((m) => `タミヤ ${m.n} ${m.name}(タミヤ公式の互換表)`),
+		...other.map((m) => `${BRAND[m.b]} ${m.n} ${m.name}(${WHY[m.why]})`),
+	];
+	const note = other.length ? "" : `\n\n他社の塗料では、公式の対応も同じ規格色も見つかっていません。名前やつやの近い色は[[/color/${code}|${code}のページ]]から塗り継ぐで確かめられます。`;
+	return `### ${code} ${e.name}(${e.n}点)\n\n${lines.length ? bullets(lines) : "塗り継ぐの対応表では、公式の対応や同じ規格色は見つかっていません。"}${note}`;
+}).filter(Boolean).join("\n\n");
+const usingAny = (codes) => rows.filter((r) => r.colors.some((c) => codes.includes(c.code)));
+const genreSplit = (list) => bullets(Object.entries(GLABEL).map(([g, l]) => [l, list.filter((r) => r.g === g).length]).filter(([, n]) => n).map(([l, n]) => `${l}:${n}点`));
+
 export const features = [
 	feature(
 		"most-used-colors",
@@ -168,6 +260,118 @@ ${bullets(Object.entries(GLABEL).map(([g, label]) => [label, germanKits.filter((
 ## 他社の塗料に置き換えるなら
 
 それぞれの色のページに、Mr.カラー・水性ホビーカラー・ガイアカラーの対応番号を、姉妹サイト塗り継ぐの対応表から載せています。公式に対応が示されているもの、同じ規格の番号のもの、同じ名前とつやの基本色のものを分けて書いています。
+`,
+	),
+	feature(
+		"current-or-discontinued",
+		"いま作られているキットはどれだけ?「定番」と「生産休止」をジャンル別に数えた",
+		`タミヤ公式の製品の状態の一覧で、名簿${fmt(rows.length)}点のうち「定番製品」は${fmt(allCur)}点、「生産休止製品」は${fmt(allStop)}点。ジャンルごとの割合を並べました。`,
+		"guide",
+		["beginner"],
+		`
+タミヤは公式サイトで、製品ごとの状態を「定番製品」「生産休止製品」などに分けて公開しています。当サイトの名簿${fmt(rows.length)}点をこの状態で数えると、「定番製品」が${fmt(allCur)}点、「生産休止製品」が${fmt(allStop)}点でした。
+
+## ジャンル別
+
+${bullets(statusRows.map((s) => `${s.label}:${s.n}点のうち定番${s.cur}点(${s.rate}%)、生産休止${s.stop}点${s.other ? `、そのほか${s.other}点` : ""}`))}
+
+${[...statusRows].sort((a, b) => b.rate - a.rate)[0].label}は定番の割合がいちばん高く、${statusRows.filter((s) => s.stop > s.cur).map((s) => s.label).join("・")}は生産休止のほうが多くなっています。
+
+${statusKinds.length ? `## そのほかの状態
+
+定番・生産休止のほかに、公式の一覧には次の状態があります。${statusKinds.join("、")}。` : ""}
+
+## 読むときの注意
+
+- 「生産休止製品」は、タミヤの公式の状態の表記です。お店の在庫や中古の流通とは別です
+- 生産休止のキットが、のちに再販されることがあります。そのときは公式ページの発売日が再販の日付に変わります
+- 状態は取得した日の時点のものです。キットのページの「状態(公式)」の欄で、キットごとに確かめられます
+
+シリーズごとの定番の数は、[[/series|シリーズ一覧]]の「( )の中の数字」で見られます。シリーズのページでは「定番だけ」に絞り込めます。
+`,
+	),
+	feature(
+		"military-miniature-48",
+		`1/48 ミリタリーミニチュアシリーズの名簿:全${seriesOf(103040).length}点を番号順に`,
+		`タミヤ 1/48 ミリタリーミニチュアシリーズのうち、公式サイトに製品ページがある${seriesOf(103040).length}点の内訳と、よく挙がる色。`,
+		"history",
+		["military"],
+		seriesBody(103040, seriesOf(103040), "タミヤの1/48 ミリタリーミニチュアシリーズは、戦車や車両を1/35より小さい1/48で作るシリーズです。"),
+	),
+	feature(
+		"sports-car-24",
+		`1/24 スポーツカーシリーズの名簿:全${seriesOf(101050).length}点を番号順に`,
+		`タミヤ 1/24 スポーツカーシリーズのうち、公式サイトに製品ページがある${seriesOf(101050).length}点の内訳と、よく挙がる色。`,
+		"history",
+		[],
+		seriesBody(101050, seriesOf(101050), "タミヤの1/24 スポーツカーシリーズは、国産車や外国車の市販車・レースカーを1/24で作るシリーズです。"),
+	),
+	feature(
+		"aircraft-48",
+		`1/48 傑作機シリーズの名簿:全${seriesOf(104030).length}点を番号順に`,
+		`タミヤ 1/48 傑作機シリーズのうち、公式サイトに製品ページがある${seriesOf(104030).length}点の内訳と、よく挙がる色。`,
+		"history",
+		[],
+		seriesBody(104030, seriesOf(104030), "タミヤの1/48 傑作機シリーズは、飛行機を1/48で作るシリーズです。"),
+	),
+	feature(
+		"waterline-700",
+		`1/700 ウォーターラインシリーズの名簿:全${seriesOf(105030).length}点を番号順に`,
+		`タミヤ 1/700 ウォーターラインシリーズのうち、公式サイトに製品ページがある${seriesOf(105030).length}点の内訳。そのうち${seriesOf(105030).filter((r) => r.status === "定番製品").length}点が定番です。`,
+		"history",
+		[],
+		seriesBody(105030, seriesOf(105030), "タミヤの1/700 ウォーターラインシリーズは、艦船を1/700で、喫水線から上だけを作るシリーズです。"),
+	),
+	feature(
+		"nato-colors",
+		"NATOグリーン・ブラウン・ブラック:NATOの色を使うキットと、塗料の置き換え",
+		`タミヤカラーの「NATO」の名前がつく色を挙げているキットは${usingAny(["XF-67", "XF-68", "XF-69", "LP-58", "LP-59", "LP-60", "TS-61", "TS-62", "TS-63"]).length}点。色ごとの点数と、タミヤ公式の互換表にある置き換えをまとめました。`,
+		"guide",
+		["paint", "military"],
+		`
+タミヤカラーには、名前に「NATO」がつく色があります。アクリルのXF-67 NATOグリーン、XF-68 NATOブラウン、XF-69 NATOブラックなどです。名簿のなかで、NATOの名前がつく色を「使用する主なタミヤカラー」に挙げているキットは${usingAny(["XF-67", "XF-68", "XF-69", "LP-58", "LP-59", "LP-60", "TS-61", "TS-62", "TS-63"]).length}点でした。
+
+## 色ごとの点数と、置き換えられる塗料
+
+点数はその色を挙げているキットの数です。置き換えは、姉妹サイト塗り継ぐの対応表のうち、タミヤ公式の互換表にある組み合わせと、他社の「公式の対応」「同じ規格色」だけを載せています(名前だけが同じ色は載せていません)。
+
+${colorBlock(["XF-67", "XF-68", "XF-69", "LP-58", "LP-59", "LP-60", "TS-61", "TS-62", "TS-63"])}
+
+## ジャンル別
+
+${genreSplit(usingAny(["XF-67", "XF-68", "XF-69", "LP-58", "LP-59", "LP-60", "TS-61", "TS-62", "TS-63"]))}
+
+色の番号をクリックすると、その色を挙げているキットの一覧に進めます。
+`,
+	),
+	feature(
+		"olive-drab-german-grey",
+		"オリーブドラブとジャーマングレイ:よく挙がる2つの車体色",
+		`XF-62 オリーブドラブは${colorCount.get("XF-62")?.n ?? 0}点、XF-63 ジャーマングレイは${colorCount.get("XF-63")?.n ?? 0}点のキットで「使用する主なタミヤカラー」に挙がっています。アクリル・ラッカー・スプレーの同じ名前の色の、タミヤ公式の互換表もまとめました。`,
+		"guide",
+		["paint", "military"],
+		`
+ミリタリーのキットで多く挙がる色に、オリーブドラブとジャーマングレイがあります。タミヤカラーでは、アクリル(XF)・ラッカー(LP)・スプレー(TS)のそれぞれに、同じ名前の色があります。
+
+## オリーブドラブ
+
+${colorBlock(["XF-62", "LP-28", "TS-5", "TS-28"])}
+
+## ジャーマングレイ
+
+${colorBlock(["XF-63", "LP-27", "TS-4"])}
+
+点数は、その色を「使用する主なタミヤカラー」に挙げているキットの数です。置き換えは、塗り継ぐの対応表のうち、タミヤ公式の互換表と、他社の「公式の対応」「同じ規格色」のものだけです。
+
+## ジャンル別
+
+### オリーブドラブ(4色のどれか)
+
+${genreSplit(usingAny(["XF-62", "LP-28", "TS-5", "TS-28"]))}
+
+### ジャーマングレイ(3色のどれか)
+
+${genreSplit(usingAny(["XF-63", "LP-27", "TS-4"]))}
 `,
 	),
 ];
