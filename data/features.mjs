@@ -750,6 +750,30 @@ const shelfFeature = (slug, title, pick, note = "") => {
 	].join("\n\n"));
 };
 
+// 缶スプレーで、次にそろうキット
+const sprayNextFeature = (slug, it) => {
+	const base = byIt.get(it);
+	const own = kindSet(base, "spray");
+	if (own.size < 4) throw new Error(`色が少ない: ${slug}`);
+	const name = base.n.replace(/\s+/g, " ").replace(/\[/g, "［").replace(/\]/g, "］");
+	const list = chKits.filter((r) => r.it !== it && kindSet(r, "spray").size >= 3).map((r) => {
+		const q = [...kindSet(r, "spray")];
+		const miss = q.filter(([c]) => !own.has(c)).sort(colorSort);
+		return { r, n: q.length, miss, rate: (q.length - miss.length) / q.length };
+	}).filter((x) => x.miss.length < x.n).sort((a, b) => b.rate - a.rate || b.n - a.n || a.r.it.localeCompare(b.r.it)).slice(0, 15);
+	if (list.length < 5) throw new Error(`候補が少ない: ${slug} ${list.length}`);
+	const line = (x) => `${kitLink(x.r)}:${x.n}色のうち${x.n - x.miss.length}色が共通。${x.miss.length ? `足す色は${x.miss.map(([c, n]) => colorLink(c, n)).join("、")}` : "足す色はなし"}(${yen(x.r.price)})`;
+	return feature(slug, `缶スプレーで${name}を作ったら:同じスプレーが使えるキット${list.length}点`, `${name}で使う缶スプレー(TS・AS)${own.size}本を持っている人向けに、同じスプレーが多く挙がっている定番キット${list.length}点を並べました。`, "guide", ["paint"], [
+		`${kitLink(base)}の公式ページに挙がっている缶スプレー(TS・AS)は${own.size}色です。この${own.size}色を持っているとして、ほかの定番キットのスプレーがどれだけそろうかを数えました。`,
+		`## 元になる${own.size}色`,
+		bullets([...own].sort(colorSort).map(([c, n]) => colorLink(c, n))),
+		"## 同じスプレーが多いキット",
+		bullets(list.map(line)),
+		"## 読むときの注意",
+		`いま定番で、缶スプレーが3色以上挙がっているキットから選びました。1色も重ならないキットは外しています。1つのキットに複数のスプレーが挙がっているときは、選べる塗装の色が並んでいることもあり、全部を使うとは限りません。${kindNote("spray")}価格は取得した日の公式の一覧のものです。`,
+	].join("\n\n"));
+};
+
 export const features = [
 	feature(
 		"most-used-colors",
@@ -1891,6 +1915,42 @@ ${bullets(usingAny(JP_AIR).map((r) => `${kitLink(r)}:${r.colors.filter((c) => JP
 	// ---- 次に作れるキット(残りの定番キット)
 	...["12031", "14066", "14132", "14133", "14135", "14136", "14137", "14140", "14142", "24145", "24186", "24235", "24245", "24247", "24279", "24281", "24323", "24324", "24328", "24335", "24338", "24339", "24345", "24348", "24349", "24353", "24354", "24355", "24356", "24357", "24364", "24367", "32547", "32587", "32589", "32590", "32591", "32592", "32593", "32594", "32595", "32596", "32597", "32598", "32600", "32601", "32602", "32603", "32604", "32605", "32606", "32607", "35108", "35160", "35161", "35169", "35170", "35194", "35209", "35218", "35227", "35247", "35248", "35252", "35269", "35271", "35321", "35330", "35331", "35334", "35336", "35339", "35340", "35341", "35343", "35347", "35348", "35351", "35356", "35357", "35359", "35363", "35364", "35366", "35371", "35373", "35378", "35381", "35382", "35386", "35392", "35393", "35394", "60790", "60792", "60793", "60794", "60795", "61050", "61063", "61101", "61106", "61108", "61118", "61122", "61123", "61125", "61127", "61128"].map((it) => nextFeature(`next-${it}`, it)),
 	...["12031", "14133", "14136", "14139", "24346", "24351", "24354", "24356", "24357", "24362", "24364", "32597", "32599", "35160", "35161", "35169", "35170", "35194", "35209", "35216", "35218", "35230", "35248", "35252", "35254", "35265", "35295", "35325", "35364", "35366", "35369", "35372", "35378", "60792", "60794", "61101", "61124", "61125", "61127", "78032"].map((it) => lpNextFeature(`lp-next-${it}`, it)),
+	// ---- 一緒に使う色(残り)
+	...["X-9", "X-3", "X-19", "X-4", "X-21", "XF-66", "XF-20", "X-28", "XF-23", "XF-9", "XF-54", "XF-26", "XF-4", "XF-25", "XF-68"].map((c) => withFeature(`with-${c.toLowerCase()}`, c)),
+	...["LP-79", "LP-8", "LP-70", "LP-34", "LP-59", "LP-37"].map((c) => lpWithFeature(`with-${c.toLowerCase()}`, c)),
+	// ---- 缶スプレーで次にそろうキット
+	...["12031", "14129", "14130", "14132", "14133", "14134", "14135", "14136", "14138", "14139", "14140", "14142", "14144", "16042", "24145", "24229", "24245", "24323", "24324", "24338", "24341", "24345", "24348", "24349", "24351", "24355", "24357", "24358", "24360", "24361", "24362", "24363", "24370", "24373", "35164", "35252", "35264", "35265", "35269", "35362", "60327", "60795", "61087", "61098", "61101", "61106", "61108", "61114", "61118", "61121", "61122", "61126"].map((it) => sprayNextFeature(`spray-next-${it}`, it)),
+	// ---- 2点を作るときの色(残り)
+	pairFeature("pair-86-brz", "トヨタ86とスバルBRZ", "24323", "24324"),
+	pairFeature("pair-mini-morris-austin", "モーリスとオースチンのミニクーパー1275S", "24039", "24235"),
+	pairFeature("pair-cb750f-custom", "CB750FとCB750F・カスタムチューン", "14006", "14066"),
+	pairFeature("pair-panigale-tricolore-v4", "パニガーレS トリコローレとスーパーレッジェーラV4", "14132", "14140"),
+	pairFeature("pair-porsche-gt1-gt2", "ポルシェ911 GT1と911 GT2", "24186", "24247"),
+	pairFeature("pair-porsche-turbo-gt3", "ポルシェ911ターボ'88と911 GT3", "24279", "24229"),
+	pairFeature("pair-street-custom", "240Zとスカイライン2000GT-Rのストリートカスタム", "24367", "24335"),
+	pairFeature("pair-z-heritage-rz34", "フェアレディZ Heritage editionとRZ34", "24348", "24363"),
+	pairFeature("pair-roadster-rf", "ロードスターとロードスターRF", "24342", "24353"),
+	pairFeature("pair-300sl-amg-gt3", "メルセデス・ベンツ300SLとAMG GT3", "24338", "24345"),
+	pairFeature("pair-leopard2a7v-35-48", "1/35と1/48のレオパルト2 A7V", "35387", "32607"),
+	pairFeature("pair-type10-type16-48", "1/48の10式戦車と16式機動戦闘車", "32588", "32596"),
+	pairFeature("pair-type10-lav-48", "1/48の10式戦車と軽装甲機動車", "32588", "32590"),
+	pairFeature("pair-abrams-tusk-iraq", "エイブラムスのTUSK IIとイラク戦仕様", "35326", "35269"),
+	pairFeature("pair-kingtiger-henschel-porsche", "キングタイガーのヘンシェル砲塔とポルシェ砲塔", "35164", "35169"),
+	pairFeature("pair-tiger-mid-africa", "タイガーIの中期生産型と極初期生産型(アフリカ仕様)", "35194", "35227"),
+	pairFeature("pair-panther-g-early-late", "パンサーGの初期型と後期型", "35170", "35176"),
+	pairFeature("pair-t62-t72", "T-62AとT72M1", "35108", "35160"),
+	pairFeature("pair-js2-js3", "JS-2とJS3", "35289", "35211"),
+	pairFeature("pair-cargo-dragon-wagon", "2 1/2トンカーゴトラックとドラゴン・ワゴン", "35218", "35230"),
+	pairFeature("pair-m42-m40", "M42ダスターとM40ビッグショット", "35161", "35351"),
+	pairFeature("pair-f35a-f35b-72", "1/72のF-35AとF-35B", "60792", "60793"),
+	pairFeature("pair-f35b-f35c-72", "1/72のF-35BとF-35C", "60793", "60794"),
+	pairFeature("pair-f14a-late-f14d", "F-14A(後期型)発艦セットとF-14D", "61122", "61118"),
+	pairFeature("pair-bf109g6-late-p38j", "Bf109 G-6後期生産型とP-38J", "61128", "61123"),
+	pairFeature("pair-f15j-f16c", "F-15JとF-16C", "61030", "61101"),
+	pairFeature("pair-hien-bf109-72", "1/72の飛燕とBf109 G-6", "60789", "60790"),
+	pairFeature("pair-elefant-nashorn-48", "1/48のエレファントとナースホルン", "32589", "32600"),
+	pairFeature("pair-tiger-panther-48", "1/48のタイガーIとパンサーD型", "32603", "32597"),
+	pairFeature("pair-m5a1-m8-48", "1/48のM5A1スチュアートとM8自走榴弾砲", "32606", "32604"),
 ];
 
 // 特集リンクの題名を入れる
