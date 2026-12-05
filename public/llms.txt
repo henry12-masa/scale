@@ -1,0 +1,25 @@
+# 彩り継ぐ(いろどりつぐ)
+
+> タミヤのスケールモデルを、公式の製品ページで確かめた発売日・状態・使う色とあわせて探せる名簿サイト。キットの「使用する主なタミヤカラー」と、その色を使うキットをたどれる。他社の番号が出るのは一部の色だけ(2026-12-02時点で283色中26色、すべて「名前が同じ」)。
+
+- 公開URL: https://scale.napoblog.com/
+- 運営: [ナポブログ](https://napoblog.com/)
+
+## 主なページ
+
+- [トップ(検索・今年の新製品・よく使う色)](https://scale.napoblog.com/)
+- [シリーズ一覧・シリーズ別の名簿](https://scale.napoblog.com/series)
+- [発売年](https://scale.napoblog.com/year)
+- [色の番号(逆引き)](https://scale.napoblog.com/color)
+- [特集](https://scale.napoblog.com/posts)
+- [検索(キット名・英語名・品番・色の番号+特集)](https://scale.napoblog.com/search)
+- [このサイトについて](https://scale.napoblog.com/pages/about)
+
+## 機械可読データ
+
+- [サイトマップ](https://scale.napoblog.com/sitemap.xml)
+- [RSSフィード](https://scale.napoblog.com/rss.xml)
+
+最終更新: 2026-12-05
+
+<!-- aio-generated -->
