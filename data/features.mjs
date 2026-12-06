@@ -477,10 +477,10 @@ const starterFeature = (slug, what, pick, tags = ["paint", "beginner"]) => {
 };
 
 // ---- いま持っている塗料で次に作れるキット。元のキットの色(アクリル X・XF)がどれだけ重なるかで並べる
-const nextFeature = (slug, it) => {
+const nextFeature = (slug, it, min = 9) => {
 	const base = byIt.get(it);
 	const own = acrylSet(base);
-	if (own.size < 9) throw new Error(`色が少ない: ${slug}`);
+	if (own.size < min) throw new Error(`色が少ない: ${slug}`);
 	const name = base.n.replace(/\s+/g, " ").replace(/\[/g, "［").replace(/\]/g, "］");
 	const list = chKits.filter((r) => r.it !== it && acrylSet(r).size >= 5).map((r) => {
 		const q = [...acrylSet(r)];
@@ -537,9 +537,9 @@ const toolFeature = (slug, what, re, excerptTail) => {
 };
 
 // ---- 一緒に使う色。ある色を挙げているキットで、ほかにどのアクリル(X・XF)が挙がっているかを数える
-const withFeature = (slug, code) => {
+const withFeature = (slug, code, min = 12) => {
 	const kits = rows.filter((r) => acrylSet(r).has(code) && acrylSet(r).size >= 3 && !/ディテールアップ|カタログ/.test(r.cat) && !ACC.test(r.n));
-	if (kits.length < 12) throw new Error(`少なすぎる: ${slug} ${kits.length}`);
+	if (kits.length < min) throw new Error(`少なすぎる: ${slug} ${kits.length}`);
 	const name = colorCount.get(code).name;
 	const rank = (l) => {
 		const m = new Map();
@@ -627,10 +627,10 @@ const kindStarter = (slug, what, kind, pick) => {
 	].filter(Boolean).join("\n\n"));
 };
 // ラッカー塗料で、次に作れるキット
-const lpNextFeature = (slug, it) => {
+const lpNextFeature = (slug, it, min = 8) => {
 	const base = byIt.get(it);
 	const own = kindSet(base, "lp");
-	if (own.size < 8) throw new Error(`色が少ない: ${slug}`);
+	if (own.size < min) throw new Error(`色が少ない: ${slug}`);
 	const name = base.n.replace(/\s+/g, " ").replace(/\[/g, "［").replace(/\]/g, "］");
 	const list = chKits.filter((r) => r.it !== it && kindSet(r, "lp").size >= 5).map((r) => {
 		const q = [...kindSet(r, "lp")];
@@ -649,9 +649,9 @@ const lpNextFeature = (slug, it) => {
 	].join("\n\n"));
 };
 // LPの色と一緒に使う色
-const lpWithFeature = (slug, code) => {
+const lpWithFeature = (slug, code, min = 12) => {
 	const kits = rows.filter((r) => isKit(r) && kindSet(r, "lp").has(code) && kindSet(r, "lp").size >= 3);
-	if (kits.length < 12) throw new Error(`少なすぎる: ${slug} ${kits.length}`);
+	if (kits.length < min) throw new Error(`少なすぎる: ${slug} ${kits.length}`);
 	const name = colorCount.get(code).name;
 	const pct = (k, n) => Math.round((k / n) * 100);
 	const top = rankKind(kits, "lp", code).slice(0, 12);
@@ -713,9 +713,9 @@ const basicFeature = (slug, what, pick) => {
 };
 
 // ---- 缶スプレー1色ごと。その色を挙げているキットの内訳と、一緒に挙がるスプレー
-const sprayFeature = (slug, code) => {
+const sprayFeature = (slug, code, min = 10) => {
 	const kits = rows.filter((r) => isKit(r) && kindSet(r, "spray").has(code));
-	if (kits.length < 10) throw new Error(`少なすぎる: ${slug} ${kits.length}`);
+	if (kits.length < min) throw new Error(`少なすぎる: ${slug} ${kits.length}`);
 	const name = colorCount.get(code).name;
 	const cur = kits.filter((r) => r.status === "定番製品");
 	const top = rankKind(kits, "spray", code).filter((x) => x.k >= 2).slice(0, 8);
@@ -751,10 +751,10 @@ const shelfFeature = (slug, title, pick, note = "") => {
 };
 
 // 缶スプレーで、次にそろうキット
-const sprayNextFeature = (slug, it) => {
+const sprayNextFeature = (slug, it, min = 4) => {
 	const base = byIt.get(it);
 	const own = kindSet(base, "spray");
-	if (own.size < 4) throw new Error(`色が少ない: ${slug}`);
+	if (own.size < min) throw new Error(`色が少ない: ${slug}`);
 	const name = base.n.replace(/\s+/g, " ").replace(/\[/g, "［").replace(/\]/g, "］");
 	const list = chKits.filter((r) => r.it !== it && kindSet(r, "spray").size >= 3).map((r) => {
 		const q = [...kindSet(r, "spray")];
@@ -2004,6 +2004,16 @@ ${bullets(usingAny(JP_AIR).map((r) => `${kitLink(r)}:${r.colors.filter((c) => JP
 	pairFeature("pair-mini-12-24", "1/12と1/24のミニクーパー", "12031", "24039"),
 	pairFeature("pair-kagero-hammann", "陽炎とハムマン", "78032", "31911"),
 	pairFeature("pair-ibuki-mogami", "空母いぶきと護衛艦もがみ", "25413", "31037"),
+	// ---- 道具:ディスプレイケース
+	toolFeature("tool-display-case", "ディスプレイケース", /ディスプレイケース/, "大きさごとの点数とあわせて並べました"),
+	// ---- 挙がるキットが少なめの色(8点以上)
+	...["X-16", "XF-27", "XF-71"].map((c) => withFeature(`with-${c.toLowerCase()}`, c, 8)),
+	...["LP-21", "LP-7", "LP-48", "LP-72", "LP-60", "LP-20", "LP-36", "LP-58", "LP-29"].map((c) => lpWithFeature(`with-${c.toLowerCase()}`, c, 8)),
+	...["TS-15", "TS-49", "TS-51", "TS-34", "TS-73", "TS-65", "TS-42", "TS-50", "AS-5", "TS-62", "AS-16", "TS-90", "TS-91"].map((c) => sprayFeature(`can-${c.toLowerCase()}`, c, 7)),
+	// ---- 次に作るなら(色が少なめの定番キット)
+	...["14006", "24229", "24363", "31037", "31911", "35211", "35353", "35354", "35379"].map((it) => nextFeature(`next-${it}`, it, 7)),
+	...["24348", "24349", "24353", "32596", "35227", "35257", "35289", "35363", "35365", "60790", "61117", "61122"].map((it) => lpNextFeature(`lp-next-${it}`, it, 6)),
+	...["14006", "14100", "14121", "14131", "24039", "24194", "24235", "24247", "24346", "24353", "24354", "25413", "32511", "32518", "32589", "32591", "32593", "35169", "35170", "35176", "35190", "35271", "35295", "35325", "35335", "35340", "35345", "35353", "35364", "35369", "35387", "60793", "61119", "61120"].map((it) => sprayNextFeature(`spray-next-${it}`, it, 3)),
 ];
 
 // 特集リンクの題名を入れる
