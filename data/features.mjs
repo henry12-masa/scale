@@ -774,6 +774,26 @@ const sprayNextFeature = (slug, it, min = 4) => {
 	].join("\n\n"));
 };
 
+// ある期間に発売のキットを、年ごとに並べる
+const decadeFeature = (slug, title, pick, y0, y1, intro = "") => {
+	const l = rows.filter((r) => r.ym && +r.ym.slice(0, 4) >= y0 && +r.ym.slice(0, 4) <= y1 && pick(r)).sort((a, b) => (a.day || a.ym).localeCompare(b.day || b.ym) || a.it.localeCompare(b.it));
+	if (l.length < 7) throw new Error(`少なすぎる: ${slug} ${l.length}`);
+	const span = y1 - y0 === 9 && y0 % 10 === 0 ? `${y0}年代` : `${y0}〜${y1}年`;
+	const cur = l.filter((r) => r.status === "定番製品").length;
+	const ys = [...new Set(l.map((r) => r.ym.slice(0, 4)))];
+	const gs = Object.entries(GLABEL_ALL).map(([g, x]) => [x, l.filter((r) => r.g === g).length]).filter(([, n]) => n).sort((a, b) => b[1] - a[1]);
+	const line = (r) => `${kitLink(r)}(${[ymJa(r), stText(r), r.price ? yen(r.price) : ""].filter(Boolean).join("、")})`;
+	const unit = /完成品|限定/.test(title) ? "製品" : "キット";
+	return feature(slug, `${title}:${span}に発売の${unit}${l.length}点`, `タミヤ公式の製品ページで発売日が${span}になっている${title}${l.length}点を、年ごとに並べました。いま定番は${cur}点です。`, "history", [], [
+		`${intro}タミヤ公式の製品ページで、発売日が${span}になっている${title}は${l.length}点です。いま「定番製品」になっているのは${cur}点です。${gs.length > 1 ? `ジャンル別では${gs.map(([x, n]) => `${x}${n}点`).join("、")}です。` : ""}`,
+		"## 年ごとの点数",
+		bullets(ys.map((y) => `[[/year/${y}|${y}年]]:${l.filter((r) => r.ym.startsWith(y)).length}点`)),
+		...ys.flatMap((y) => [`## ${y}年(${l.filter((r) => r.ym.startsWith(y)).length}点)`, bullets(l.filter((r) => r.ym.startsWith(y)).map(line))]),
+		"## 読むときの注意",
+		"公式ページの発売日は、再販されたキットでは再販の日付になります。初めて発売された年とは違うことがあります。価格と状態は、取得した日の公式の一覧のものです。生産休止の価格は公式に残っている金額で、中古品の値段ではありません。",
+	].join(String.fromCharCode(10, 10)));
+};
+
 export const features = [
 	feature(
 		"most-used-colors",
@@ -2014,6 +2034,51 @@ ${bullets(usingAny(JP_AIR).map((r) => `${kitLink(r)}:${r.colors.filter((c) => JP
 	...["14006", "24229", "24363", "31037", "31911", "35211", "35353", "35354", "35379"].map((it) => nextFeature(`next-${it}`, it, 7)),
 	...["24348", "24349", "24353", "32596", "35227", "35257", "35289", "35363", "35365", "60790", "61117", "61122"].map((it) => lpNextFeature(`lp-next-${it}`, it, 6)),
 	...["14006", "14100", "14121", "14131", "24039", "24194", "24235", "24247", "24346", "24353", "24354", "25413", "32511", "32518", "32589", "32591", "32593", "35169", "35170", "35176", "35190", "35271", "35295", "35325", "35335", "35340", "35345", "35353", "35364", "35369", "35387", "60793", "61119", "61120"].map((it) => sprayNextFeature(`spray-next-${it}`, it, 3)),
+	// ---- 発売の年代ごと
+	feature(`new-kits-1999`, `1999年に発売のタミヤ スケールモデル(${yearKits(1999).length}点)`, `タミヤ公式の製品ページで発売日が1999年のスケールモデル${yearKits(1999).length}点を、ジャンル別・発売日順に並べました。再販も含みます。`, "history", [], yearBody(1999)),
+	feature(`new-kits-1998`, `1998年に発売のタミヤ スケールモデル(${yearKits(1998).length}点)`, `タミヤ公式の製品ページで発売日が1998年のスケールモデル${yearKits(1998).length}点を、ジャンル別・発売日順に並べました。再販も含みます。`, "history", [], yearBody(1998)),
+	feature(`new-kits-1997`, `1997年に発売のタミヤ スケールモデル(${yearKits(1997).length}点)`, `タミヤ公式の製品ページで発売日が1997年のスケールモデル${yearKits(1997).length}点を、ジャンル別・発売日順に並べました。再販も含みます。`, "history", [], yearBody(1997)),
+	feature(`new-kits-1996`, `1996年に発売のタミヤ スケールモデル(${yearKits(1996).length}点)`, `タミヤ公式の製品ページで発売日が1996年のスケールモデル${yearKits(1996).length}点を、ジャンル別・発売日順に並べました。再販も含みます。`, "history", [], yearBody(1996)),
+	feature(`new-kits-1995`, `1995年に発売のタミヤ スケールモデル(${yearKits(1995).length}点)`, `タミヤ公式の製品ページで発売日が1995年のスケールモデル${yearKits(1995).length}点を、ジャンル別・発売日順に並べました。再販も含みます。`, "history", [], yearBody(1995)),
+	feature(`new-kits-1994`, `1994年に発売のタミヤ スケールモデル(${yearKits(1994).length}点)`, `タミヤ公式の製品ページで発売日が1994年のスケールモデル${yearKits(1994).length}点を、ジャンル別・発売日順に並べました。再販も含みます。`, "history", [], yearBody(1994)),
+	feature(`new-kits-1993`, `1993年に発売のタミヤ スケールモデル(${yearKits(1993).length}点)`, `タミヤ公式の製品ページで発売日が1993年のスケールモデル${yearKits(1993).length}点を、ジャンル別・発売日順に並べました。再販も含みます。`, "history", [], yearBody(1993)),
+	decadeFeature("new-kits-1970s", "タミヤ スケールモデル", () => true, 1970, 1979),
+	decadeFeature("new-kits-1980s", "タミヤ スケールモデル", () => true, 1980, 1989),
+	decadeFeature("new-kits-1990-1992", "タミヤ スケールモデル", () => true, 1990, 1992),
+	decadeFeature("decade-mm35-1970s", "1/35 ミリタリーミニチュアシリーズ", (r) => r.catId === 103020, 1970, 1979),
+	decadeFeature("decade-mm35-1980s", "1/35 ミリタリーミニチュアシリーズ", (r) => r.catId === 103020, 1980, 1989),
+	decadeFeature("decade-mm35-1990s", "1/35 ミリタリーミニチュアシリーズ", (r) => r.catId === 103020, 1990, 1999),
+	decadeFeature("decade-mm35-2000s", "1/35 ミリタリーミニチュアシリーズ", (r) => r.catId === 103020, 2000, 2009),
+	decadeFeature("decade-mm35-2010s", "1/35 ミリタリーミニチュアシリーズ", (r) => r.catId === 103020, 2010, 2019),
+	decadeFeature("decade-mm35-2020s", "1/35 ミリタリーミニチュアシリーズ", (r) => r.catId === 103020, 2020, 2029),
+	decadeFeature("decade-car24-1980s", "1/24 スポーツカーシリーズ", (r) => r.catId === 101050, 1980, 1989),
+	decadeFeature("decade-car24-1990s", "1/24 スポーツカーシリーズ", (r) => r.catId === 101050, 1990, 1999),
+	decadeFeature("decade-car24-2000s", "1/24 スポーツカーシリーズ", (r) => r.catId === 101050, 2000, 2009),
+	decadeFeature("decade-car24-2010s", "1/24 スポーツカーシリーズ", (r) => r.catId === 101050, 2010, 2019),
+	decadeFeature("decade-car24-2020s", "1/24 スポーツカーシリーズ", (r) => r.catId === 101050, 2020, 2029),
+	decadeFeature("decade-bike12-1980s", "1/12 オートバイシリーズ", (r) => r.catId === 102030, 1980, 1989),
+	decadeFeature("decade-bike12-1990s", "1/12 オートバイシリーズ", (r) => r.catId === 102030, 1990, 1999),
+	decadeFeature("decade-bike12-2000s", "1/12 オートバイシリーズ", (r) => r.catId === 102030, 2000, 2009),
+	decadeFeature("decade-bike12-2010s", "1/12 オートバイシリーズ", (r) => r.catId === 102030, 2010, 2019),
+	decadeFeature("decade-bike12-2020s", "1/12 オートバイシリーズ", (r) => r.catId === 102030, 2020, 2029),
+	decadeFeature("decade-wl700-1970s", "1/700 ウォーターラインシリーズ", (r) => r.catId === 105030, 1970, 1979),
+	decadeFeature("decade-wl700-1990s", "1/700 ウォーターラインシリーズ", (r) => r.catId === 105030, 1990, 1999),
+	decadeFeature("decade-wl700-2000s", "1/700 ウォーターラインシリーズ", (r) => r.catId === 105030, 2000, 2009),
+	decadeFeature("decade-wl700-2010s", "1/700 ウォーターラインシリーズ", (r) => r.catId === 105030, 2010, 2019),
+	decadeFeature("decade-mm48-2000s", "1/48 ミリタリーミニチュアシリーズ", (r) => r.catId === 103040, 2000, 2009),
+	decadeFeature("decade-mm48-2010s", "1/48 ミリタリーミニチュアシリーズ", (r) => r.catId === 103040, 2010, 2019),
+	decadeFeature("decade-mm48-2020s", "1/48 ミリタリーミニチュアシリーズ", (r) => r.catId === 103040, 2020, 2029),
+	decadeFeature("decade-wb72-1990s", "1/72 ウォーバードコレクション", (r) => r.catId === 104080, 1990, 1999),
+	decadeFeature("decade-wb72-2000s", "1/72 ウォーバードコレクション", (r) => r.catId === 104080, 2000, 2009),
+	decadeFeature("decade-wb72-2010s", "1/72 ウォーバードコレクション", (r) => r.catId === 104080, 2010, 2019),
+	decadeFeature("decade-ac48-1990s", "1/48 傑作機シリーズ", (r) => r.catId === 104030, 1990, 1999),
+	decadeFeature("decade-ac48-2000s", "1/48 傑作機シリーズ", (r) => r.catId === 104030, 2000, 2009),
+	decadeFeature("decade-ac48-2010s", "1/48 傑作機シリーズ", (r) => r.catId === 104030, 2010, 2019),
+	decadeFeature("decade-ac48-2020s", "1/48 傑作機シリーズ", (r) => r.catId === 104030, 2020, 2029),
+	decadeFeature("decade-limited-2010s", "スケール限定商品", (r) => r.catId === 1076, 2010, 2019),
+	decadeFeature("decade-limited-2020s", "スケール限定商品", (r) => r.catId === 1076, 2020, 2029),
+	decadeFeature("decade-mm48-finished-2000s", "1/48 MMコレクション(完成品)", (r) => r.catId === 103045, 2000, 2009),
+	decadeFeature("decade-mm48-finished-2010s", "1/48 MMコレクション(完成品)", (r) => r.catId === 103045, 2010, 2019),
 ];
 
 // 特集リンクの題名を入れる
