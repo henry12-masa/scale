@@ -2079,6 +2079,27 @@ ${bullets(usingAny(JP_AIR).map((r) => `${kitLink(r)}:${r.colors.filter((c) => JP
 	decadeFeature("decade-limited-2020s", "スケール限定商品", (r) => r.catId === 1076, 2020, 2029),
 	decadeFeature("decade-mm48-finished-2000s", "1/48 MMコレクション(完成品)", (r) => r.catId === 103045, 2000, 2009),
 	decadeFeature("decade-mm48-finished-2010s", "1/48 MMコレクション(完成品)", (r) => r.catId === 103045, 2010, 2019),
+	// ---- 名簿で記事がなかった題材
+	subjectFeature("military-accessory-sets", "情景・装備のアクセサリーセットのタミヤキット", "土のう・ジェリカン・小火器などのアクセサリーセット", /(土のう|ジェリカン|バリケード|レンガ|道標|テント|小火器|装備品|アクセサリー)(パーツ)?セット/, null, ["military"], ["military", "italeri", "special"]),
+	subjectFeature("military-tank-crews", "戦車兵・戦車乗員のタミヤキット", "戦車兵・戦車乗員の人形", /戦車兵|戦車乗員/, /戦車兵付/, ["military"], ["military", "italeri", "special"]),
+	subjectFeature("military-amphibious", "水陸両用車と上陸用舟艇のタミヤキット", "水陸両用車と上陸用舟艇", /水陸両用|上陸用舟艇|LVT|DUKW|AAV/, null, ["military"], ["military", "italeri", "special"]),
+	subjectFeature("military-israel", "イスラエル軍の戦車のタミヤキット", "イスラエル軍の戦車", /イスラエル|メルカバ|ティラン/, null, ["military"], ["military", "italeri", "special"]),
+	subjectFeature("military-m109", "M109・M107自走砲のタミヤキット", "M109とM107の自走砲", /M109|M107/, null, ["military"], ["military", "italeri", "special"]),
+	subjectFeature("aircraft-italian", "イタリアの飛行機のタミヤキット", "イタリアの飛行機(マッキ・フィアット・レジアーネ)", /マッキ|フィアット ?CR|G\.91|レジアーネ/, null, [], ["aircraft", "italeri", "special"]),
+	subjectFeature("aircraft-bombers", "爆撃機・陸上攻撃機のタミヤキット", "爆撃機と陸上攻撃機", /B-52|B-25|XB-70|スターリング|ランカスター|一式陸上攻撃機|Ju-?188|Ju ?86/, null, [], ["aircraft", "italeri", "special"]),
+	subjectFeature("aircraft-euro-jets", "ヨーロッパのジェット機のタミヤキット", "ヨーロッパのジェット機(トーネード・ジャギュア・ホークなど)", /トーネード|ユーロファイター|タイフーン|グリペン|ジャギュア|ジャガー GR|ホーク (T1A|Mk)|Bae ホーク|G\.91/, null, [], ["aircraft", "italeri", "special"]),
+	subjectFeature("tyrrell", "タイレルのF1のタミヤキット", "タイレル(ティレル)のF1", /タイレル|ティレル/, null, [], ["car", "special"]),
+	subjectFeature("citroen", "シトロエンの車のタミヤキット", "シトロエンの車", /シトロ/, null, []),
+	// ---- 使う色を見比べる(残り)
+	compareFeature("compare-celica", "セリカ", "car", /セリカ/, /エッチングパーツセット|パーツパネル|デカールセット/),
+	compareFeature("compare-endurance-cars", "耐久レースのマシン", "car", /962C|ポルシェ 956|787B|R89C|88C-V|84C|ザウバー|TS020|TS050|R390|911 GT1/, /エッチングパーツセット|パーツパネル|デカールセット/),
+	compareFeature("compare-custom-cars", "カスタムカー", "car", /カスタム/, /エッチングパーツセット|パーツパネル|デカールセット/),
+	compareFeature("compare-86-brz", "トヨタ86・GR86・BRZ", "car", /トヨタ 86|TRD 86|GR 86|BRZ/, /エッチングパーツセット|パーツパネル|デカールセット/),
+	compareFeature("compare-gp-racers", "グランプリレーサー(オートバイ)", "bike", /グランプリレーサー|YZR|NSR|NS500|RGV-Γ|RGB500|RC166|RC213V|GSX-RR|デスモセディチ|ZX-RR|KR500|TZ250/),
+	compareFeature("compare-africa", "製品名に「アフリカ」が入る車両や人形", "military", /アフリカ/),
+	compareFeature("compare-jeeps", "ジープと小型の軍用車", "military", /ジープ|M151|ハマー|ガマゴート|現用多用途装輪車|フォード GPA/, /S\.A\.S/),
+	compareFeature("compare-staff-cars", "スタッフカー", "military", /シュタイヤー ?1500|ホルヒ|スタッフカー|コマンドワーゲン/),
+	compareFeature("compare-howitzers", "榴弾砲と自走榴弾砲", "military", /25ポンド砲|155mm|自走榴弾砲/),
 ];
 
 // 特集リンクの題名を入れる
